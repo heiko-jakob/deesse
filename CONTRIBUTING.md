@@ -16,7 +16,8 @@ All contributions must follow the rules in `AGENTS.md` and the V-Modell XT align
 2. Create a feature branch from `master`.
 3. Make the change.
 4. Open a pull request that references the issue.
-5. Ensure the decision-point relevant products (documentation, tests, evidence) are updated.
+5. Ensure the decision-point relevant products (documentation, tests, evidence, pull request) are updated and linked in a comment in the issue tracker.
+
 
 ## Local checks
 
