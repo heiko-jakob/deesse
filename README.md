@@ -550,40 +550,6 @@ At minimum, the system should provide:
 
 ---
 
-## GitHub Integration
-
-GitHub can be integrated as a development and evidence platform.
-
-| GitHub Object   | Domain Object                              |
-|-----------------|--------------------------------------------|
-| Issue           | Task, requirement, risk, or problem        |
-| Pull Request    | Change with review                         |
-| Branch          | Development branch                         |
-| Tag             | Baseline or release                        |
-| Workflow Run    | Verification evidence                      |
-| Check           | Automated acceptance test                  |
-| CODEOWNERS      | Role and responsibility assignment         |
-| Release         | Approved delivery baseline                 |
-
-The GitHub integration should be implemented through an adapter:
-
-```
-Process Engine
-      │
-      ▼
-Task Engine
-      │
-      ▼
-GitHub Adapter
-      │
-      ▼
-Issues, Pull Requests, Checks, Releases
-```
-
-The domain process logic must not depend directly on GitHub. This keeps the suite usable with other issue trackers or entirely without an external issue tracker.
-
----
-
 ## Verification
 
 Verification takes place at several levels.
@@ -772,9 +738,6 @@ Each profile may define its own roles, products, activities, decision points, ev
 
 ### Phase 5: External Integrations
 
-- GitHub
-- GitLab
-- Issue trackers
 - Identity providers
 - CI/CD systems
 - Artifact repositories
