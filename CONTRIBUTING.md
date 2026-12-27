@@ -21,11 +21,25 @@ All contributions must follow this guide and the repository rules in `AGENTS.md`
 3. Identify the affected requirements and project products. For a process change, identify the affected activities, roles, and decision points as well.
 4. Agree on the scope in the issue before implementation. Split work into separate issues when it has independently reviewable outcomes.
 
-### 2. Prepare the change
+### 2. Select the branch and prepare the change
 
-1. Create a feature branch from `master`, using a name that describes the change.
-2. Keep the change focused on the issue and make progress reviewable.
-3. Update the relevant product or design documentation before or alongside implementation when the change affects architecture, requirements, interfaces, or the process itself.
+Use the branch types defined in the [README](README.md#the-branches):
+
+| Branch type | Purpose | Lifetime |
+|---|---|---|
+| `master` | Main stable branch; should ideally always contain deployable code | Permanent |
+| `feature/*` | New feature or user story | Hours to a few days |
+| `bugfix/*` | Normal bug fix during development | Short-lived |
+| `release/*` | Preparation of a specific version | Days to weeks |
+| `hotfix/*` | Urgent production fix | Very short-lived |
+| `develop` | Integration branch for upcoming development (GitFlow) | Permanent |
+| `maintenance/*` | Maintenance of older supported versions | Long-term |
+
+1. Select the branch type that matches the work and the project's active branching strategy. Use the corresponding prefix for short-lived work branches.
+2. Create the work branch from the appropriate existing integration, release, or maintenance branch. **Do not assume that `master` is always the correct starting point.**
+3. Before opening a pull request, select the target branch that matches where the change is intended to be integrated. The target is not always `master`; check the active branching strategy and confirm the target in the issue when it is not clear.
+4. Keep the change focused on the issue and make progress reviewable.
+5. Update the relevant product or design documentation before or alongside implementation when the change affects architecture, requirements, interfaces, or the process itself.
 
 ### 3. Implement and verify
 
@@ -37,7 +51,7 @@ All contributions must follow this guide and the repository rules in `AGENTS.md`
 
 ### 4. Review and deliver
 
-1. Open a pull request against `master` and include `Closes #N` for the issue.
+1. Open a pull request against the target branch selected in step 2 and include `Closes #N` for the issue.
 2. Summarize the change, its rationale, affected products and decision points, and the verification performed.
 3. Complete the V-Modell XT alignment checklist in the pull-request template.
 4. Address review feedback and update the affected products and evidence.
