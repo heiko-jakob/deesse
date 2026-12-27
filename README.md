@@ -359,7 +359,6 @@ deesee/
 │   └── migration/
 │
 ├── infrastructure/
-│   ├── docker/
 │   ├── kubernetes/
 │   ├── terraform/
 │   └── observability/
@@ -631,7 +630,8 @@ Verification takes place at several levels.
 ### Prerequisites
 
 - Git
-- Docker or a compatible container runtime
+- A Kubernetes cluster (e.g. [kind](https://kind.sigs.k8s.io/), [minikube](https://minikube.sigs.k8s.io/), or k3s)
+- [kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/)
 - The runtime environment required by the services
 - The database defined by the development profile
 
@@ -642,10 +642,10 @@ git clone https://github.com/heiko-jakob/deesse
 cd deesee
 ```
 
-### Start the Development Environment
+### Deploy to a Kubernetes Cluster
 
 ```bash
-docker compose up -d
+kubectl apply -f infrastructure/kubernetes/
 ```
 
 ### Run Migrations
@@ -801,16 +801,6 @@ make test
 make test-bootstrap
 make test-process-conformance
 ```
-
----
-
-## How It Is Structured
-
-### The Components
-
-- Requirements
-- Specification
-- Implementation
 
 ### The Branches
 
