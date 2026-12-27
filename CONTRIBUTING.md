@@ -9,6 +9,7 @@ All contributions must follow the rules in `AGENTS.md` and the V-Modell XT align
 3. Prefer process-model changes (products, activities, decision points) over ad-hoc code when the change is process-related.
 4. Keep bootstrap idempotent.
 5. Do not commit secrets.
+6. English Only. 
 
 ## Workflow
 
