@@ -1,0 +1,75 @@
+name: Requirement
+description: Capture or evolve a requirement
+title: "[Requirement] "
+labels: ["requirement", "process"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Traceability**
+        - Artifact ID: REQ-
+        - Parent/Affected Product Issue: #
+        - Responsible Role: requirements-engineer
+
+        A **Requirement** states a stakeholder need or system property that must be satisfied.
+  - type: input
+    id: requirement-id
+    attributes:
+      label: Requirement ID
+      placeholder: REQ-001
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - functional
+        - non-functional
+        - interface
+        - quality
+        - security
+        - safety
+        - constraint
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: Requirement statement
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Rationale
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - must
+        - should
+        - could
+        - wont
+    validations:
+      required: true
+  - type: dropdown
+    id: verification-method
+    attributes:
+      label: Verification method
+      options:
+        - test
+        - inspection
+        - analysis
+        - demonstration
+        - other
+  - type: input
+    id: source
+    attributes:
+      label: Source / stakeholder
+  - type: input
+    id: parent-product
+    attributes:
+      label: Parent product issue
+      placeholder: "#"

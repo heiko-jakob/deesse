@@ -1,0 +1,73 @@
+name: Risk
+description: Identify or treat a risk
+title: "[Risk] "
+labels: ["risk", "process"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Traceability**
+        - Artifact ID: RISK-
+        - Parent/Affected Product Issue: #
+        - Responsible Role: project-manager
+
+        A **Risk** is an uncertain event that can affect project objectives.
+  - type: input
+    id: risk-id
+    attributes:
+      label: Risk ID
+      placeholder: RISK-001
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Risk description
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - technical
+        - schedule
+        - cost
+        - safety
+        - security
+        - organizational
+        - external
+  - type: dropdown
+    id: probability
+    attributes:
+      label: Probability
+      options:
+        - low
+        - medium
+        - high
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact
+      options:
+        - low
+        - medium
+        - high
+        - critical
+    validations:
+      required: true
+  - type: textarea
+    id: mitigation
+    attributes:
+      label: Mitigation measures
+  - type: input
+    id: owner
+    attributes:
+      label: Risk owner (role or user)
+  - type: input
+    id: review-cadence
+    attributes:
+      label: Review cadence
+      placeholder: weekly / at each decision point

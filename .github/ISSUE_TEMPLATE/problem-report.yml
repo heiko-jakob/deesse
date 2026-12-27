@@ -1,0 +1,62 @@
+name: Problem Report
+description: Report a defect, bug, or non-conformance
+title: "[Problem Report] "
+labels: ["problem-report", "process"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Traceability**
+        - Artifact ID: PR-
+        - Parent/Affected Product Issue: #
+        - Responsible Role: qa-manager
+
+        A **Problem Report** documents a defect or non-conformance against a product or requirement.
+  - type: input
+    id: problem-id
+    attributes:
+      label: Problem ID
+      placeholder: PR-001
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+    validations:
+      required: true
+  - type: input
+    id: affected-product
+    attributes:
+      label: Affected product / baseline issue
+      placeholder: "#"
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - minor
+        - major
+        - critical
+        - blocker
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce / observed behaviour
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+  - type: textarea
+    id: root-cause
+    attributes:
+      label: Root cause (if known)
+  - type: dropdown
+    id: requires-change-request
+    attributes:
+      label: Requires change request?
+      options:
+        - no
+        - yes

@@ -1,0 +1,64 @@
+name: Inspection
+description: Record an inspection or verification result
+title: "[Inspection] "
+labels: ["inspection", "process"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Traceability**
+        - Artifact ID: INSP-
+        - Parent/Affected Product Issue: #
+        - Responsible Role: qa-manager
+
+        An **Inspection** records the verification or review of a product or requirement.
+  - type: input
+    id: inspection-id
+    attributes:
+      label: Inspection ID
+      placeholder: INSP-001
+    validations:
+      required: true
+  - type: input
+    id: target-product
+    attributes:
+      label: Target product issue
+      placeholder: "#"
+    validations:
+      required: true
+  - type: input
+    id: target-requirement
+    attributes:
+      label: Target requirement issue
+      placeholder: "#"
+  - type: dropdown
+    id: method
+    attributes:
+      label: Inspection method
+      options:
+        - review
+        - test
+        - analysis
+        - demonstration
+        - inspection
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Links to CI runs, commit SHAs, test logs, or other evidence
+  - type: textarea
+    id: defects-found
+    attributes:
+      label: Defects found
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Verdict
+      options:
+        - passed
+        - passed-with-conditions
+        - failed
+    validations:
+      required: true
