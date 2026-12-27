@@ -19,7 +19,7 @@ All contributions must follow this guide and the repository rules in `AGENTS.md`
 1. Open or identify an issue using the appropriate template in `.github/ISSUE_TEMPLATE/`.
 2. Describe the problem or need, the intended result, and acceptance criteria. Record relevant constraints, risks, and dependencies in the issue.
 3. Identify the affected requirements and project products. For a process change, identify the affected activities, roles, and decision points as well.
-4. Agree on the scope in the issue before implementation. Split work into separate issues when it has independently reviewable outcomes.
+4. Agree on the scope in the issue before implementation. Split work into separate issues when it has independently reviewable outcomes **or when distinct work items require different issue templates**. Cross-link related issues and record their dependencies so that the overall change remains traceable.
 
 ### 2. Select the branch and prepare the change
 
