@@ -1,26 +1,61 @@
 # Contributing
 
-All contributions must follow the rules in `AGENTS.md` and the V-Modell XT aligned process.
+All contributions must follow this guide and the repository rules in `AGENTS.md`. This project uses a lightweight, repository-specific workflow aligned with **V-Modell XT** concepts. Apply the documented products, activities, roles, and decision points that are relevant to the change; do not assume that the repository implements the complete V-Modell XT reference model.
 
 ## Rules
 
-1. **Every change requires an issue.** No work and no commit without a valid issue ticket.
-2. Link the issue in the pull request (`Closes #N`).
-3. Prefer process-model changes (products, activities, decision points) over ad-hoc code when the change is process-related.
-4. Keep bootstrap idempotent.
-5. Do not commit secrets.
-6. English Only. 
+1. **Every change requires an issue.** Do not start implementation work or create a change commit without a valid issue in this repository.
+2. **Maintain traceability.** Reference the issue from the pull request (`Closes #N`) and link relevant requirements, products, verification evidence, and decisions back to it.
+3. **Treat process artifacts as project products.** For process-related changes, update the relevant product, activity, role, or decision-point documentation instead of relying on undocumented conventions.
+4. **Identify affected decision points.** Before requesting approval, check the required products and evidence for each affected decision point. Obtain the approval required by the documented decision point.
+5. **Keep bootstrap idempotent.** Changes to bootstrap behavior must preserve safe repeated execution and include appropriate verification evidence.
+6. **Do not commit secrets** or other credentials.
+7. **Use English** for repository content, issues, and pull requests.
 
-## Workflow
+## Contribution workflow
 
-1. Open an issue using one of the templates in `.github/ISSUE_TEMPLATE/`.
-2. Create a feature branch from `master`.
-3. Make the change.
-4. Open a pull request that references the issue.
-5. Ensure the decision-point relevant products (documentation, tests, evidence, pull request) are updated and linked in a comment in the issue tracker.
+### 1. Initiate and plan the change
 
+1. Open or identify an issue using the appropriate template in `.github/ISSUE_TEMPLATE/`.
+2. Describe the problem or need, the intended result, and acceptance criteria. Record relevant constraints, risks, and dependencies in the issue.
+3. Identify the affected requirements and project products. For a process change, identify the affected activities, roles, and decision points as well.
+4. Agree on the scope in the issue before implementation. Split work into separate issues when it has independently reviewable outcomes.
+
+### 2. Prepare the change
+
+1. Create a feature branch from `master`, using a name that describes the change.
+2. Keep the change focused on the issue and make progress reviewable.
+3. Update the relevant product or design documentation before or alongside implementation when the change affects architecture, requirements, interfaces, or the process itself.
+
+### 3. Implement and verify
+
+1. Implement the agreed change and update all affected products.
+2. Verify the result against the issue's acceptance criteria and applicable requirements.
+3. Record the verification approach and its results as evidence. Link that evidence from the issue or the relevant product documentation.
+4. For bootstrap changes, verify repeated execution and document the result.
+5. If a decision point is affected, ensure its required products are complete and obtain the documented approval before treating that gate as passed.
+
+### 4. Review and deliver
+
+1. Open a pull request against `master` and include `Closes #N` for the issue.
+2. Summarize the change, its rationale, affected products and decision points, and the verification performed.
+3. Complete the V-Modell XT alignment checklist in the pull-request template.
+4. Address review feedback and update the affected products and evidence.
+5. Link the pull request and final verification evidence in the issue tracker. Close the issue through the pull request only when its acceptance criteria are met.
+
+## Repository process references
+
+- [Process documentation](docs/process/README.md)
+- [Products](docs/process/products.md)
+- [Decision points](docs/process/decision-points.md)
+- [Issue templates](.github/ISSUE_TEMPLATE/)
+- [Pull-request template](.github/PULL_REQUEST_TEMPLATE.md)
+
+The process documentation describes the repository's currently defined products and decision points. Where a product, role, activity, or gate has not yet been defined, record the gap in the issue rather than inventing a project rule.
 
 ## Local checks
+
+The following Make targets are planned for Phase 1; they are not yet established as available checks:
 
 ```bash
 make test
@@ -28,4 +63,4 @@ make test-bootstrap
 make test-process-conformance
 ```
 
-(These targets are planned for Phase 1.)
+Until these targets are implemented, run the checks applicable to the changed files and describe the commands and results in the pull request.
