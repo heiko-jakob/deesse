@@ -55,6 +55,8 @@ Apply these rules to each branch type:
 6. **`develop`:** Use it only when this branch is part of the active project strategy. It is an integration line, not automatically a releasable baseline. Accept feature and development bug-fix branches through pull requests and verification. If the repository does not currently have `develop`, do not create or assume it implicitly; use the documented active integration line.
 7. **`maintenance/*`:** Keep each branch tied to a clearly identified supported release/version. Accept only changes applicable to that version, with issue traceability and verification against that line. Record whether a fix must also be propagated to newer supported lines.
 
+**Branch selection procedure**
+
 1. Select the branch type that matches the work and the project's active branching strategy.
 2. Confirm the affected product version and the active source/integration line in the issue.
 3. Create the work branch from that appropriate existing line. **Do not assume that `master` is always the correct starting point.**
