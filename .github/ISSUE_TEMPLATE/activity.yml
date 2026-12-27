@@ -1,0 +1,41 @@
+name: Activity
+description: Define a V-Modell XT activity (Aktivität)
+title: "[Activity] "
+labels: ["activity", "process"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An **Activity** produces one or more products.
+  - type: input
+    id: activity-id
+    attributes:
+      label: Activity ID
+      placeholder: configure-identity
+    validations:
+      required: true
+  - type: textarea
+    id: produces
+    attributes:
+      label: Products produced
+      description: List of product IDs this activity creates
+    validations:
+      required: true
+  - type: dropdown
+    id: responsible-role
+    attributes:
+      label: Responsible role
+      options:
+        - bootstrap-operator
+        - system-owner
+        - security-owner
+        - project-manager
+        - requirements-engineer
+        - architect
+        - developer
+        - tester
+        - other
+  - type: textarea
+    id: description
+    attributes:
+      label: Description

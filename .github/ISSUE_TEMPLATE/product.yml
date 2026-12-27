@@ -1,0 +1,50 @@
+name: Product
+description: Create or update a V-Modell XT product (Produkt)
+title: "[Product] "
+labels: ["product", "process"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A **Product** (Produkt) is a result that must reach a defined state for a decision point.
+  - type: input
+    id: product-id
+    attributes:
+      label: Product ID
+      description: Stable identifier (e.g. installation-context)
+      placeholder: product-id
+    validations:
+      required: true
+  - type: dropdown
+    id: product-type
+    attributes:
+      label: Product type
+      options:
+        - configuration
+        - identity
+        - verification-evidence
+        - decision-record
+        - requirement
+        - architecture
+        - design
+        - build
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What this product represents and its expected content
+    validations:
+      required: true
+  - type: textarea
+    id: producing-activity
+    attributes:
+      label: Producing activity
+      description: Which activity creates this product
+  - type: textarea
+    id: decision-points
+    attributes:
+      label: Decision points
+      description: Decision points that require this product

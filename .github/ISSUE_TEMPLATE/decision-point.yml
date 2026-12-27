@@ -1,0 +1,31 @@
+name: Decision Point
+description: Define or evaluate a V-Modell XT decision point (Entscheidungspunkt)
+title: "[Decision Point] "
+labels: ["decision-point", "process"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A **Decision Point** (Entscheidungspunkt) is a quality gate where the project progress is evaluated based on the state of required products.
+  - type: input
+    id: decision-point-id
+    attributes:
+      label: Decision point ID
+      placeholder: installation-ready
+    validations:
+      required: true
+  - type: textarea
+    id: required-products
+    attributes:
+      label: Required products
+      description: List of products that must be finished
+    validations:
+      required: true
+  - type: textarea
+    id: required-approvals
+    attributes:
+      label: Required approvals / roles
+  - type: textarea
+    id: evaluation-criteria
+    attributes:
+      label: Evaluation criteria
