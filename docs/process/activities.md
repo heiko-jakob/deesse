@@ -1,4 +1,4 @@
-# Activities (Aktivitäten)
+# Activities
 
 ## Purpose
 
