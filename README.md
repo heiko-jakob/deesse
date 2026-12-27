@@ -9,9 +9,9 @@ Déesse brings DevOps practices to engineering beyond software, unifying workflo
 
 ## What It Is
 
-Déesse is a DevOps suite for engineering as a whole — not only for software, but for electronics and mechanics as well.
+Déesse is being designed as a process-driven engineering suite for software, electronics, and mechanical systems.
 
-It is a software suite for the continuous development, assurance, verification, and evolution of safe and evolvable software, electronics, and mechanics systems.
+Its intended purpose is to support the continuous development, assurance, verification, and evolution of safe and evolvable systems across those domains.
 
 The suite models key concepts of the **V-Model XT**, including:
 
@@ -41,7 +41,7 @@ The suite helps organizations:
 - Configure project-specific process models
 - Continuously evolve safe and adaptable systems
 
-The system is not merely a documentation tool. Its core process elements are **executable**.
+The design goal is to go beyond documentation: core process elements are intended to become **executable**. This is a target capability, not a claim that a process engine is currently implemented.
 
 ---
 
@@ -114,12 +114,12 @@ Déesse supports the *process* aspects of the following standards (lifecycle, ev
 ## Guiding Principles
 
 ### Process as an Executable Model
-Roles, products, activities, dependencies, and decision points are stored as structured models. Concrete tasks and validations are derived from these models.
+Roles, products, activities, dependencies, and decision points are intended to be stored as structured models. Concrete tasks and validations are intended to be derived from those models.
 
 ### Bootstrap as an Internal Project
 The installation is represented as a special internal project with the fixed identifier `system-bootstrap`.
 
-The minimal system kernel creates this project. The project then creates and manages the tasks required to complete the installation.
+The intended minimal system kernel creates this project. The project then manages the tasks required to complete the installation.
 
 ### Idempotency
 Deployment, migrations, and bootstrap operations must be safely repeatable. Repeated execution must not create duplicate projects, tasks, roles, or configuration entries.
@@ -137,7 +137,7 @@ Process models, project profiles, and domain objects should be versioned and ext
 
 ## Architecture Overview
 
-The suite consists of three logically separated layers:
+The following is a **target architecture**, not a description of currently implemented components. It separates the intended system into three logical layers:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -319,7 +319,9 @@ decision_points:
 
 ---
 
-## Repository Structure
+## Target Repository Structure
+
+The following tree is a proposed target structure. Directories and components shown here are not necessarily present in the current repository.
 
 ```
 deesee/
@@ -464,7 +466,7 @@ Project
 
 ### Project
 
-A project is a concrete instance of a process profile:
+The intended domain model treats a project as a concrete instance of a process profile:
 
 ```yaml
 project:
@@ -477,7 +479,7 @@ project:
 
 ### Task
 
-A task is created from an activity within a project:
+The intended model creates a task from an activity within a project:
 
 ```yaml
 task:
@@ -676,63 +678,11 @@ Verification takes place at several levels.
 
 ---
 
-## Local Development
+## Development Status
 
-### Prerequisites
+This repository is currently at the process-model and documentation foundation stage. The process concepts and target architecture are being defined, but the application runtime, database migrations, bootstrap kernel, process/task engines, Kubernetes deployment, and automated conformance checks are not yet implemented.
 
-- Git
-- A Kubernetes cluster (e.g. [kind](https://kind.sigs.k8s.io/), [minikube](https://minikube.sigs.k8s.io/), or k3s)
-- [kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/)
-- The runtime environment required by the services
-- The database defined by the development profile
-
-### Clone the Repository
-
-```bash
-git clone https://github.com/heiko-jakob/deesse
-cd deesee
-```
-
-### Deploy to a Kubernetes Cluster
-
-```bash
-kubectl apply -f infrastructure/kubernetes/
-```
-
-### Run Migrations
-
-```bash
-make migrate
-```
-
-### Run Bootstrap
-
-```bash
-make bootstrap
-```
-
-The bootstrap command must be repeatable:
-
-```bash
-make bootstrap
-make bootstrap
-```
-
-The second invocation must not create duplicate projects or tasks.
-
-### Run Tests
-
-```bash
-make test
-```
-
-### Validate Process Conformance
-
-```bash
-make test-process-conformance
-```
-
----
+The deployment, bootstrap, state, and verification descriptions elsewhere in this README express intended behavior and acceptance goals. Treat them as design material until corresponding code, tests, and operational evidence exist.
 
 ## Bootstrap Definition of Done
 
@@ -833,13 +783,7 @@ Contributions should preserve the following properties:
 - Domain logic remains independent of external integrations
 - New features include automated tests
 
-Before submitting a pull request, run:
-
-```bash
-make test
-make test-bootstrap
-make test-process-conformance
-```
+No standard build, test, or Make targets are established yet. Until executable checks are added, verify the changed documentation and links, and describe the checks actually performed in the pull request. See [CONTRIBUTING](CONTRIBUTING.md#local-checks).
 
 ### The Branches
 
@@ -850,7 +794,7 @@ make test-process-conformance
 | `bugfix/*`     | Fixing a normal bug during development               | Short-lived       |
 | `release/*`    | Preparing a specific version (e.g. `release/2.4.0`)  | Days to weeks     |
 | `hotfix/*`     | Urgent fix for a production issue                    | Very short-lived  |
-| `develop`      | Integration branch for upcoming development (GitFlow) | Permanent         |
+| `develop`      | Optional integration branch when GitFlow is explicitly selected | Only while that strategy is active |
 | `maintenance/*`| Maintaining older supported versions                 | Long-term         |
 
 ---
