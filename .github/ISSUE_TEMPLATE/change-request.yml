@@ -1,0 +1,66 @@
+name: Change Request
+description: Request a change to scope, requirements, or baselined products
+title: "[Change Request] "
+labels: ["change-request", "process"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Traceability**
+        - Artifact ID: CR-
+        - Parent/Affected Product Issue: #
+        - Responsible Role: change-control-board
+
+        A **Change Request** proposes a modification to products, requirements, or the process baseline.
+  - type: input
+    id: change-id
+    attributes:
+      label: Change ID
+      placeholder: CR-001
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description of the change
+    validations:
+      required: true
+  - type: textarea
+    id: justification
+    attributes:
+      label: Justification
+    validations:
+      required: true
+  - type: textarea
+    id: affected-items
+    attributes:
+      label: Affected products / baselines / requirements
+      description: List issue numbers or IDs
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact evaluation
+      description: Technical, schedule, cost, and risk impact
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - low
+        - medium
+        - high
+        - critical
+  - type: dropdown
+    id: decision
+    attributes:
+      label: Change Decision
+      options:
+        - pending
+        - accepted
+        - rejected
+        - deferred
+  - type: input
+    id: approver
+    attributes:
+      label: Approver (CCB)
+      placeholder: "@username"

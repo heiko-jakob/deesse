@@ -1,0 +1,67 @@
+name: Role
+description: Define or assign a V-Modell XT role
+title: "[Role] "
+labels: ["role", "process"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Traceability**
+        - Artifact ID: ROLE-
+        - Related Product Issue: #
+        - Responsible Role: (self)
+
+        A **Role** defines responsibilities and authorities in the project.
+  - type: input
+    id: role-id
+    attributes:
+      label: Role ID
+      placeholder: system-owner
+    validations:
+      required: true
+  - type: input
+    id: role-name
+    attributes:
+      label: Role name
+      placeholder: System Owner
+    validations:
+      required: true
+  - type: dropdown
+    id: role-type
+    attributes:
+      label: Role type
+      options:
+        - project-manager
+        - qa-manager
+        - system-architect
+        - developer
+        - configuration-manager
+        - requirements-engineer
+        - change-control-board
+        - bootstrap-operator
+        - system-owner
+        - security-owner
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: responsibilities
+    attributes:
+      label: Responsibilities
+      description: What this role is accountable for
+    validations:
+      required: true
+  - type: textarea
+    id: required-competences
+    attributes:
+      label: Required competences
+  - type: input
+    id: assigned-user
+    attributes:
+      label: Assigned GitHub user
+      placeholder: "@username"
+  - type: input
+    id: deputy
+    attributes:
+      label: Deputy
+      placeholder: "@username"

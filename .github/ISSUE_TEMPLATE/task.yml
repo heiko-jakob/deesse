@@ -1,0 +1,60 @@
+name: Task
+description: Create a concrete work package derived from an activity
+title: "[Task] "
+labels: ["task", "process"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Traceability**
+        - Artifact ID: TASK-
+        - Parent/Affected Product Issue: #
+        - Responsible Role: developer
+
+        A **Task** is a concrete, actionable work package derived from an activity.
+  - type: input
+    id: task-id
+    attributes:
+      label: Task ID
+      placeholder: TASK-001
+    validations:
+      required: true
+  - type: input
+    id: parent-activity
+    attributes:
+      label: Parent activity issue
+      placeholder: "#"
+    validations:
+      required: true
+  - type: input
+    id: parent-product
+    attributes:
+      label: Parent product issue
+      placeholder: "#"
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+    validations:
+      required: true
+  - type: textarea
+    id: definition-of-done
+    attributes:
+      label: Definition of Done
+    validations:
+      required: true
+  - type: dropdown
+    id: responsible-role
+    attributes:
+      label: Responsible role
+      options:
+        - project-manager
+        - qa-manager
+        - system-architect
+        - developer
+        - configuration-manager
+        - requirements-engineer
+        - bootstrap-operator
+        - system-owner
+        - security-owner
+        - other

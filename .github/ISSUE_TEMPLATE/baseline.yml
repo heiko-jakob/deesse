@@ -1,0 +1,44 @@
+name: Baseline
+description: Define a configuration or product baseline
+title: "[Baseline] "
+labels: ["baseline", "process"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Traceability**
+        - Artifact ID: BL-
+        - Parent/Affected Product Issue: #
+        - Responsible Role: configuration-manager
+
+        A **Baseline** freezes a set of product versions for a decision point.
+  - type: input
+    id: baseline-id
+    attributes:
+      label: Baseline ID
+      placeholder: BL-001
+    validations:
+      required: true
+  - type: textarea
+    id: included-products
+    attributes:
+      label: Included products
+      description: List of product issues and their versions / commit SHAs
+    validations:
+      required: true
+  - type: input
+    id: target-decision-point
+    attributes:
+      label: Target decision point issue
+      placeholder: "#"
+  - type: dropdown
+    id: state
+    attributes:
+      label: Baseline state
+      options:
+        - planned
+        - in-progress
+        - submitted
+        - completed
+    validations:
+      required: true
