@@ -43,56 +43,71 @@ The suite helps organizations:
 
 The system is not merely a documentation tool. Its core process elements are **executable**.
 
-By deesee covered standards:
-Lifecycle and Process
-ISO/IEC/IEEE 12207:2026 – Software life cycle processes
-ISO/IEC/IEEE 15288:2023 – System life cycle processes
-ISO/IEC/IEEE 29148:2018 – Requirements engineering
-ISO 9001:2026 – Quality management system requirements
-Agile Manifesto – Values and principles for Agile development
-Scrum Guide – Scrum framework (roles, events, artifacts, and rules)
-V-Modell XT – Process model used for IT projects in the German federal administration
-UML (Unified Modeling Language) – OMG specification for structural and behavioral modeling
-Software Quality and Traceability
-ISO/IEC 25010:2023 – System and software quality models
-ISO/IEC/IEEE 24765:2017 – Standard vocabulary for systems and software engineering
-ISO/IEC/IEEE 29119 series – Software testing concepts and processes (project selects applicable parts)
-OWASP ASVS – Application Security Verification Standard
-OWASP SAMM – Software Assurance Maturity Model
-NIST SSDF – Secure Software Development Framework
-Regulatory Requirements and Sector Guidance (process-relevant aspects)
-NIS2 Directive (EU) 2022/2555 – Cybersecurity risk-management, incident-reporting, governance
-DORA (EU) 2022/2554 – Digital operational resilience (ICT risk, third-party risk)
-Machinery Regulation (EU) 2023/1230 – Machinery requirements (applies from 20 January 2027)
-ISO/SAE 21434 – Road-vehicle cybersecurity engineering
-IEC 62443 series – Security for industrial automation and control systems
-EU Cyber Resilience Act (EU) 2024/2847 – Cybersecurity requirements for products with digital elements
-EU AI Act (EU) 2024/1689 – Risk-based requirements for AI systems
-Digital Omnibus on AI (EU) 2026/1744 – Amendments to the AI Act
-GDPR (EU) 2016/679 – Data protection, transparency, security, and records obligations
-ISO/IEC 42001:2023 – Artificial intelligence management system
-ISO/IEC 27001:2022 – Information security management system
-NIST AI Risk Management Framework – AI governance and risk management guidance
-EBA Guidelines on ICT and security risk management
-Safety and High-Integrity Engineering (process-related parts)
-IEC 61508 – Functional safety
-IEC 61511 – Functional safety for safety instrumented systems
-ISO 26262 series – Functional safety for road vehicles
-DO-178C – Software considerations for airborne systems
-DO-330 – Software tool qualification
-DO-254 – Design assurance for airborne electronic hardware
-IEC 62304 – Medical device software life cycle processes
-EN 50716:2023 – Railway applications – Requirements for software development
-ISO 21448:2022 – Safety of the intended functionality (SOTIF)
-MISRA C / MISRA C++ – Coding guidelines
-SEI CERT C – Secure coding guidance
-Additional Process-Related References
-ISO 12100:2010 – Machinery safety principles and risk assessment
-ISO 13849-1:2023 – Safety-related parts of machinery control systems
-IEC 62061 – Functional safety of machinery
-SPDX / CycloneDX / OpenVEX / SLSA – Supply-chain and provenance processes
-OWASP Top 10 for LLM Applications – Security risks for LLM-based applications
-Model Context Protocol – Protocol for connecting AI applications to tools and data sources
+---
+
+## Domains and Profiles
+
+| Category | Name                    | Type / Scope                      | Implemented & supported | Since version |
+|----------|-------------------------|-----------------------------------|-------------------------|---------------|
+| Domain   | Software                | Primary domain                    | No                      | —             |
+| Domain   | Electronics             | Primary domain                    | No                      | —             |
+| Domain   | Mechanics               | Primary domain                    | No                      | —             |
+| Profile  | bootstrap-minimal       | Installation / system bootstrap   | No                      | —             |
+| Profile  | small-project           | Lightweight projects              | No                      | —             |
+| Profile  | agile                   | Agile / Scrum-oriented            | No                      | —             |
+| Profile  | incremental             | Incremental development           | No                      | —             |
+| Profile  | safety-critical         | High-integrity / safety processes | No                      | —             |
+| Profile  | regulated               | Regulated environments            | No                      | —             |
+| Profile  | research                | Research-oriented                 | No                      | —             |
+| Profile  | continuous-evolution    | Continuous evolution focus        | No                      | —             |
+
+---
+
+## Standards
+
+Déesse supports the *process* aspects of the following standards (lifecycle, evidence, traceability, roles, decision points). It does not by itself confer product certification.
+
+| Standard                              | Scope / Focus                          | Implemented & supported | Since version |
+|---------------------------------------|----------------------------------------|-------------------------|---------------|
+| ISO/IEC/IEEE 12207:2026               | Software life cycle processes          | No                      | —             |
+| ISO/IEC/IEEE 15288:2023               | System life cycle processes            | No                      | —             |
+| ISO/IEC/IEEE 29148:2018               | Requirements engineering               | No                      | —             |
+| ISO 9001:2026                         | Quality management                     | No                      | —             |
+| V-Modell XT                           | Process model (reference)              | No                      | —             |
+| ISO/IEC 25010:2023                    | Product quality model                  | No                      | —             |
+| IEC 61508                             | Functional safety                      | No                      | —             |
+| ISO 26262                             | Automotive functional safety           | No                      | —             |
+| DO-178C / DO-254 / DO-330             | Airborne software / hardware / tools   | No                      | —             |
+| IEC 62304                             | Medical device software                | No                      | —             |
+| ISO/SAE 21434                         | Automotive cybersecurity               | No                      | —             |
+| IEC 62443                             | Industrial automation security         | No                      | —             |
+| EU AI Act + Digital Omnibus           | AI risk management                     | No                      | —             |
+| Machinery Regulation (EU) 2023/1230   | Machinery safety (from 2027)           | No                      | —             |
+| NIST SSDF / OWASP ASVS / SAMM         | Secure development                     | No                      | —             |
+| ISO/IEC 27001:2022                    | Information security management        | No                      | —             |
+| ISO/IEC 42001:2023                    | AI management system                   | No                      | —             |
+| Agile Manifesto                       | Values and principles for Agile        | No                      | —             |
+| Scrum Guide                           | Scrum framework                        | No                      | —             |
+| UML                                   | Structural and behavioral modeling     | No                      | —             |
+| EN 50716:2023                         | Railway software development           | No                      | —             |
+| ISO 21448:2022                        | Safety of the intended functionality   | No                      | —             |
+| MISRA C / MISRA C++                   | Coding guidelines                      | No                      | —             |
+| SEI CERT C                            | Secure coding guidance                 | No                      | —             |
+| ISO 12100:2010                        | Machinery safety principles            | No                      | —             |
+| ISO 13849-1:2023                      | Safety-related parts of control systems| No                      | —             |
+| IEC 62061                             | Functional safety of machinery         | No                      | —             |
+| SPDX / CycloneDX / OpenVEX / SLSA     | Supply-chain and provenance            | No                      | —             |
+| OWASP Top 10 for LLM Applications     | LLM application security risks         | No                      | —             |
+| Model Context Protocol                | AI tool and data source connectivity   | No                      | —             |
+| NIS2 Directive (EU) 2022/2555         | Cybersecurity risk management          | No                      | —             |
+| DORA (EU) 2022/2554                   | Digital operational resilience         | No                      | —             |
+| EU Cyber Resilience Act (EU) 2024/2847| Cybersecurity for digital products     | No                      | —             |
+| GDPR (EU) 2016/679                    | Data protection                        | No                      | —             |
+| NIST AI Risk Management Framework     | AI governance and risk management      | No                      | —             |
+| EBA Guidelines on ICT and security    | ICT and security risk management       | No                      | —             |
+| IEC 61511                             | Functional safety for SIS              | No                      | —             |
+| ISO/IEC/IEEE 24765:2017               | Vocabulary for systems and software    | No                      | —             |
+| ISO/IEC/IEEE 29119 series             | Software testing                       | No                      | —             |
 
 ---
 
@@ -499,6 +514,25 @@ decision_point:
     - verify-installation
 ```
 
+### Multi-Domain Artifacts
+
+Déesse treats design and verification artifacts from software, electronics, and mechanical engineering as first-class products and evidence inside the same process model.
+
+**Example**  
+Requirement: “Housing must provide IP65 protection”  
+- Linked products: mechanical CAD model, electronics enclosure interface drawing  
+- Evidence: sealing simulation result, prototype water-ingress test report  
+- Decision point: design baseline approved
+
+| Concept              | Software              | Electronics                  | Mechanical                     | Typical role in Déesse      |
+|----------------------|-----------------------|------------------------------|--------------------------------|-----------------------------|
+| Source artifact      | Source code           | Schematics, HDL              | CAD models, drawings           | Product (design)            |
+| Build artifact       | Object / binary       | Gerber, drill files          | STEP, toolpaths, STL           | Product (build)             |
+| Dependency list      | Link / SBOM           | BOM                          | Parts / material list          | Product (configuration)     |
+| Verification result  | Test results          | Simulation / SI/PI results   | FEA / CFD / test results       | Evidence (verification)     |
+
+The complete domain mapping table and rules belong in the process documentation (e.g. `model/profiles/domain-mapping.md` or equivalent), corresponding to V-Modell XT process documentation / Arbeitshilfe rather than a Requirement or Decision product.
+
 ---
 
 ## State Model
@@ -731,16 +765,7 @@ project:
   strategy: incremental
 ```
 
-Possible profiles include:
-
-- `bootstrap-minimal`
-- `small-project`
-- `agile`
-- `incremental`
-- `safety-critical`
-- `regulated`
-- `research`
-- `continuous-evolution`
+Possible profiles include those listed in the Domains and Profiles table above.
 
 Each profile may define its own roles, products, activities, decision points, evidence requirements, and tailoring rules.
 
