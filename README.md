@@ -41,7 +41,58 @@ The suite helps organizations:
 - Configure project-specific process models
 - Continuously evolve safe and adaptable systems
 
-The system is not merely a documentation tool for the V-Model XT. Its core process elements are **executable**.
+The system is not merely a documentation tool. Its core process elements are **executable**.
+
+By deesee covered standards:
+Lifecycle and Process
+ISO/IEC/IEEE 12207:2026 – Software life cycle processes
+ISO/IEC/IEEE 15288:2023 – System life cycle processes
+ISO/IEC/IEEE 29148:2018 – Requirements engineering
+ISO 9001:2026 – Quality management system requirements
+Agile Manifesto – Values and principles for Agile development
+Scrum Guide – Scrum framework (roles, events, artifacts, and rules)
+V-Modell XT – Process model used for IT projects in the German federal administration
+UML (Unified Modeling Language) – OMG specification for structural and behavioral modeling
+Software Quality and Traceability
+ISO/IEC 25010:2023 – System and software quality models
+ISO/IEC/IEEE 24765:2017 – Standard vocabulary for systems and software engineering
+ISO/IEC/IEEE 29119 series – Software testing concepts and processes (project selects applicable parts)
+OWASP ASVS – Application Security Verification Standard
+OWASP SAMM – Software Assurance Maturity Model
+NIST SSDF – Secure Software Development Framework
+Regulatory Requirements and Sector Guidance (process-relevant aspects)
+NIS2 Directive (EU) 2022/2555 – Cybersecurity risk-management, incident-reporting, governance
+DORA (EU) 2022/2554 – Digital operational resilience (ICT risk, third-party risk)
+Machinery Regulation (EU) 2023/1230 – Machinery requirements (applies from 20 January 2027)
+ISO/SAE 21434 – Road-vehicle cybersecurity engineering
+IEC 62443 series – Security for industrial automation and control systems
+EU Cyber Resilience Act (EU) 2024/2847 – Cybersecurity requirements for products with digital elements
+EU AI Act (EU) 2024/1689 – Risk-based requirements for AI systems
+Digital Omnibus on AI (EU) 2026/1744 – Amendments to the AI Act
+GDPR (EU) 2016/679 – Data protection, transparency, security, and records obligations
+ISO/IEC 42001:2023 – Artificial intelligence management system
+ISO/IEC 27001:2022 – Information security management system
+NIST AI Risk Management Framework – AI governance and risk management guidance
+EBA Guidelines on ICT and security risk management
+Safety and High-Integrity Engineering (process-related parts)
+IEC 61508 – Functional safety
+IEC 61511 – Functional safety for safety instrumented systems
+ISO 26262 series – Functional safety for road vehicles
+DO-178C – Software considerations for airborne systems
+DO-330 – Software tool qualification
+DO-254 – Design assurance for airborne electronic hardware
+IEC 62304 – Medical device software life cycle processes
+EN 50716:2023 – Railway applications – Requirements for software development
+ISO 21448:2022 – Safety of the intended functionality (SOTIF)
+MISRA C / MISRA C++ – Coding guidelines
+SEI CERT C – Secure coding guidance
+Additional Process-Related References
+ISO 12100:2010 – Machinery safety principles and risk assessment
+ISO 13849-1:2023 – Safety-related parts of machinery control systems
+IEC 62061 – Functional safety of machinery
+SPDX / CycloneDX / OpenVEX / SLSA – Supply-chain and provenance processes
+OWASP Top 10 for LLM Applications – Security risks for LLM-based applications
+Model Context Protocol – Protocol for connecting AI applications to tools and data sources
 
 ---
 
