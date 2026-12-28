@@ -46,6 +46,7 @@ When selecting the next number, check both the files already present under `deci
 4. **Supersede** — An accepted ADR is never silently rewritten. To change an accepted decision, create a new ADR that supersedes it.
    - The new ADR includes `Supersedes: [ADR-NNNN](ADR-NNNN-short-title.md)`.
    - The old ADR updates only its status to Superseded and adds `Superseded by: [ADR-MMMM](ADR-MMMM-short-title.md)`.
+   - Move the superseded ADR’s entry from **Active (Accepted)** to **Historical (Superseded / Rejected / Deprecated)** in this index, and list the new ADR under **Active**.
    - Paths remain stable so existing links, issue/PR references, and git history continue to work.
 5. **Deprecate** — When a decision is retired without a replacement, set its status to Deprecated.
    - Move its entry from **Active (Accepted)** to **Historical (Superseded / Rejected / Deprecated)** in this index.
@@ -57,7 +58,7 @@ Every ADR must include:
 
 - Title
 - Status
-- Date (proposal date; update if the acceptance date is materially different)
+- Date accepted, Date valid since, Date valid until (see template)
 - Context
 - Decision
 - Rationale

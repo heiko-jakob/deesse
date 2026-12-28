@@ -6,8 +6,10 @@ Proposed
 
 ## Date
 
-YYYY-MM-DD
-<!-- Proposal date. Update if the acceptance date is materially different. -->
+- **Date accepted:** YYYY-MM-DD
+- **Date valid since:** YYYY-MM-DD
+- **Date valid until:** YYYY-MM-DD (or “indefinite” if still in force)
+
 
 ## Context
 
