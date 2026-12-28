@@ -1,66 +1,65 @@
 name: Change Request
-description: Request a change to scope, requirements, or baselined products
+description: Propose and assess a change to requirements, products, scope, or a baseline
 title: "[Change Request] "
 labels: ["change-request", "process"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Traceability**
-        - Artifact ID: CR-
-        - Parent/Affected Product Issue: #
-        - Responsible Role: change-control-board
-
-        A **Change Request** proposes a modification to products, requirements, or the process baseline.
-  - type: input
-    id: change-id
+        A **change request** proposes a change and records its rationale and impact.
+        Do not assume a change-control board, approver, or approval authority. Record a decision only when the applicable process defines who may make it.
+  - type: textarea
+    id: problem-need
     attributes:
-      label: Change ID
-      placeholder: CR-001
+      label: Problem or need
+      description: What problem, new need, or changed circumstance motivates this request?
     validations:
       required: true
   - type: textarea
-    id: description
+    id: proposed-change
     attributes:
-      label: Description of the change
+      label: Proposed change
+      description: Describe what should change and what should remain unchanged.
     validations:
       required: true
   - type: textarea
-    id: justification
+    id: rationale
     attributes:
-      label: Justification
+      label: Rationale
+      description: Explain why this change is appropriate.
+    validations:
+      required: true
+  - type: textarea
+    id: intended-outcome
+    attributes:
+      label: Intended outcome
+      description: What result should the proposed change achieve?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: State observable conditions that demonstrate the intended outcome.
     validations:
       required: true
   - type: textarea
     id: affected-items
     attributes:
-      label: Affected products / baselines / requirements
-      description: List issue numbers or IDs
+      label: Affected requirements, products, activities, roles, decision points, or baselines
+      description: List issue numbers or stable identifiers where available. Explain if impact is not yet known.
   - type: textarea
     id: impact
     attributes:
-      label: Impact evaluation
-      description: Technical, schedule, cost, and risk impact
-  - type: dropdown
-    id: priority
+      label: Impact assessment
+      description: Assess technical, schedule, cost, quality, security, compatibility, and project impact as applicable.
+  - type: textarea
+    id: risks-dependencies
     attributes:
-      label: Priority
-      options:
-        - low
-        - medium
-        - high
-        - critical
-  - type: dropdown
-    id: decision
+      label: Risks and dependencies
+      description: Identify new or changed risks, dependencies, and required follow-up work.
+  - type: textarea
+    id: decision-record
     attributes:
-      label: Change Decision
-      options:
-        - pending
-        - accepted
-        - rejected
-        - deferred
-  - type: input
-    id: approver
-    attributes:
-      label: Approver (CCB)
-      placeholder: "@username"
+      label: Decision and authority record (if decided)
+      description: Link the decision record and identify the authority defined by the applicable process. Leave pending if no authorized decision has been made.

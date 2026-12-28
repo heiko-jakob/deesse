@@ -1,21 +1,18 @@
 name: Role
-description: Define or assign a V-Modell XT role
+description: Define a formal process role and its responsibilities and authority
 title: "[Role] "
 labels: ["role", "process"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Traceability**
-        - Artifact ID: ROLE-
-        - Related Product Issue: #
-        - Responsible Role: (self)
-
-        A **Role** defines responsibilities and authorities in the project.
+        A **role definition** describes responsibilities, authority, accountability, and process participation.
+        This form defines a role; it does not assign a person or account. Project-specific role assignments are separate and must follow the applicable process.
   - type: input
     id: role-id
     attributes:
       label: Role ID
+      description: Stable identifier for the role definition.
       placeholder: system-owner
     validations:
       required: true
@@ -26,42 +23,51 @@ body:
       placeholder: System Owner
     validations:
       required: true
-  - type: dropdown
-    id: role-type
+  - type: textarea
+    id: purpose
     attributes:
-      label: Role type
-      options:
-        - project-manager
-        - qa-manager
-        - system-architect
-        - developer
-        - configuration-manager
-        - requirements-engineer
-        - change-control-board
-        - bootstrap-operator
-        - system-owner
-        - security-owner
-        - other
+      label: Problem or need / role purpose
+      description: Why is this role needed in the process?
     validations:
       required: true
   - type: textarea
     id: responsibilities
     attributes:
       label: Responsibilities
-      description: What this role is accountable for
+      description: Identify observable work and products the role performs, maintains, reviews, or delivers.
     validations:
       required: true
   - type: textarea
-    id: required-competences
+    id: authority
+    attributes:
+      label: Authority
+      description: State decisions or actions the role is authorized to make. If none are defined, say so explicitly.
+    validations:
+      required: true
+  - type: textarea
+    id: accountability
+    attributes:
+      label: Accountability
+      description: Identify the outcomes for which the role is answerable and any escalation responsibilities.
+  - type: textarea
+    id: participation
+    attributes:
+      label: Activity and decision-point participation
+      description: Link activity and decision-point identifiers where the process defines participation.
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints and independence requirements
+      description: Record applicable conflicts of interest, separation-of-duties, access, or other constraints. Do not invent mandatory rules.
+  - type: textarea
+    id: competences
     attributes:
       label: Required competences
-  - type: input
-    id: assigned-user
+      description: Knowledge or experience needed to perform the role.
+  - type: textarea
+    id: acceptance-criteria
     attributes:
-      label: Assigned GitHub user
-      placeholder: "@username"
-  - type: input
-    id: deputy
-    attributes:
-      label: Deputy
-      placeholder: "@username"
+      label: Role-definition acceptance criteria
+      description: State how the role's responsibilities, authority, and relationships will be checked for completeness and consistency.
+    validations:
+      required: true

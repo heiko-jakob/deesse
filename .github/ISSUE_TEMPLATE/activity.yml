@@ -1,41 +1,79 @@
 name: Activity
-description: Define a V-Modell XT activity (Aktivität)
+description: Define a repeatable unit of process work
 title: "[Activity] "
 labels: ["activity", "process"]
 body:
   - type: markdown
     attributes:
       value: |
-        An **Activity** produces one or more products.
+        An **activity** defines repeatable process work. It is not a concrete task instance.
+        Describe the purpose, applicability, inputs, outputs, participating roles, and completion criteria that apply.
   - type: input
     id: activity-id
     attributes:
       label: Activity ID
+      description: Stable identifier used by the process definition.
       placeholder: configure-identity
     validations:
       required: true
   - type: textarea
-    id: produces
+    id: purpose
     attributes:
-      label: Products produced
-      description: List of product IDs this activity creates
+      label: Problem or need / purpose
+      description: Why is this activity needed?
     validations:
       required: true
-  - type: dropdown
+  - type: textarea
+    id: applicability
+    attributes:
+      label: Applicability
+      description: When does this activity apply? State profile or project conditions where known.
+  - type: textarea
+    id: intended-outcome
+    attributes:
+      label: Intended outcome
+      description: What should exist or be achieved when the activity's work is complete?
+    validations:
+      required: true
+  - type: textarea
+    id: preconditions-dependencies
+    attributes:
+      label: Preconditions and dependencies
+      description: Conditions, preceding activities, products, or decisions needed before work starts.
+  - type: textarea
     id: responsible-role
     attributes:
       label: Responsible role
-      options:
-        - bootstrap-operator
-        - system-owner
-        - security-owner
-        - project-manager
-        - requirements-engineer
-        - architect
-        - developer
-        - tester
-        - other
+      description: Formal role identifier, if defined. Do not enter a person or account here.
   - type: textarea
-    id: description
+    id: participating-roles
     attributes:
-      label: Description
+      label: Participating roles
+      description: Formal role identifiers and their participation, where defined.
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Inputs
+      description: Products, information, prior decisions, or evidence needed.
+  - type: textarea
+    id: outputs
+    attributes:
+      label: Outputs
+      description: Products created or updated by this activity.
+  - type: textarea
+    id: completion-criteria
+    attributes:
+      label: Completion criteria / acceptance criteria
+      description: Observable conditions for considering the activity's work complete.
+    validations:
+      required: true
+  - type: textarea
+    id: verification-evidence
+    attributes:
+      label: Verification evidence
+      description: Evidence needed to demonstrate that the completion criteria were checked.
+  - type: textarea
+    id: traceability
+    attributes:
+      label: Related requirements, products, risks, and decision points
+      description: Link related issues or use stable identifiers where available.

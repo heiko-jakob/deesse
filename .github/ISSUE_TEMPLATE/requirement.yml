@@ -1,28 +1,25 @@
 name: Requirement
-description: Capture or evolve a requirement
+description: Capture or evolve a stakeholder, system, or quality requirement
 title: "[Requirement] "
 labels: ["requirement", "process"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Traceability**
-        - Artifact ID: REQ-
-        - Parent/Affected Product Issue: #
-        - Responsible Role: requirements-engineer
-
-        A **Requirement** states a stakeholder need or system property that must be satisfied.
+        A **requirement** states a stakeholder need or system property that must be satisfied.
+        Write the requirement so that its satisfaction can be assessed.
   - type: input
     id: requirement-id
     attributes:
       label: Requirement ID
+      description: Stable identifier for traceability.
       placeholder: REQ-001
     validations:
       required: true
   - type: dropdown
     id: type
     attributes:
-      label: Type
+      label: Requirement type
       options:
         - functional
         - non-functional
@@ -37,12 +34,16 @@ body:
     id: statement
     attributes:
       label: Requirement statement
+      description: State the required behavior, property, or constraint unambiguously.
     validations:
       required: true
   - type: textarea
     id: rationale
     attributes:
-      label: Rationale
+      label: Stakeholder problem or need / rationale
+      description: Explain the source and reason for the requirement.
+    validations:
+      required: true
   - type: dropdown
     id: priority
     attributes:
@@ -54,10 +55,17 @@ body:
         - wont
     validations:
       required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance or verification criteria
+      description: State measurable or otherwise assessable conditions for satisfaction.
+    validations:
+      required: true
   - type: dropdown
     id: verification-method
     attributes:
-      label: Verification method
+      label: Verification method (if known)
       options:
         - test
         - inspection
@@ -67,9 +75,9 @@ body:
   - type: input
     id: source
     attributes:
-      label: Source / stakeholder
-  - type: input
-    id: parent-product
+      label: Source or stakeholder
+  - type: textarea
+    id: allocated-products
     attributes:
-      label: Parent product issue
-      placeholder: "#"
+      label: Allocated or related products
+      description: Product identifiers or issue numbers, where known.

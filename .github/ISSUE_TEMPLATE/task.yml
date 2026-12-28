@@ -1,60 +1,65 @@
 name: Task
-description: Create a concrete work package derived from an activity
+description: Record a concrete work package derived from an activity
 title: "[Task] "
 labels: ["task", "process"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Traceability**
-        - Artifact ID: TASK-
-        - Parent/Affected Product Issue: #
-        - Responsible Role: developer
-
-        A **Task** is a concrete, actionable work package derived from an activity.
+        A **task** is a concrete project work item derived from an activity definition. It records execution; it does not redefine the activity or automatically accept its outputs.
   - type: input
     id: task-id
     attributes:
       label: Task ID
+      description: Stable identifier for this task instance.
       placeholder: TASK-001
     validations:
       required: true
   - type: input
     id: parent-activity
     attributes:
-      label: Parent activity issue
-      placeholder: "#"
+      label: Parent activity issue or identifier
+      placeholder: "# or activity-id"
     validations:
       required: true
-  - type: input
-    id: parent-product
-    attributes:
-      label: Parent product issue
-      placeholder: "#"
   - type: textarea
-    id: description
+    id: purpose
     attributes:
-      label: Description
+      label: Problem or need
+      description: What concrete work is required and why?
+    validations:
+      required: true
+  - type: textarea
+    id: intended-outcome
+    attributes:
+      label: Intended outcome
+      description: What should this task produce or change?
     validations:
       required: true
   - type: textarea
     id: definition-of-done
     attributes:
-      label: Definition of Done
+      label: Completion and acceptance criteria
+      description: State observable conditions for completing this task. Do not equate task completion with product acceptance.
     validations:
       required: true
-  - type: dropdown
+  - type: textarea
     id: responsible-role
     attributes:
       label: Responsible role
-      options:
-        - project-manager
-        - qa-manager
-        - system-architect
-        - developer
-        - configuration-manager
-        - requirements-engineer
-        - bootstrap-operator
-        - system-owner
-        - security-owner
-        - other
+      description: Formal role identifier, if assigned by the applicable project process. Do not enter a contribution capacity here.
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Inputs and dependencies
+      description: Required products, information, preceding tasks, or decisions.
+  - type: textarea
+    id: outputs
+    attributes:
+      label: Expected products and outputs
+      description: Products created or updated by this task.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Verification evidence
+      description: Checks and records needed to demonstrate task completion.

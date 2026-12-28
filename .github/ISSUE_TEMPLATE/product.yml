@@ -1,18 +1,19 @@
 name: Product
-description: Create or update a V-Modell XT product (Produkt)
+description: Define or update a process product and its expected state
 title: "[Product] "
 labels: ["product", "process"]
 body:
   - type: markdown
     attributes:
       value: |
-        A **Product** (Produkt) is a result that must reach a defined state for a decision point.
+        A **product** is a result or artifact that must reach a defined state before it can be accepted or used as an input to a decision point.
+        Select a documented product type where one applies; domain-specific artifacts may require profile-specific types.
   - type: input
     id: product-id
     attributes:
       label: Product ID
-      description: Stable identifier (e.g. installation-context)
-      placeholder: product-id
+      description: Stable identifier for this product definition.
+      placeholder: installation-context
     validations:
       required: true
   - type: dropdown
@@ -23,28 +24,47 @@ body:
         - configuration
         - identity
         - verification-evidence
+        - security-configuration
+        - process-baseline
         - decision-record
         - requirement
         - architecture
-        - design
-        - build
-        - other
+        - profile-specific-other
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Problem or need / product purpose
+      description: Why is this product needed?
     validations:
       required: true
   - type: textarea
     id: description
     attributes:
-      label: Description
-      description: What this product represents and its expected content
+      label: Intended product outcome and expected content
+      description: Describe what the product represents and what it must contain.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria and required state
+      description: State the observable criteria and required state for this product.
     validations:
       required: true
   - type: textarea
     id: producing-activity
     attributes:
       label: Producing activity
-      description: Which activity creates this product
+      description: Activity identifier, if defined.
   - type: textarea
     id: decision-points
     attributes:
-      label: Decision points
-      description: Decision points that require this product
+      label: Related decision points
+      description: Decision points that require or assess this product, if defined.
+  - type: textarea
+    id: related-items
+    attributes:
+      label: Related requirements, inputs, and evidence
+      description: Link related issues or use stable identifiers where available.

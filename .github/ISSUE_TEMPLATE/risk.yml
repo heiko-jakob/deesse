@@ -1,28 +1,32 @@
 name: Risk
-description: Identify or treat a risk
+description: Identify, assess, monitor, or treat a project risk
 title: "[Risk] "
 labels: ["risk", "process"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Traceability**
-        - Artifact ID: RISK-
-        - Parent/Affected Product Issue: #
-        - Responsible Role: project-manager
-
-        A **Risk** is an uncertain event that can affect project objectives.
+        A **risk** is an uncertainty that may affect project objectives. Describe the uncertain event and its potential consequences; distinguish assessment from an agreed treatment.
   - type: input
     id: risk-id
     attributes:
       label: Risk ID
+      description: Stable identifier used for risk traceability.
       placeholder: RISK-001
     validations:
       required: true
   - type: textarea
     id: description
     attributes:
-      label: Risk description
+      label: Problem or need / risk description
+      description: Describe the cause, uncertain event, and potential consequence.
+    validations:
+      required: true
+  - type: textarea
+    id: intended-outcome
+    attributes:
+      label: Intended outcome
+      description: What project objective or exposure should the risk treatment protect?
     validations:
       required: true
   - type: dropdown
@@ -33,6 +37,7 @@ body:
         - technical
         - schedule
         - cost
+        - quality
         - safety
         - security
         - organizational
@@ -61,13 +66,20 @@ body:
   - type: textarea
     id: mitigation
     attributes:
-      label: Mitigation measures
-  - type: input
+      label: Treatment or mitigation measures
+      description: Describe proposed or agreed measures; distinguish proposals from approved actions.
+  - type: textarea
     id: owner
     attributes:
-      label: Risk owner (role or user)
-  - type: input
-    id: review-cadence
+      label: Risk owner
+      description: Identify the responsible role or actor only where assigned by the applicable project process.
+  - type: textarea
+    id: review
     attributes:
-      label: Review cadence
-      placeholder: weekly / at each decision point
+      label: Review trigger, cadence, and treatment success criteria
+      description: State when the risk should be reassessed and how treatment effectiveness will be checked.
+  - type: textarea
+    id: related-items
+    attributes:
+      label: Related requirements, products, activities, and decisions
+      description: Link related issues or use stable identifiers where available.

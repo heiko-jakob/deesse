@@ -1,44 +1,63 @@
 name: Baseline
-description: Define a configuration or product baseline
+description: Identify a controlled set of exact product versions or revisions
 title: "[Baseline] "
 labels: ["baseline", "process"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Traceability**
-        - Artifact ID: BL-
-        - Parent/Affected Product Issue: #
-        - Responsible Role: configuration-manager
-
-        A **Baseline** freezes a set of product versions for a decision point.
+        A **baseline** identifies a controlled set of product versions. Record exact versions, revisions, or commit references; a moving branch name alone is not an exact baseline.
+        Do not assume a baseline is approved merely because it has been recorded.
   - type: input
     id: baseline-id
     attributes:
       label: Baseline ID
-      placeholder: BL-001
+      placeholder: process-baseline-001
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Problem or need / purpose
+      description: Why is this baseline needed?
+    validations:
+      required: true
+  - type: textarea
+    id: intended-outcome
+    attributes:
+      label: Intended outcome
+      description: What configuration or controlled reference should this baseline provide?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Baseline scope
+      description: Identify the project, configuration, release, or process scope covered.
     validations:
       required: true
   - type: textarea
     id: included-products
     attributes:
-      label: Included products
-      description: List of product issues and their versions / commit SHAs
+      label: Included products and exact versions
+      description: List each product identifier and its version, revision, immutable reference, or commit SHA.
     validations:
       required: true
   - type: input
     id: target-decision-point
     attributes:
-      label: Target decision point issue
-      placeholder: "#"
-  - type: dropdown
-    id: state
+      label: Related decision point
+      description: Optional decision-point issue number or identifier, if applicable.
+      placeholder: "# or decision-point-id"
+  - type: textarea
+    id: acceptance-criteria
     attributes:
-      label: Baseline state
-      options:
-        - planned
-        - in-progress
-        - submitted
-        - completed
+      label: Baseline completeness and acceptance criteria
+      description: State how completeness, consistency, and exact product versions will be checked.
     validations:
       required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting evidence and record
+      description: Links to manifests, verification results, approvals, or other supporting records, where applicable.
