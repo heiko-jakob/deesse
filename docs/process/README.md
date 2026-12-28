@@ -13,7 +13,7 @@ This directory defines Déesse's process concepts and repository-specific tailor
 
 These documents describe the intended process model and the conventions currently defined by the repository. They do not imply that a process engine, task lifecycle, role-assignment service, evidence store, or automated approval mechanism has been implemented.
 
-The root [README](../../README.md) describes the product direction and bootstrap concept. [CONTRIBUTING](../../CONTRIBUTING.md) defines the repository's contribution workflow and its explicit tailoring of V-Modell XT concepts.
+The root [README](../../README.md) describes the product direction and bootstrap concept. [CONTRIBUTING](../../CONTRIBUTING.md) defines the repository's contribution workflow and its explicit tailoring of V-Modell XT concepts. Architecture decisions are recorded in the [architecture documentation](../architecture/README.md).
 
 ## Principles
 
