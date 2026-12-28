@@ -1,0 +1,130 @@
+name: Architecture Decision Record
+description: Propose or record an architectural decision using Déesse's ADR template
+title: "[ADR-NNNN] "
+labels: ["architecture"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue form is the bootstrap copy of `docs/architecture/decisions/template.md`.
+        Keep both templates synchronized. Déesse's own ADR workflow takes over once Déesse is self-hosted.
+  - type: input
+    id: adr-number-title
+    attributes:
+      label: ADR number and short title
+      description: Use the next available sequential number after checking active ADRs, historical ADRs, and open pull requests.
+      placeholder: "ADR-0001: Short title of the decision"
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      description: New proposals normally start as Proposed. Update only through the documented review lifecycle.
+      options:
+        - Proposed
+        - Accepted
+        - Rejected
+        - Superseded
+        - Deprecated
+    validations:
+      required: true
+  - type: input
+    id: date-proposed
+    attributes:
+      label: Date proposed
+      placeholder: "YYYY-MM-DD"
+    validations:
+      required: true
+  - type: input
+    id: date-accepted-rejected
+    attributes:
+      label: Date accepted or rejected
+      description: Use TBD while Proposed; N/A if Rejected without acceptance.
+      placeholder: "YYYY-MM-DD, TBD, or N/A"
+  - type: input
+    id: date-valid-since
+    attributes:
+      label: Date valid since
+      description: Use TBD or N/A while Proposed or Rejected.
+      placeholder: "YYYY-MM-DD, TBD, or N/A"
+  - type: input
+    id: date-valid-until
+    attributes:
+      label: Date valid until
+      description: Use indefinite while still in force; set when superseded or deprecated.
+      placeholder: "YYYY-MM-DD or indefinite"
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What problem or force requires a decision? Include relevant constraints, existing decisions, and why the decision is needed now.
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: Decision
+      description: State the decision clearly and concisely.
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Rationale
+      description: Explain why this option was chosen.
+    validations:
+      required: true
+  - type: textarea
+    id: consequences-positive
+    attributes:
+      label: "Consequences — Positive"
+      description: Record positive consequences.
+  - type: textarea
+    id: consequences-negative
+    attributes:
+      label: "Consequences — Negative / trade-offs"
+      description: Record negative consequences and trade-offs.
+  - type: textarea
+    id: follow-up-work
+    attributes:
+      label: "Consequences — Follow-up work"
+      description: List follow-up work; link implementation issues where possible.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Include each option and why it was rejected, including Do nothing.
+      placeholder: |
+        - Option A — rejected because …
+        - Option B — rejected because …
+        - Do nothing — rejected because …
+  - type: textarea
+    id: related-issues
+    attributes:
+      label: "References — Related issues"
+      description: Link related GitHub issues.
+      placeholder: "#N"
+  - type: textarea
+    id: related-adrs
+    attributes:
+      label: "References — Related ADRs"
+      description: Link related ADR documents.
+      placeholder: "ADR-NNNN (path or link)"
+  - type: textarea
+    id: external-sources
+    attributes:
+      label: "References — External sources"
+      description: Link external references and sources.
+  - type: input
+    id: supersedes
+    attributes:
+      label: "Supersedes (optional)"
+      description: When superseding another ADR, identify it after it has been moved to historical/.
+      placeholder: "ADR-NNNN"
+  - type: input
+    id: superseded-by
+    attributes:
+      label: "Superseded by (optional)"
+      description: When this ADR is superseded, identify its successor.
+      placeholder: "ADR-MMMM"
