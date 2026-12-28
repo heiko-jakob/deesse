@@ -26,7 +26,23 @@ jobs:
     steps:
       - name: Install runtime dependencies
         run: |
-          apt-get update
+          # Use a fixed Debian snapshot so package versions do not float between runs.
+          cat > /etc/apt/sources.list.d/debian.sources <<'EOF'
+          Types: deb
+          URIs: http://snapshot.debian.org/archive/debian/20261228T000000Z/
+          Suites: trixie
+          Components: main
+          Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+          Check-Valid-Until: no
+
+          Types: deb
+          URIs: http://snapshot.debian.org/archive/debian-security/20261228T000000Z/
+          Suites: trixie-security
+          Components: main
+          Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+          Check-Valid-Until: no
+          EOF
+          apt-get update -o Acquire::Check-Valid-Until=false
           apt-get install --no-install-recommends -y ca-certificates coreutils curl findutils git tar
           rm -rf /var/lib/apt/lists/*
 
@@ -68,7 +84,7 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -d '' markdown_files < <(find . -type f -name '*.md' -not -path './.git/*' -print0)
-          if (("${#markdown_files[@]}" == 0)); then
+          if ((${#markdown_files[@]} == 0)); then
             echo "No Markdown files found; refusing to pass an empty link check." >&2
             exit 1
           fi
