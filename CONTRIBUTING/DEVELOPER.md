@@ -1,0 +1,127 @@
+# Developer contribution guide
+
+## Purpose and applicability
+
+This guide defines the working instructions for an actor performing the **Developer contribution capacity** on a repository work item. It applies to implementation and maintenance changes, including changes to source code, configuration, tests, architecture documentation, and process documentation.
+
+A Developer is a contribution capacity, not a Déesse formal process role. The actor may be a human contributor or an automated agent. The capacity selects these working instructions; it does not assign process responsibilities or grant authority to accept products or approve decision points.
+
+Follow [CONTRIBUTING.md](../CONTRIBUTING.md) for the common repository rules and lifecycle. This guide supplements those rules and does not replace them. The maintained [contribution-capacity process mapping](PROCESS-MAPPING.md) records how this capacity relates to the process documentation currently available.
+
+## Responsibilities
+
+When performing the Developer capacity:
+
+1. Understand the requested outcome and establish the bounded scope before changing repository content.
+2. Identify applicable requirements, acceptance criteria, constraints, risks, dependencies, affected products, and relevant process documentation.
+3. Check that required inputs and preconditions are available; identify unresolved gaps instead of assuming answers.
+4. Plan and perform the change in a way that is focused, traceable, maintainable, and consistent with the repository's architecture and conventions.
+5. Update all affected products and supporting documentation, not only the immediately visible implementation.
+6. Verify the result against the acceptance criteria and applicable requirements.
+7. Record verification evidence and link it to the work item and affected products.
+8. Hand over a reviewable change with enough context for another actor to assess it.
+
+The Developer is responsible for performing and recording the work and its self-verification. This does not make the Developer the formal process owner of an activity or product, and does not imply product acceptance.
+
+## Before implementation
+
+### Establish the task and scope
+
+- Read the work item, its acceptance criteria, relevant discussion, and linked dependencies.
+- Confirm the intended result, exclusions, affected versions or configurations, and expected deliverables.
+- Identify ambiguities, contradictory instructions, missing acceptance criteria, or scope that cannot be completed safely. Stop the affected work and seek clarification through the [documented escalation route](../CONTRIBUTING.md#guidance-precedence-and-conflicts) rather than silently choosing an interpretation.
+- Keep the change focused on the agreed work item. If implementation reveals independently reviewable work or a process-model gap, record and link a separate proposal instead of expanding scope without agreement.
+
+### Identify applicable requirements and process context
+
+Identify, where relevant:
+
+- Stakeholder, system, software, hardware, security, safety, and quality requirements.
+- Architecture decisions, interfaces, constraints, and compatibility expectations.
+- Risks, dependencies, affected configurations, and supported product versions.
+- Existing products, activities, formal process roles, decision points, and required evidence.
+- Tests, analyses, reviews, or other verification methods needed to demonstrate the acceptance criteria.
+
+Use the current process documentation as the authority for formal process semantics:
+
+- [Activities](../docs/process/activities.md) describe activity definitions and execution concepts.
+- [Roles](../docs/process/roles.md) describe formal role responsibilities and authority.
+- [Products](../docs/process/products.md) describes currently identified product types.
+- [Decision points](../docs/process/decision-points.md) describes the currently documented decision point.
+
+The process documents explicitly leave some activity assignments and responsibility mappings undefined. Do not infer a formal role, activity assignment, product state, approval, or decision-point criterion from a contribution capacity, file ownership, account permission, or tool workflow. Record a relevant gap in the work item and request clarification through the [documented escalation route](../CONTRIBUTING.md#guidance-precedence-and-conflicts), or propose a separately governed process change.
+
+### Check preconditions and inputs
+
+Before implementation, confirm that:
+
+- The work item exists and its scope is sufficiently clear.
+- Required source material, specifications, dependencies, and access are available.
+- The intended base and target branches and affected product version are understood, following the branch-selection procedure in [CONTRIBUTING.md](../CONTRIBUTING.md).
+- Required decisions or approvals that are genuine preconditions have been recorded by the authority identified in the applicable process documentation.
+- The planned verification can be performed, or any limitation is identified before it affects the result.
+
+Do not treat the absence of a documented precondition as permission to invent one. Raise uncertainty where it could affect correctness, safety, security, compatibility, or acceptance.
+
+## Implementation and product maintenance
+
+- Implement only the agreed scope and preserve existing behavior unless a change is required by the work item.
+- Follow the repository's established language, architecture, security, compatibility, and documentation conventions.
+- Update requirements, architecture, process documentation, configuration, tests, and other affected products when the change makes them inaccurate or incomplete.
+- Keep process-model changes separate from ordinary implementation. A contribution guide cannot authorize changes to formal role definitions, assignments, authority, activities, decision points, approval criteria, or enforcement.
+- Preserve traceability from the work item to changed products, requirements, decisions, and verification evidence.
+- Do not commit credentials, secrets, generated local state, or unrelated changes.
+- For bootstrap or migration changes, preserve safe repeated execution and verify idempotency as required by the common contribution rules.
+- Record design choices and unresolved trade-offs where they materially affect maintainability, compatibility, security, or future work.
+
+If the implementation exposes a missing or contradictory process definition, describe the gap and link a separate proposal. Do not fill the gap with a binding rule in code or contribution documentation.
+
+## Developer self-verification
+
+Verify the change before handing it to review. At minimum:
+
+1. Check every acceptance criterion and applicable requirement against the resulting products.
+2. Run the tests, static checks, formatters, documentation checks, and other validation relevant to the changed files.
+3. For behavior changes, check expected behavior and relevant failure or boundary cases.
+4. For interfaces or shared contracts, check compatibility and affected consumers where relevant.
+5. For security-sensitive changes, examine trust boundaries, input validation, authorization, secret handling, and failure behavior as applicable.
+6. For bootstrap or migration changes, verify safe repeated execution.
+7. Check that documentation, examples, and links agree with the implementation.
+8. Review the final diff for accidental changes, omissions, and unrelated content.
+
+Record the commands or methods used, the outcome, and any limitations. A test that was not run must not be reported as passed. If verification is blocked or incomplete, state why, identify the affected criteria, and seek an explicit disposition; do not conceal the gap.
+
+Self-verification is evidence produced by the Developer. It is not a substitute for a required independent review, a separately assigned verification responsibility, product acceptance, or approval at a decision point.
+
+## Expected outputs and completion checks
+
+The Developer handover should include, as applicable:
+
+- The implemented or updated products.
+- Updated tests, specifications, architecture, or process documentation required by the change.
+- A traceable participation record identifying the actor, Developer capacity, scope, and actual participation, following [Recording contribution capacities](../CONTRIBUTING.md#recording-contribution-capacities).
+- A concise account of the implementation and any material design decisions.
+- Verification evidence: checks performed, commands or methods, results, and known limitations.
+- Links from the work item to the change submission, affected products, and evidence.
+- Explicitly recorded unresolved risks, deviations, assumptions, follow-up work, and process-definition gaps.
+
+The Developer's work is ready for handover when the agreed implementation is present, applicable self-verification has been performed or its limitations are disclosed, traceability is updated, and the next actor can review the result without reconstructing the work from undocumented context.
+
+A completed Developer handover does not itself mean that the work item is complete, the products are accepted, or a decision point has passed. Those outcomes depend on the applicable review, verification, acceptance, and approval arrangements.
+
+## Review and handover
+
+- Submit the change for review using the repository workflow in [CONTRIBUTING.md](../CONTRIBUTING.md). For automated agents, creating or updating a remote branch or publishing a review submission is subject to the [shared-state action boundary](../CONTRIBUTING.md#guidance-precedence-and-conflicts); explicit authorization is required.
+- Identify affected products, requirements, decision points, verification evidence, and any areas requiring particular reviewer attention.
+- Respond to findings, make corrections within the agreed scope, and rerun affected checks. Record the correction and updated evidence.
+- Keep the participation record accurate if another actor takes over or performs an additional capacity. Preserve material changes as history.
+- Do not mark a review finding resolved or claim acceptance merely because a code change was made; provide evidence so the appropriate reviewer or authority can assess it.
+
+Review is a distinct contribution capacity. Follow the Reviewer guide when performing that capacity; do not infer Reviewer responsibilities from this guide. The Reviewer guide will be added in a later stage. Until it is available, follow the common rules in [CONTRIBUTING.md](../CONTRIBUTING.md), record the missing guide as a gap in the work-item record, and do not invent Reviewer-specific requirements.
+
+## Related guidance
+
+- [Common contribution rules and workflow](../CONTRIBUTING.md)
+- [Agent entry point](../AGENTS.md)
+- [Contribution-capacity process mapping](PROCESS-MAPPING.md)
+- [Process documentation](../docs/process/README.md)
