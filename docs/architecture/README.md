@@ -6,16 +6,7 @@ Architecture Decision Records (ADRs) are the durable record of decisions that sh
 
 These ADRs record decisions about the Déesse repository and platform itself. They are distinct from the conceptual per-project architecture products (`projects/<project>/architecture/` and related decision products) described in the root README.
 
-
-## Readability for humans and agents
-
-This index and the ADRs are written to be clear for both human readers and AI agents:
-
-- Only Proposed and Accepted ADRs live in `decisions/`. Superseded, Rejected, and Deprecated ADRs are moved to `decisions/historical/` so agents scanning the main decisions folder are not misled by historical content.
-- Active decisions are listed under **Active (Accepted)**; historical ones under **Historical** in this index.
-- Status, dates, and supersession links are explicit and consistent.
-- When an ADR is moved to `historical/`, relative links in other documents are updated in the same change.
-- The template defines the required structure; follow it exactly.
+Only Proposed and Accepted ADRs live in `decisions/`. Superseded, Rejected, and Deprecated ADRs are moved to `decisions/historical/` so that scanning `decisions/` shows only current decisions. Status, dates, and supersession links are explicit. When an ADR is moved, relative links are updated in the same change.
 
 ## Structure
 
