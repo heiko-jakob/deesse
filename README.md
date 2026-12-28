@@ -3,7 +3,7 @@
 **Démarche d’Évolution et d’Excellence pour des Systèmes Sûrs et Évolutifs**  
 *An Integrated Approach to the Continuous Evolution and Excellence of Safe and Evolvable Systems*
 
-Déesse brings DevOps practices to engineering beyond software, unifying workflows across software, electronics, and mechanical design.
+Déesse brings agentic DevOps practices to engineering beyond software, unifying workflows across software, electronics, and mechanical design.
 
 ---
 
