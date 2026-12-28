@@ -117,7 +117,22 @@ A completed Developer handover does not itself mean that the work item is comple
 - Keep the participation record accurate if another actor takes over or performs an additional capacity. Preserve material changes as history.
 - Do not mark a review finding resolved or claim acceptance merely because a code change was made; provide evidence so the appropriate reviewer or authority can assess it.
 
-Review is a distinct contribution capacity. Follow the Reviewer guide when performing that capacity; do not infer Reviewer responsibilities from this guide. The Reviewer guide will be added in a later stage. Until it is available, follow the common rules in [CONTRIBUTING.md](../CONTRIBUTING.md), record the missing guide as a gap in the work-item record, and do not invent Reviewer-specific requirements.
+Review is a distinct contribution capacity. Follow the [Reviewer guide](REVIEWER.md) when performing that capacity; do not infer Reviewer responsibilities from this guide.
+
+## Illustrative development-task dry-run
+
+This example demonstrates how the Developer capacity is performed and handed over for review. It is a contribution-workflow example, not a process-model activity definition, product definition, role assignment, or approval scenario.
+
+1. A work item describes a bounded change to a documented requirement and identifies its acceptance criteria, affected artifacts, constraints, and expected verification. Human actor A is recorded as **planned Developer** for that scope.
+2. Actor A checks the task inputs and relevant process documentation. No repository-development activity, formal Developer role, or general repository-change decision point is inferred where the process model does not define one.
+3. Actor A implements the agreed change, updates the affected documentation and tests, and links the resulting revision and artifacts to the work item. The participation record is updated from planned to **actually performed**, preserving the original entry and recording the material change with an ISO 8601 timestamp.
+4. Actor A performs self-verification against each acceptance criterion, runs the applicable tests and documentation checks, and records the commands, results, and any limitations. The handover links the changed artifacts and evidence and identifies any unresolved risks or assumptions.
+5. Human actor B is recorded separately as **planned Reviewer** for the submitted revision. Actor B performs the Reviewer capacity under [REVIEWER.md](REVIEWER.md), records actual participation, and reports one actionable finding with its evidence, impact, severity, and expected resolution. Actor B's review recommendation is not product acceptance or decision-point approval.
+6. Actor A remains responsible for the Developer follow-up: corrects the finding, links the new revision, reruns the affected checks, and records the updated evidence. The participation history retains both actors' entries; it does not overwrite Actor A's earlier work or attribute implementation to Actor B.
+7. Actor B re-reviews the exact corrected revision and evidence, records whether the finding is verified or otherwise dispositioned, and hands the outcome back. The finding is not closed merely because a correction was submitted.
+8. The work-item record links the issue, revisions, affected artifacts, verification evidence, review report, and finding history. Completion of this contribution workflow does not itself assert formal product acceptance or passage of a decision point.
+
+The example demonstrates multiple actors performing distinct contribution capacities, planned-to-actual participation updates, correction and re-review, and traceability across the handover.
 
 ## Related guidance
 
