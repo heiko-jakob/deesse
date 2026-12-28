@@ -27,17 +27,16 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Download repository source archive
+      - name: Check out repository with SHA-256 object format
         env:
           SOURCE_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           SOURCE_REF: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
-          archive="$RUNNER_TEMP/deesse-source.tar.gz"
-          curl --fail --location --retry 3 \
-            "https://api.github.com/repos/${SOURCE_REPOSITORY}/tarball/${SOURCE_REF}" \
-            --output "$archive"
-          tar --extract --gzip --file "$archive" --directory "$GITHUB_WORKSPACE" --strip-components=1
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/${SOURCE_REPOSITORY}.git"
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "${SOURCE_REF}"
+          git checkout --detach FETCH_HEAD
 
       - name: Check Markdown links and anchors
         uses: lycheeverse/lychee-action@885c65f3dc543b57c898c8099f4e08c8afd178a2 # v2.6.1
