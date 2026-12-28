@@ -94,6 +94,10 @@ Choose the template that matches the primary work item. Use separate, linked iss
 | [Role](.github/ISSUE_TEMPLATE/role.yml) | Defining a formal process role and its responsibilities and authority. A role definition does not assign a person or account. |
 | [Task](.github/ISSUE_TEMPLATE/task.yml) | Recording a concrete work package derived from an activity. A task is not an activity definition. |
 
+Use **General Contribution** for ordinary repository work such as documentation-only changes, CI improvements, tooling, maintenance, and implementation that does not define a process artifact. This keeps the issue requirement usable without inventing a parent activity. Use the specialized forms when the primary work item is a process artifact.
+
+For work-item instances such as tasks, risks, requirements, and baselines, the GitHub issue number is a stable reference. A separate instance identifier is optional unless the project has established an allocation convention. Identifiers for process-model definitions (such as activities, products, roles, and decision points) remain part of those definitions.
+
 The forms are a GitHub-specific intake aid for the repository workflow; they do not define or enforce the Déesse process model. Complete fields that apply to the work and explain non-applicability where it would otherwise be ambiguous. Do not invent role assignments, approval authority, product states, or decision criteria that are not defined by the applicable process documentation.
 
 ### 2. Select the branch and prepare the change
