@@ -94,7 +94,7 @@ The process documentation describes the repository's currently defined products 
 
 ### Markdown links and local anchors
 
-The documentation link check validates relative links and local anchors in all repository Markdown files. External HTTP(S) links are intentionally ignored so that this required check does not depend on third-party network availability.
+The documentation link check validates relative links and local anchors in all repository Markdown files, including Markdown files at the repository root and in subdirectories. External HTTP(S) links are intentionally ignored so that this required check does not depend on third-party network availability.
 
 Install the same lychee version used by CI:
 
