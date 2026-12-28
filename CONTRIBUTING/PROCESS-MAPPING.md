@@ -24,7 +24,7 @@ The mapping is maintained in the repository so that work submissions can referen
 
 ## Maintenance
 
-Update this document when a contribution guide is introduced or materially changed, or when the process documentation is separately changed in a way that affects the mapping. Keep each row aligned with the actual guide and current process documents. Reviewer-capacity mapping will be added with the Reviewer guide in the later stage of issue [#46](../issues/46).
+Update this document when a contribution guide is introduced or materially changed, or when the process documentation is separately changed in a way that affects the mapping. Keep each row aligned with the actual guide and current process documents. Reviewer-capacity mapping will be added with the Reviewer guide in the later stage of issue [issue #46](https://github.com/heiko-jakob/deesse/issues/46).
 
 ## Sources
 
