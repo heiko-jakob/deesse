@@ -47,7 +47,9 @@ When selecting the next number, check both the files already present under `deci
    - The new ADR includes `Supersedes: [ADR-NNNN](ADR-NNNN-short-title.md)`.
    - The old ADR updates only its status to Superseded and adds `Superseded by: [ADR-MMMM](ADR-MMMM-short-title.md)`.
    - Paths remain stable so existing links, issue/PR references, and git history continue to work.
-5. **Deprecate** — When a decision is retired without a replacement, set its status to Deprecated (optionally via a short retirement ADR).
+5. **Deprecate** — When a decision is retired without a replacement, set its status to Deprecated.
+   - Move its entry from **Active (Accepted)** to **Historical (Superseded / Rejected / Deprecated)** in this index.
+   - A short retirement ADR (status Accepted) may be created to record the retirement; it does not need to supersede the deprecated ADR.
 
 ### Required content
 
@@ -77,7 +79,7 @@ Accepted ADRs are the authoritative source for the decisions they record. Implem
 
 ### Approval
 
-No formal approval role or decision-point rule for accepting ADRs has been defined yet (see [CONTRIBUTING.md](../../CONTRIBUTING.md)). Until one is established, acceptance requires review and agreement in the pull request by contributors with write access.
+No formal approval role or decision-point rule for accepting ADRs has been defined yet. Per [CONTRIBUTING.md](../../CONTRIBUTING.md), this gap should be tracked in an issue rather than inventing a project rule. In the meantime, ADRs follow the repository’s existing pull-request review and merge process.
 
 ## Current ADRs
 
@@ -89,15 +91,14 @@ None yet.
 
 None yet.
 
-The process is established by this documentation. Individual decisions are tracked in separate issues and will be recorded here once accepted. Superseded and rejected ADRs remain in `decisions/` under stable paths; they are listed only in the Historical section so agents and readers can distinguish them from active decisions.
+The process is established by this documentation. Individual decisions are tracked in separate issues and will be recorded here once they reach a final status (Accepted under Active; Rejected, Superseded, or Deprecated under Historical). All ADRs remain in `decisions/` under stable paths; Historical entries are listed separately so agents and readers can distinguish them from active decisions.
 
 ## How to add a new ADR
 
 1. Identify the next free number (check `decisions/` and open PRs).
 2. Copy `decisions/template.md` to `decisions/ADR-NNNN-short-title.md`.
 3. Fill in the sections. Set status to Proposed.
-4. Update the “Current ADRs” list in this file (under Active or Historical as appropriate once the final status is known).
-5. Open a pull request that references the related issue and includes `Closes #N` when appropriate.
-6. After review and acceptance, update the status to Accepted or Rejected before merge. Do not mark a brand-new ADR as Superseded as part of its own initial review.
+4. Open a pull request that references the related issue and includes `Closes #N` when appropriate.
+5. After review, update the status to Accepted or Rejected before merge. Update the “Current ADRs” list in this file under Active or Historical as appropriate. Do not mark a brand-new ADR as Superseded as part of its own initial review.
 
 The process is intentionally lightweight so that both human contributors and AI agents can follow it.

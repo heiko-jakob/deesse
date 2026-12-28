@@ -51,7 +51,6 @@ The design goal is to go beyond documentation: core process elements are intende
 - [Architecture documentation](docs/architecture/README.md) — architecture index and Architecture Decision Records (ADRs)
 - [Contributing guide](CONTRIBUTING.md) — contribution workflow aligned with V-Modell XT concepts
 
-
 ---
 
 ## Domains and Profiles

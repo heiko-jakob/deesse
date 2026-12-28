@@ -44,7 +44,7 @@ Follow-up work:
 ## References
 
 - Related issues: #N
-- Related ADRs: ADR-NNNN
+- Related ADRs: [ADR-NNNN](ADR-NNNN-short-title.md)
 - External sources: …
 
 <!-- When superseding another ADR, add: -->
