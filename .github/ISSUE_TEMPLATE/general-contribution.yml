@@ -1,7 +1,7 @@
 name: General Contribution
 description: Propose documentation, tooling, maintenance, or other repository work
 title: "[Contribution] "
-labels: ["contribution"]
+labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
