@@ -46,18 +46,24 @@ body:
       label: Date accepted or rejected
       description: Use TBD while Proposed; N/A if Rejected without acceptance.
       placeholder: "YYYY-MM-DD, TBD, or N/A"
+    validations:
+      required: true
   - type: input
     id: date-valid-since
     attributes:
       label: Date valid since
       description: Use TBD or N/A while Proposed or Rejected.
       placeholder: "YYYY-MM-DD, TBD, or N/A"
+    validations:
+      required: true
   - type: input
     id: date-valid-until
     attributes:
       label: Date valid until
       description: Use indefinite while still in force; set when superseded or deprecated.
       placeholder: "YYYY-MM-DD or indefinite"
+    validations:
+      required: true
   - type: textarea
     id: context
     attributes:
