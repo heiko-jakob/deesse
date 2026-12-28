@@ -209,6 +209,21 @@ The current process documentation describes activities generally, identifies the
 
 If review exposes a missing or contradictory process definition, record the gap and link a separate proposal. Do not add a binding activity, role assignment, product type, authority, decision point, approval criterion, or enforcement rule through this guide.
 
+
+## Illustrative review dry-run
+
+This example demonstrates the guide's finding and correction lifecycle. It is not a process-model activity definition, product definition, role assignment, or approval scenario.
+
+1. A human actor performs the Developer capacity for a work item and records the planned and then actual participation, scope, changed artifact, and self-verification evidence. The Developer handover links the submitted revision and relevant tests.
+2. A second actor performs the Reviewer capacity and records that participation separately. The Reviewer checks the acceptance criteria and relevant security/test evidence. The review identifies a **Major** finding: an applicable authorization requirement is not met. The finding records the affected location, requirement, observed behavior, impact, and expected correction.
+3. The Reviewer publishes one overall report and records the Major finding as an individual, traceable finding. The outcome requests correction; the Reviewer does not claim product acceptance or decision-point approval.
+4. The Developer actor corrects the issue, links the new revision, and records the relevant verification result. The finding moves to ready for re-review; it is not yet closed.
+5. The Reviewer reassesses the exact revision and evidence, confirms the authorization requirement is now met, records the verification, and closes the finding. The overall report is updated to reflect the final disposition.
+6. If a different actor takes over the Developer or Reviewer capacity, or one actor performs both capacities, the participation record preserves separate actor/capacity/scope entries and the material change history. Any required independence rule is taken from the applicable process definition, not invented by this guide.
+
+The dry-run confirms that findings remain traceable across report, correction, and re-review, and that completion recommendations remain distinct from formal acceptance and approval.
+
+
 ## Completion checks
 
 Before handing over the review, confirm that:
