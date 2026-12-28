@@ -7,19 +7,19 @@ body:
     attributes:
       value: |
         A **product** is a result or artifact that must reach a defined state before it can be accepted or used as an input to a decision point.
-        Select a documented product type where one applies; domain-specific artifacts may require profile-specific types.
+        The product-type choices below are illustrative intake aids, not a closed taxonomy or classifications mandated by the Déesse process model. Describe another type when appropriate.
   - type: input
     id: product-id
     attributes:
       label: Product ID
-      description: Stable identifier for this product definition.
+      description: Stable identifier for this product definition in the process model.
       placeholder: installation-context
     validations:
       required: true
   - type: dropdown
     id: product-type
     attributes:
-      label: Product type
+      label: Product type (illustrative intake aid)
       options:
         - configuration
         - identity
