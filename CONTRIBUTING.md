@@ -96,19 +96,42 @@ The process documentation describes the repository's currently defined products 
 
 The documentation link check validates relative links and local anchors in all repository Markdown files, including Markdown files at the repository root and in subdirectories. It runs for every pull request targeting `master` and every push to `master`, so changes to non-Markdown link targets are covered as well. External HTTP(S) links are intentionally ignored so that the check does not depend on third-party network availability.
 
-Install the same lychee version used by CI:
+CI pins lychee to **v0.25.0**, the current stable release selected for its Markdown fragment handling and maintained CLI, and verifies the upstream release archive against its published SHA-256 digest before installation.
+
+For Linux x86_64 contributors, install the same prebuilt binary as CI (no Rust toolchain required):
 
 ```bash
-cargo install lychee --locked --version 0.18.1
+LYCHEE_VERSION=0.25.0
+LYCHEE_SHA256=740b9737c542a8fb3f78e1c56542b72963b510c7183c2af15730d6f050d6481f
+curl --fail --location --silent --show-error \
+  --output /tmp/lychee.tar.gz \
+  "https://github.com/lycheeverse/lychee/releases/download/lychee-v${LYCHEE_VERSION}/lychee-x86_64-unknown-linux-gnu.tar.gz"
+echo "${LYCHEE_SHA256}  /tmp/lychee.tar.gz" | sha256sum --check --strict -
+mkdir --parents /tmp/lychee
+tar --extract --gzip --file=/tmp/lychee.tar.gz --directory=/tmp/lychee
+install --mode=0755 "$(find /tmp/lychee -type f -name lychee -print -quit)" "$HOME/.local/bin/lychee"
+rm -rf /tmp/lychee /tmp/lychee.tar.gz
 ```
 
-Run the check from the repository root:
+Ensure `$HOME/.local/bin` is on your `PATH`. Contributors on other platforms can use their preferred package manager or install the same version with Cargo:
 
 ```bash
-lychee --offline --include-fragments --no-progress --verbose './**/*.md'
+cargo install lychee --locked --version 0.25.0
 ```
 
-The check fails when a relative target or local anchor cannot be resolved. The `--offline` option keeps external website availability outside this quality gate. CI and this guide deliberately pin lychee to the same version; update the workflow's `lycheeVersion` and this installation command together when upgrading it.
+Run the check from the repository root in Bash:
+
+```bash
+set -euo pipefail
+mapfile -d '' markdown_files < <(find . -type f -name '*.md' -not -path './.git/*' -print0)
+if ((${#markdown_files[@]} == 0)); then
+  echo "No Markdown files found; refusing to pass an empty link check." >&2
+  exit 1
+fi
+lychee --offline --include-fragments --no-progress --verbose "${markdown_files[@]}"
+```
+
+The check fails when a relative target or local anchor cannot be resolved, and also fails if no Markdown files are found. The `--offline` option keeps external website availability outside this quality gate. Keep the workflow's `LYCHEE_VERSION` and `LYCHEE_SHA256` values synchronized with the version and checksum in these instructions whenever upgrading lychee.
 
 The following Make targets are planned for Phase 1; they are not yet established as available checks:
 
