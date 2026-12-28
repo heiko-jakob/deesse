@@ -172,7 +172,6 @@ A review outcome describes the Reviewer contribution. It may recommend completio
 
 Only the role and authority defined by the applicable process model can make the relevant formal acceptance or approval decision. A tool-specific review state, account permission, or contribution capacity does not change this.
 
-
 ### GitHub implementation note (non-normative)
 
 For this repository's GitHub pull requests, the product-neutral report and finding convention can be represented as follows. These are tool mappings only; they do not change the review criteria or create process authority.
@@ -183,7 +182,6 @@ For this repository's GitHub pull requests, the product-neutral report and findi
 - When a correction is submitted, re-review it. Resolve/close the corresponding inline discussion only after the correction has been verified, or after another justified disposition has been recorded. Do not mark an unresolved concern as resolved merely because the author replied or pushed a commit.
 - If a finding cannot be anchored to a changed line and is recorded only in the top-level report, update the report or add a traceable follow-up when its disposition changes; a plain conversation comment may not provide a resolvable thread lifecycle.
 - Keep the top-level report and inline findings consistent. If a finding is withdrawn, duplicated, deferred, or accepted as-is, record the reason and link the relevant follow-up or authority rather than silently deleting it.
-
 
 ## Independence and conflicts of interest
 
@@ -209,7 +207,6 @@ The current process documentation describes activities generally, identifies the
 
 If review exposes a missing or contradictory process definition, record the gap and link a separate proposal. Do not add a binding activity, role assignment, product type, authority, decision point, approval criterion, or enforcement rule through this guide.
 
-
 ## Illustrative review dry-run
 
 This example demonstrates the guide's finding and correction lifecycle. It is not a process-model activity definition, product definition, role assignment, or approval scenario.
@@ -222,7 +219,6 @@ This example demonstrates the guide's finding and correction lifecycle. It is no
 6. If a different actor takes over the Developer or Reviewer capacity, or one actor performs both capacities, the participation record preserves separate actor/capacity/scope entries and the material change history. Any required independence rule is taken from the applicable process definition, not invented by this guide.
 
 The dry-run confirms that findings remain traceable across report, correction, and re-review, and that completion recommendations remain distinct from formal acceptance and approval.
-
 
 ## Completion checks
 
