@@ -49,8 +49,8 @@ Follow-up work:
 - Related ADRs: [ADR-NNNN](ADR-NNNN-short-title.md)
 - External sources: …
 
-<!-- When superseding another ADR, add: -->
-<!-- Supersedes: [ADR-NNNN](ADR-NNNN-short-title.md) -->
+<!-- When superseding another ADR (after it has been moved to historical/), add: -->
+<!-- Supersedes: [ADR-NNNN](historical/ADR-NNNN-short-title.md) -->
 
-<!-- When this ADR is superseded, the status becomes Superseded and the following is added: -->
-<!-- Superseded by: [ADR-MMMM](ADR-MMMM-short-title.md) -->
+<!-- When this ADR is superseded, move it to historical/ and add: -->
+<!-- Superseded by: [ADR-MMMM](../ADR-MMMM-short-title.md) -->

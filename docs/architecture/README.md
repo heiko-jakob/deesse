@@ -45,7 +45,7 @@ When selecting the next number, check the files under both `decisions/` and `dec
 
 1. **Propose** — Copy `decisions/template.md` to a new numbered file (for example `decisions/ADR-0001-example.md`). Set status to Proposed. Open a pull request that links the related issue.
 2. **Review** — Reviewers check the context, decision, alternatives, and consequences. Address feedback in the PR.
-3. **Accept / Reject** — After review and before merge, the status is set to Accepted or Rejected. The architecture index is updated to list the ADR under the appropriate section.
+3. **Accept / Reject** — After review and before merge, the status is set to Accepted or Rejected. The architecture index is updated to list the ADR under the appropriate section. If the ADR is **Rejected**, move the file from `decisions/` to `decisions/historical/` and update any relative links.
 4. **Supersede** — An accepted ADR is never silently rewritten. To change an accepted decision, create a new ADR that supersedes it.
    - The new ADR includes `Supersedes: [ADR-NNNN](historical/ADR-NNNN-short-title.md)` (or the correct relative path after the move).
    - The old ADR updates its status to Superseded, adds `Superseded by: [ADR-MMMM](../ADR-MMMM-short-title.md)`, and sets **Date valid until** to the date the new decision takes effect.
@@ -100,10 +100,10 @@ The process is established by this documentation. Individual decisions are track
 
 ## How to add a new ADR
 
-1. Identify the next free number (check `decisions/` and open PRs).
+1. Identify the next free number (check `decisions/`, `decisions/historical/`, and open PRs).
 2. Copy `decisions/template.md` to `decisions/ADR-NNNN-short-title.md`.
 3. Fill in the sections. Set status to Proposed.
 4. Open a pull request that references the related issue and includes `Closes #N` when appropriate.
-5. After review, update the status to Accepted or Rejected before merge. Update the “Current ADRs” list in this file under Active or Historical as appropriate. Do not mark a brand-new ADR as Superseded as part of its own initial review.
+5. After review, update the status to Accepted or Rejected before merge. Update the “Current ADRs” list in this file under Active or Historical as appropriate. If the ADR is Rejected, move the file to `decisions/historical/`. Do not mark a brand-new ADR as Superseded as part of its own initial review.
 
 The process is intentionally lightweight so that both human contributors and AI agents can follow it.
