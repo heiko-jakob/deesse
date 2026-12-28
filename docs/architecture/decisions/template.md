@@ -6,10 +6,10 @@ Proposed
 
 ## Date
 
-- **Date accepted:** YYYY-MM-DD
-- **Date valid since:** YYYY-MM-DD
-- **Date valid until:** YYYY-MM-DD (or “indefinite” if still in force)
-
+- **Date proposed:** YYYY-MM-DD
+- **Date accepted or rejected:** YYYY-MM-DD (or `TBD` while Proposed; `N/A` if Rejected without acceptance)
+- **Date valid since:** YYYY-MM-DD (or `TBD` / `N/A` while Proposed or Rejected)
+- **Date valid until:** YYYY-MM-DD (or “indefinite” if still in force; set when superseded or deprecated)
 
 ## Context
 

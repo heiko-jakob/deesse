@@ -6,6 +6,16 @@ Architecture Decision Records (ADRs) are the durable record of decisions that sh
 
 These ADRs record decisions about the Déesse repository and platform itself. They are distinct from the conceptual per-project architecture products (`projects/<project>/architecture/` and related decision products) described in the root README.
 
+
+## Readability for humans and agents
+
+This index and the ADRs under `decisions/` are written to be clear for both human readers and AI agents:
+
+- Active decisions are listed under **Active (Accepted)**; historical ones under **Historical**.
+- Status, dates, and supersession links are explicit and consistent.
+- Paths stay stable so references remain valid.
+- The template defines the required structure; follow it exactly.
+
 ## Structure
 
 - [`README.md`](README.md) — this index and the ADR process
@@ -45,10 +55,10 @@ When selecting the next number, check both the files already present under `deci
 3. **Accept / Reject** — After review and before merge, the status is set to Accepted or Rejected. The architecture index is updated to list the ADR under the appropriate section.
 4. **Supersede** — An accepted ADR is never silently rewritten. To change an accepted decision, create a new ADR that supersedes it.
    - The new ADR includes `Supersedes: [ADR-NNNN](ADR-NNNN-short-title.md)`.
-   - The old ADR updates only its status to Superseded and adds `Superseded by: [ADR-MMMM](ADR-MMMM-short-title.md)`.
+   - The old ADR updates its status to Superseded, adds `Superseded by: [ADR-MMMM](ADR-MMMM-short-title.md)`, and sets **Date valid until** to the date the new decision takes effect.
    - Move the superseded ADR’s entry from **Active (Accepted)** to **Historical (Superseded / Rejected / Deprecated)** in this index, and list the new ADR under **Active**.
    - Paths remain stable so existing links, issue/PR references, and git history continue to work.
-5. **Deprecate** — When a decision is retired without a replacement, set its status to Deprecated.
+5. **Deprecate** — When a decision is retired without a replacement, set its status to Deprecated and set **Date valid until** to the retirement date.
    - Move its entry from **Active (Accepted)** to **Historical (Superseded / Rejected / Deprecated)** in this index.
    - A short retirement ADR (status Accepted) may be created to record the retirement; it does not need to supersede the deprecated ADR.
 
@@ -58,7 +68,7 @@ Every ADR must include:
 
 - Title
 - Status
-- Date accepted, Date valid since, Date valid until (see template)
+- Date proposed, Date accepted or rejected, Date valid since, Date valid until (see template; use `TBD` / `N/A` while Proposed or Rejected)
 - Context
 - Decision
 - Rationale
