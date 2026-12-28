@@ -92,6 +92,24 @@ The process documentation describes the repository's currently defined products 
 
 ## Local checks
 
+### Markdown links and local anchors
+
+The documentation link check validates relative links and local anchors in all repository Markdown files. External HTTP(S) links are intentionally ignored so that this required check does not depend on third-party network availability.
+
+Install the same lychee version used by CI:
+
+```bash
+cargo install lychee --locked --version 0.18.1
+```
+
+Run the check from the repository root:
+
+```bash
+lychee --offline --include-fragments --no-progress --verbose './**/*.md'
+```
+
+The check fails when a relative target or local anchor cannot be resolved. The `--offline` option keeps external website availability outside this quality gate.
+
 The following Make targets are planned for Phase 1; they are not yet established as available checks:
 
 ```bash
