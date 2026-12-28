@@ -27,7 +27,7 @@ jobs:
       - name: Install runtime dependencies
         run: |
           apt-get update
-          apt-get install --no-install-recommends -y ca-certificates git nodejs
+          apt-get install --no-install-recommends -y ca-certificates curl git nodejs
           rm -rf /var/lib/apt/lists/*
 
       - name: Check out the event commit with SHA-256 object format
