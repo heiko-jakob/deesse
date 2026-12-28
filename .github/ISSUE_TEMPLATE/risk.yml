@@ -8,6 +8,7 @@ body:
       value: |
         A **risk** is an uncertainty that may affect project objectives. Describe the uncertain event and its potential consequences; distinguish assessment from an agreed treatment.
         The issue number is a stable reference for this risk. Add a separate risk identifier only when the project has an established allocation convention.
+        The category, probability, and impact choices below are intake aids, not classifications or scales defined by the Déesse process model. Explain project-specific scales where needed.
   - type: input
     id: risk-id
     attributes:
@@ -31,7 +32,7 @@ body:
   - type: dropdown
     id: category
     attributes:
-      label: Category
+      label: Category (intake aid)
       options:
         - technical
         - schedule
@@ -44,7 +45,7 @@ body:
   - type: dropdown
     id: probability
     attributes:
-      label: Probability
+      label: Probability (intake aid)
       options:
         - low
         - medium
@@ -54,7 +55,7 @@ body:
   - type: dropdown
     id: impact
     attributes:
-      label: Impact
+      label: Impact (intake aid)
       options:
         - low
         - medium
