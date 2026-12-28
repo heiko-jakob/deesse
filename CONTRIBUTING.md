@@ -1,6 +1,6 @@
 # Contributing
 
-All contributions must follow this guide and the repository rules in `AGENTS.md`. This project uses a lightweight, repository-specific workflow aligned with **V-Modell XT** concepts. Apply the documented products, activities, roles, and decision points that are relevant to the change; do not assume that the repository implements the complete V-Modell XT reference model.
+This guide is the authoritative source for common repository contribution rules. Task-specific capacity guides, when available, live under `CONTRIBUTING/`. `AGENTS.md` is an entry point for automated agents and does not define additional policy. This project uses a lightweight, repository-specific workflow aligned with **V-Modell XT** concepts. Apply the documented products, activities, roles, and decision points that are relevant to the change; do not assume that the repository implements the complete V-Modell XT reference model.
 
 ## Rules
 
@@ -11,7 +11,6 @@ All contributions must follow this guide and the repository rules in `AGENTS.md`
 5. **Keep bootstrap idempotent.** Changes to bootstrap behavior must preserve safe repeated execution and include appropriate verification evidence.
 6. **Do not commit secrets** or other credentials.
 7. **Use English** for repository content, issues, and pull requests.
-
 
 ## Contribution terminology and capacities
 
@@ -36,7 +35,7 @@ Record, at minimum:
 4. **Participation state:** Whether the capacity is planned/assigned or actually performed. A plan is not evidence that the work occurred.
 5. **Traceability:** Links to the resulting or affected products, work submissions, findings, and verification evidence, as applicable.
 
-Use a separate record entry for each actor/capacity/scope combination. This permits multiple actors to perform the same capacity and one actor to perform multiple capacities without conflating their responsibilities. Record material changes as dated, attributable events: who changed, which capacity or scope changed, when it changed, and whether the change affects planned or actual participation. Preserve prior entries; do not silently overwrite the history. Record handovers and unfinished responsibilities explicitly.
+Use a separate record entry for each actor/capacity/scope combination. This permits multiple actors to perform the same capacity and one actor to perform multiple capacities without conflating their responsibilities. Record material changes as dated, attributable events using the ISO 8601 date/time format: who changed, which capacity or scope changed, when it changed, and whether the change affects planned or actual participation. Preserve prior entries; do not silently overwrite the history. Record handovers and unfinished responsibilities explicitly.
 
 A compact, product-neutral example:
 
@@ -50,7 +49,7 @@ This is an illustrative recording example, not a process-role assignment or resp
 
 ### Contribution guide convention
 
-Task-specific guides live under `CONTRIBUTING/` and use descriptive Markdown filenames, initially `DEVELOPER.md` and `REVIEWER.md`. Each guide should state its purpose, applicability, responsibilities, expected inputs and outputs, completion checks, evidence/traceability expectations, handover, and references to relevant process documentation. Guides describe how to perform a contribution capacity; they do not identify an actor or establish process authority.
+Task-specific guides live under `CONTRIBUTING/` and use descriptive Markdown filenames, initially `DEVELOPER.md` and `REVIEWER.md`. Each guide must state its purpose, applicability, responsibilities, expected inputs and outputs, completion checks, evidence/traceability expectations, handover, and references to relevant process documentation. If a guide is not yet available during the staged introduction of this convention, follow the common rules in this file, record the missing guide as a gap in the work-item record, and do not invent capacity-specific requirements. Guides describe how to perform a contribution capacity; they do not identify an actor or establish process authority.
 
 Use ordinary headings and links as the convention for now. Stable machine-readable guide identifiers or metadata are deferred until the related profile/metadata work establishes a repository-wide approach; do not invent a competing metadata schema here.
 
@@ -130,7 +129,7 @@ Apply these rules to each branch type:
 
 ### 4. Review and deliver
 
-1. Open a pull request against the target branch selected in step 2 and include `Closes #N` for the issue.
+1. Open a pull request against the target branch selected in step 2. Apply Rule 2 above when referencing the work item: use `Refs #N` for an intermediate stage and `Closes #N` only when the contribution completes all acceptance criteria.
 2. Summarize the change, its rationale, affected products and decision points, and the verification performed.
 3. Complete the V-Modell XT alignment checklist in the pull-request template.
 4. Address review feedback and update the affected products and evidence.
