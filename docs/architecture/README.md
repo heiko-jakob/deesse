@@ -100,10 +100,11 @@ The process is established by this documentation. Individual decisions are track
 
 ## How to add a new ADR
 
-1. Identify the next free number (check `decisions/`, `decisions/historical/`, and open PRs).
-2. Copy `decisions/template.md` to `decisions/ADR-NNNN-short-title.md`.
-3. Fill in the sections. Set status to Proposed.
-4. Open a pull request that references the related issue and includes `Closes #N` when appropriate.
-5. After review, update the status to Accepted or Rejected before merge. Update the “Current ADRs” list in this file under Active or Historical as appropriate. If the ADR is Rejected, move the file to `decisions/historical/`. Do not mark a brand-new ADR as Superseded as part of its own initial review.
+1. Open or identify an issue for the decision. There is no dedicated ADR issue template in `.github/ISSUE_TEMPLATE/` yet; this gap should be tracked in an issue rather than inventing a template name. Until one exists, use the most appropriate existing template (for example `change-request.yml` or `decision-point.yml`) or open a plain issue that clearly describes the architectural decision to be made.
+2. Identify the next free number (check `decisions/`, `decisions/historical/`, and open PRs).
+3. Copy `decisions/template.md` to `decisions/ADR-NNNN-short-title.md`.
+4. Fill in the sections. Set status to Proposed.
+5. Open a pull request that references the related issue and includes `Closes #N` when appropriate.
+6. After review, update the status to Accepted or Rejected before merge. Update the “Current ADRs” list in this file under Active or Historical as appropriate. If the ADR is Rejected, move the file to `decisions/historical/`. Do not mark a brand-new ADR as Superseded as part of its own initial review.
 
 The process is intentionally lightweight so that both human contributors and AI agents can follow it.
