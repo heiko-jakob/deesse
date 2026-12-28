@@ -7,18 +7,18 @@ body:
     attributes:
       value: |
         A **task** is a concrete project work item derived from an activity definition. It records execution; it does not redefine the activity or automatically accept its outputs.
+        The issue number is a stable reference for this task. Add a separate task identifier only when the project has an established allocation convention.
   - type: input
     id: task-id
     attributes:
-      label: Task ID
-      description: Stable identifier for this task instance.
-      placeholder: TASK-001
-    validations:
-      required: true
+      label: Task ID (optional)
+      description: Use only if an identifier allocation convention exists for this project.
+      placeholder: Optional
   - type: input
     id: parent-activity
     attributes:
       label: Parent activity issue or identifier
+      description: Required when this task is derived from a defined activity. For ordinary repository contribution work, use the General Contribution form instead.
       placeholder: "# or activity-id"
     validations:
       required: true
