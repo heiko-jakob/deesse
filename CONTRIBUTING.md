@@ -93,6 +93,7 @@ Choose the template that matches the primary work item. Use separate, linked iss
 | [Risk](.github/ISSUE_TEMPLATE/risk.yml) | Identifying, assessing, monitoring, or treating an uncertainty that may affect project objectives. |
 | [Role](.github/ISSUE_TEMPLATE/role.yml) | Defining a formal process role and its responsibilities and authority. A role definition does not assign a person or account. |
 | [Task](.github/ISSUE_TEMPLATE/task.yml) | Recording a concrete work package derived from an activity. A task is not an activity definition. |
+| [General Contribution](.github/ISSUE_TEMPLATE/general-contribution.yml) | Ordinary repository work such as documentation-only changes, CI improvements, tooling, maintenance, or implementation that does not define a process artifact. |
 
 Use **General Contribution** for ordinary repository work such as documentation-only changes, CI improvements, tooling, maintenance, and implementation that does not define a process artifact. This keeps the issue requirement usable without inventing a parent activity. Use the specialized forms when the primary work item is a process artifact.
 
