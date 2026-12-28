@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: V-Modell XT Reference
-    url: https://www.cio.bund.de/Webs/CIO/DE/digitaler-wandel/Achitekturen_und_Standards/V_modell_xt/v_modell_xt_node.html
-    about: Official V-Modell XT documentation
+  - name: V-Modell XT 2.4.0 Reference
+    url: https://ftp.tu-clausthal.de/pub/institute/informatik/v-modell-xt/Releases/2.4/
+    about: Standard V-Modell XT 2.4.0 release documentation

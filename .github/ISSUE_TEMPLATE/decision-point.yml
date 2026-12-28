@@ -1,12 +1,13 @@
 name: Decision Point
-description: Define or evaluate a V-Modell XT decision point (Entscheidungspunkt)
+description: Define or record the evaluation of a process quality gate
 title: "[Decision Point] "
 labels: ["decision-point", "process"]
 body:
   - type: markdown
     attributes:
       value: |
-        A **Decision Point** (Entscheidungspunkt) is a quality gate where the project progress is evaluated based on the state of required products.
+        A **decision point** is a quality gate. Its evaluation considers the required products and their states, supporting evidence, and approval by the role(s) authorized in the applicable process.
+        Completing a task or inspection does not itself pass a decision point.
   - type: input
     id: decision-point-id
     attributes:
@@ -15,17 +16,47 @@ body:
     validations:
       required: true
   - type: textarea
-    id: required-products
+    id: purpose
     attributes:
-      label: Required products
-      description: List of products that must be finished
+      label: Problem or need / purpose
+      description: Why is this gate needed?
     validations:
       required: true
   - type: textarea
-    id: required-approvals
+    id: intended-outcome
     attributes:
-      label: Required approvals / roles
+      label: Intended outcome
+      description: What project state or authorization does a successful evaluation establish?
+    validations:
+      required: true
+  - type: textarea
+    id: required-products
+    attributes:
+      label: Required products and required states
+      description: List product identifiers and the state each must reach before evaluation.
+    validations:
+      required: true
+  - type: textarea
+    id: approving-roles
+    attributes:
+      label: Authorized approving role identifiers
+      description: Identify only roles whose approval authority is defined by the applicable process.
+    validations:
+      required: true
   - type: textarea
     id: evaluation-criteria
     attributes:
-      label: Evaluation criteria
+      label: Evaluation and acceptance criteria
+      description: State how required products, states, evidence, and approvals are assessed.
+    validations:
+      required: true
+  - type: textarea
+    id: supporting-evidence
+    attributes:
+      label: Supporting evidence
+      description: Identify the evidence required for evaluation, where applicable.
+  - type: textarea
+    id: evaluation-record
+    attributes:
+      label: Evaluation outcome and decision record (if evaluated)
+      description: Record the outcome and link the authorized decision record. Do not infer approval from this issue's status.

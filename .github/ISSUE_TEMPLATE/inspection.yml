@@ -1,64 +1,69 @@
 name: Inspection
-description: Record an inspection or verification result
+description: Record a review or verification activity and its result
 title: "[Inspection] "
 labels: ["inspection", "process"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Traceability**
-        - Artifact ID: INSP-
-        - Parent/Affected Product Issue: #
-        - Responsible Role: qa-manager
-
-        An **Inspection** records the verification or review of a product or requirement.
-  - type: input
-    id: inspection-id
+        Use this form to record a review or verification activity. An inspection result is evidence about the assessed target; it does not by itself accept a product or approve a decision point.
+  - type: textarea
+    id: purpose
     attributes:
-      label: Inspection ID
-      placeholder: INSP-001
+      label: Problem or need / inspection objective
+      description: What needs to be reviewed or verified, and why?
     validations:
       required: true
-  - type: input
-    id: target-product
+  - type: textarea
+    id: target-artifacts
     attributes:
-      label: Target product issue
-      placeholder: "#"
+      label: Target products, requirements, or work items
+      description: Identify the target(s) by issue number, product identifier, version, or immutable reference.
     validations:
       required: true
-  - type: input
-    id: target-requirement
-    attributes:
-      label: Target requirement issue
-      placeholder: "#"
   - type: dropdown
     id: method
     attributes:
-      label: Inspection method
+      label: Verification or review method
       options:
         - review
         - test
         - analysis
         - demonstration
         - inspection
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance / inspection criteria
+      description: Which requirements, acceptance criteria, or review criteria were applied?
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
       label: Evidence
-      description: Links to CI runs, commit SHAs, test logs, or other evidence
-  - type: textarea
-    id: defects-found
-    attributes:
-      label: Defects found
+      description: Link reports, test results, review records, CI runs, commit SHAs, or other evidence. Evidence is required before recording a performed result; for a planned inspection, leave this blank.
   - type: dropdown
-    id: verdict
+    id: result
     attributes:
-      label: Verdict
+      label: Result
       options:
         - passed
         - passed-with-conditions
         - failed
+        - not-yet-performed
     validations:
       required: true
+  - type: textarea
+    id: findings
+    attributes:
+      label: Findings and follow-up
+      description: Record defects, deviations, unresolved questions, or linked problem reports.
+  - type: textarea
+    id: intended-outcome
+    attributes:
+      label: Intended outcome / required follow-up
+      description: State the disposition or corrective outcome needed. Do not claim formal acceptance unless separately authorized.

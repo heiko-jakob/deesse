@@ -1,28 +1,24 @@
 name: Requirement
-description: Capture or evolve a requirement
+description: Capture or evolve a stakeholder, system, or quality requirement
 title: "[Requirement] "
 labels: ["requirement", "process"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Traceability**
-        - Artifact ID: REQ-
-        - Parent/Affected Product Issue: #
-        - Responsible Role: requirements-engineer
-
-        A **Requirement** states a stakeholder need or system property that must be satisfied.
+        A **requirement** states a stakeholder need or system property that must be satisfied.
+        Write the requirement so that its satisfaction can be assessed. The issue number is a stable reference; add a separate requirement identifier only when the project has an established allocation convention.
+        The type and priority choices below are intake aids, not classifications defined by the Déesse process model. Explain or extend them in the description when needed.
   - type: input
     id: requirement-id
     attributes:
-      label: Requirement ID
-      placeholder: REQ-001
-    validations:
-      required: true
+      label: Requirement ID (optional)
+      description: Use only if an identifier allocation convention exists for this project.
+      placeholder: Optional
   - type: dropdown
     id: type
     attributes:
-      label: Type
+      label: Requirement type (intake aid)
       options:
         - functional
         - non-functional
@@ -36,17 +32,21 @@ body:
   - type: textarea
     id: statement
     attributes:
-      label: Requirement statement
+      label: Requirement statement / intended outcome
+      description: State the required behavior, property, or constraint unambiguously.
     validations:
       required: true
   - type: textarea
     id: rationale
     attributes:
-      label: Rationale
+      label: Stakeholder problem or need / rationale
+      description: Explain the source and reason for the requirement.
+    validations:
+      required: true
   - type: dropdown
     id: priority
     attributes:
-      label: Priority
+      label: Priority (intake aid)
       options:
         - must
         - should
@@ -54,10 +54,17 @@ body:
         - wont
     validations:
       required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance or verification criteria
+      description: State measurable or otherwise assessable conditions for satisfaction.
+    validations:
+      required: true
   - type: dropdown
     id: verification-method
     attributes:
-      label: Verification method
+      label: Verification method (if known)
       options:
         - test
         - inspection
@@ -67,9 +74,9 @@ body:
   - type: input
     id: source
     attributes:
-      label: Source / stakeholder
-  - type: input
-    id: parent-product
+      label: Source or stakeholder
+  - type: textarea
+    id: allocated-products
     attributes:
-      label: Parent product issue
-      placeholder: "#"
+      label: Allocated or related products
+      description: Product identifiers or issue numbers, where known.

@@ -76,6 +76,30 @@ Automated agents may inspect, draft, implement, test, and prepare findings withi
 3. Identify the affected requirements and project products. For a process change, identify the affected activities, roles, and decision points as well.
 4. Agree on the scope in the issue before implementation. Split work into separate issues when it has independently reviewable outcomes **or when distinct work items require different issue templates**. Cross-link related issues and record their dependencies so that the overall change remains traceable.
 
+### Issue template selection
+
+Choose the template that matches the primary work item. Use separate, linked issues when a change has independently reviewable outcomes or requires different artifact types.
+
+| Template | Use it for |
+|---|---|
+| [Activity](.github/ISSUE_TEMPLATE/activity.yml) | Defining a repeatable unit of process work, including applicability, inputs, outputs, role participation, and completion criteria. |
+| [Baseline](.github/ISSUE_TEMPLATE/baseline.yml) | Identifying a controlled set of exact product versions or revisions. |
+| [Change Request](.github/ISSUE_TEMPLATE/change-request.yml) | Proposing and assessing a change to requirements, products, scope, or a baseline. Record any decision only when made by the authority defined by the applicable process. |
+| [Decision Point](.github/ISSUE_TEMPLATE/decision-point.yml) | Defining or recording the evaluation of a quality gate, its required products, criteria, and authorized approving roles. |
+| [Inspection](.github/ISSUE_TEMPLATE/inspection.yml) | Recording a review or verification activity, its target, method, criteria, evidence, and result. An inspection result is not automatically product acceptance or decision-point approval. |
+| [Problem Report](.github/ISSUE_TEMPLATE/problem-report.yml) | Reporting an observed defect, failure, or non-conformance and the expected outcome of its resolution. |
+| [Product](.github/ISSUE_TEMPLATE/product.yml) | Defining or updating a product type or product description, its expected content/state, and applicable traceability. |
+| [Requirement](.github/ISSUE_TEMPLATE/requirement.yml) | Capturing or changing a stakeholder, system, quality, interface, security, safety, or constraint requirement. |
+| [Risk](.github/ISSUE_TEMPLATE/risk.yml) | Identifying, assessing, monitoring, or treating an uncertainty that may affect project objectives. |
+| [Role](.github/ISSUE_TEMPLATE/role.yml) | Defining a formal process role and its responsibilities and authority. A role definition does not assign a person or account. |
+| [Task](.github/ISSUE_TEMPLATE/task.yml) | Recording a concrete work package derived from an activity. A task is not an activity definition. |
+
+Use **General Contribution** for ordinary repository work such as documentation-only changes, CI improvements, tooling, maintenance, and implementation that does not define a process artifact. This keeps the issue requirement usable without inventing a parent activity. Use the specialized forms when the primary work item is a process artifact.
+
+For work-item instances such as tasks, risks, requirements, and baselines, the GitHub issue number is a stable reference. A separate instance identifier is optional unless the project has established an allocation convention. Identifiers for process-model definitions (such as activities, products, roles, and decision points) remain part of those definitions.
+
+The forms are a GitHub-specific intake aid for the repository workflow; they do not define or enforce the Déesse process model. Complete fields that apply to the work and explain non-applicability where it would otherwise be ambiguous. Do not invent role assignments, approval authority, product states, or decision criteria that are not defined by the applicable process documentation.
+
 ### 2. Select the branch and prepare the change
 
 Use the branch types defined in the [README](README.md#the-branches). The branch names and rules below are Déesse's **repository-specific tailoring**; they are not branch names or mandatory Git rules prescribed by V-Modell XT.
