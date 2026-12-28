@@ -14,42 +14,62 @@ permissions:
 
 concurrency:
   group: documentation-links-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   markdown-links:
     name: Check local Markdown links and anchors (Debian)
     runs-on: ubuntu-24.04
     container:
-      image: debian:trixie-slim
-    timeout-minutes: 5
+      image: debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
+    timeout-minutes: 10
     steps:
       - name: Install runtime dependencies
         run: |
           apt-get update
-          apt-get install --no-install-recommends -y ca-certificates curl git nodejs tar
+          apt-get install --no-install-recommends -y ca-certificates coreutils curl findutils git tar
           rm -rf /var/lib/apt/lists/*
 
       - name: Check out the event commit with SHA-256 object format
         env:
           SOURCE_REPOSITORY: ${{ github.repository }}
           SOURCE_REF: ${{ github.sha }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git init --object-format=sha256 .
           # GitHub mounts the workspace from the host; mark this path safe inside Debian.
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git remote add origin "https://github.com/${SOURCE_REPOSITORY}.git"
-          git -c protocol.version=2 fetch --no-tags --depth=1 origin "${SOURCE_REF}"
+          AUTH_HEADER="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 --wrap=0)"
+          git -c http.extraheader="AUTHORIZATION: basic ${AUTH_HEADER}" fetch --no-tags --depth=1 origin "${SOURCE_REF}"
+          unset GH_TOKEN AUTH_HEADER
           git checkout --detach FETCH_HEAD
 
       - name: Install lychee
+        env:
+          LYCHEE_VERSION: 0.25.0
+          LYCHEE_SHA256: 740b9737c542a8fb3f78e1c56542b72963b510c7183c2af15730d6f050d6481f
         run: |
           set -euo pipefail
-          curl --fail --location --silent --show-error --output /tmp/lychee.tar.gz https://github.com/lycheeverse/lychee/releases/download/lychee-v0.18.1/lychee-x86_64-unknown-linux-gnu.tar.gz
-          tar --extract --gzip --file=/tmp/lychee.tar.gz --directory=/usr/local/bin lychee
-          rm /tmp/lychee.tar.gz
+          curl --fail --location --silent --show-error \
+            --output /tmp/lychee.tar.gz \
+            "https://github.com/lycheeverse/lychee/releases/download/lychee-v${LYCHEE_VERSION}/lychee-x86_64-unknown-linux-gnu.tar.gz"
+          echo "${LYCHEE_SHA256}  /tmp/lychee.tar.gz" | sha256sum --check --strict -
+          mkdir --parents /tmp/lychee
+          tar --extract --gzip --file=/tmp/lychee.tar.gz --directory=/tmp/lychee
+          LYCHEE_BINARY="$(find /tmp/lychee -type f -name lychee -print -quit)"
+          test -n "$LYCHEE_BINARY"
+          install --mode=0755 "$LYCHEE_BINARY" /usr/local/bin/lychee
+          rm -rf /tmp/lychee /tmp/lychee.tar.gz
           lychee --version
 
       - name: Check Markdown links and anchors
-        run: lychee --offline --include-fragments --no-progress --verbose './**/*.md'
+        run: |
+          set -euo pipefail
+          mapfile -d '' markdown_files < <(find . -type f -name '*.md' -not -path './.git/*' -print0)
+          if (("${#markdown_files[@]}" == 0)); then
+            echo "No Markdown files found; refusing to pass an empty link check." >&2
+            exit 1
+          fi
+          lychee --offline --include-fragments --no-progress --verbose "${markdown_files[@]}"
