@@ -76,8 +76,8 @@ body:
   - type: textarea
     id: review
     attributes:
-      label: Review trigger, cadence, and treatment success criteria
-      description: State when the risk should be reassessed and how treatment effectiveness will be checked.
+      label: Review trigger, cadence, and treatment acceptance criteria
+      description: State measurable conditions for effective treatment and when the risk should be reassessed.
   - type: textarea
     id: related-items
     attributes:

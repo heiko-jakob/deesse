@@ -33,7 +33,7 @@ body:
   - type: textarea
     id: statement
     attributes:
-      label: Requirement statement
+      label: Requirement statement / intended outcome
       description: State the required behavior, property, or constraint unambiguously.
     validations:
       required: true

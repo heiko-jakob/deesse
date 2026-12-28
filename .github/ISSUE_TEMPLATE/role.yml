@@ -31,6 +31,13 @@ body:
     validations:
       required: true
   - type: textarea
+    id: intended-outcome
+    attributes:
+      label: Intended outcome
+      description: What process capability or result should this role enable?
+    validations:
+      required: true
+  - type: textarea
     id: responsibilities
     attributes:
       label: Responsibilities
