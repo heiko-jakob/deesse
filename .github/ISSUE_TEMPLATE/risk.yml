@@ -7,14 +7,13 @@ body:
     attributes:
       value: |
         A **risk** is an uncertainty that may affect project objectives. Describe the uncertain event and its potential consequences; distinguish assessment from an agreed treatment.
+        The issue number is a stable reference for this risk. Add a separate risk identifier only when the project has an established allocation convention.
   - type: input
     id: risk-id
     attributes:
-      label: Risk ID
-      description: Stable identifier used for risk traceability.
-      placeholder: RISK-001
-    validations:
-      required: true
+      label: Risk ID (optional)
+      description: Use only if an identifier allocation convention exists for this project.
+      placeholder: Optional
   - type: textarea
     id: description
     attributes:
