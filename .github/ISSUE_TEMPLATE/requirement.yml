@@ -7,19 +7,18 @@ body:
     attributes:
       value: |
         A **requirement** states a stakeholder need or system property that must be satisfied.
-        Write the requirement so that its satisfaction can be assessed.
+        Write the requirement so that its satisfaction can be assessed. The issue number is a stable reference; add a separate requirement identifier only when the project has an established allocation convention.
+        The type and priority choices below are intake aids, not classifications defined by the Déesse process model. Explain or extend them in the description when needed.
   - type: input
     id: requirement-id
     attributes:
-      label: Requirement ID
-      description: Stable identifier for traceability.
-      placeholder: REQ-001
-    validations:
-      required: true
+      label: Requirement ID (optional)
+      description: Use only if an identifier allocation convention exists for this project.
+      placeholder: Optional
   - type: dropdown
     id: type
     attributes:
-      label: Requirement type
+      label: Requirement type (intake aid)
       options:
         - functional
         - non-functional
@@ -47,7 +46,7 @@ body:
   - type: dropdown
     id: priority
     attributes:
-      label: Priority
+      label: Priority (intake aid)
       options:
         - must
         - should
