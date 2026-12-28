@@ -7,6 +7,7 @@ Proposed
 ## Date
 
 YYYY-MM-DD
+<!-- Proposal date. Update if the acceptance date is materially different. -->
 
 ## Context
 
@@ -45,3 +46,9 @@ Follow-up work:
 - Related issues: #N
 - Related ADRs: ADR-NNNN
 - External sources: …
+
+<!-- When superseding another ADR, add: -->
+<!-- Supersedes: [ADR-NNNN](ADR-NNNN-short-title.md) -->
+
+<!-- When this ADR is superseded, the status becomes Superseded and the following is added: -->
+<!-- Superseded by: [ADR-MMMM](ADR-MMMM-short-title.md) -->

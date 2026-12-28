@@ -4,10 +4,12 @@ This directory contains the architecture documentation for Déesse.
 
 Architecture Decision Records (ADRs) are the durable record of decisions that shape the architecture. They complement (and do not replace) the process documentation under [`docs/process/`](../process/README.md), the root [README](../../README.md), and implementation issues.
 
+These ADRs record decisions about the Déesse repository and platform itself. They are distinct from the conceptual per-project architecture products (`projects/<project>/architecture/` and related decision products) described in the root README.
+
 ## Structure
 
 - [`README.md`](README.md) — this index and the ADR process
-- [`decisions/`](decisions/) — individual Architecture Decision Records
+- [`decisions/`](decisions/) — individual Architecture Decision Records (all statuses)
 - [`decisions/template.md`](decisions/template.md) — reusable ADR template
 
 ## Architecture Decision Records
@@ -18,11 +20,13 @@ ADRs capture significant architectural decisions. Each ADR is a short Markdown d
 
 ADRs use a sequential, stable number:
 
-- `ADR-0001-short-title.md`
-- `ADR-0002-another-decision.md`
+- `decisions/ADR-0001-short-title.md`
+- `decisions/ADR-0002-another-decision.md`
 - …
 
 The number is never reused. The short title is a lowercase, hyphen-separated summary of the decision.
+
+When selecting the next number, check both the files already present under `decisions/` **and** any open pull requests that introduce new ADRs, to avoid numbering collisions.
 
 ### Statuses
 
@@ -32,13 +36,18 @@ The number is never reused. The short title is a lowercase, hyphen-separated sum
 | **Accepted** | The decision has been agreed and is in force. |
 | **Rejected** | The decision was considered and not adopted. |
 | **Superseded** | The decision has been replaced by a later ADR. The superseding ADR is linked. |
+| **Deprecated** | The decision has been retired without a direct replacement. A short retirement ADR may be used when needed. |
 
 ### Lifecycle
 
-1. **Propose** — Copy `decisions/template.md` to a new numbered file (for example `ADR-0001-example.md`). Set status to Proposed. Open a pull request that links the related issue.
+1. **Propose** — Copy `decisions/template.md` to a new numbered file (for example `decisions/ADR-0001-example.md`). Set status to Proposed. Open a pull request that links the related issue.
 2. **Review** — Reviewers check the context, decision, alternatives, and consequences. Address feedback in the PR.
-3. **Accept / Reject** — On merge, the status is set to Accepted or Rejected. The architecture index is updated to list the ADR.
-4. **Supersede** — An accepted ADR is never silently rewritten. To change an accepted decision, create a new ADR that supersedes it. The old ADR’s status is changed to Superseded and a link is added to the new ADR.
+3. **Accept / Reject** — After review and before merge, the status is set to Accepted or Rejected. The architecture index is updated to list the ADR under the appropriate section.
+4. **Supersede** — An accepted ADR is never silently rewritten. To change an accepted decision, create a new ADR that supersedes it.
+   - The new ADR includes `Supersedes: [ADR-NNNN](ADR-NNNN-short-title.md)`.
+   - The old ADR updates only its status to Superseded and adds `Superseded by: [ADR-MMMM](ADR-MMMM-short-title.md)`.
+   - Paths remain stable so existing links, issue/PR references, and git history continue to work.
+5. **Deprecate** — When a decision is retired without a replacement, set its status to Deprecated (optionally via a short retirement ADR).
 
 ### Required content
 
@@ -46,13 +55,14 @@ Every ADR must include:
 
 - Title
 - Status
-- Date
+- Date (proposal date; update if the acceptance date is materially different)
 - Context
 - Decision
 - Rationale
 - Consequences / trade-offs
 - Alternatives considered
 - References / related issues
+- Optional: `Supersedes` / `Superseded by` links when applicable
 
 See the [template](decisions/template.md) for the exact structure.
 
@@ -65,17 +75,29 @@ See the [template](decisions/template.md) for the exact structure.
 
 Accepted ADRs are the authoritative source for the decisions they record. Implementation work should reference the relevant ADR.
 
+### Approval
+
+No formal approval role or decision-point rule for accepting ADRs has been defined yet (see [CONTRIBUTING.md](../../CONTRIBUTING.md)). Until one is established, acceptance requires review and agreement in the pull request by contributors with write access.
+
 ## Current ADRs
 
-None yet. The process is established by this documentation. Individual decisions are tracked in separate issues and will be recorded here once accepted.
+### Active (Accepted)
+
+None yet.
+
+### Historical (Superseded / Rejected / Deprecated)
+
+None yet.
+
+The process is established by this documentation. Individual decisions are tracked in separate issues and will be recorded here once accepted. Superseded and rejected ADRs remain in `decisions/` under stable paths; they are listed only in the Historical section so agents and readers can distinguish them from active decisions.
 
 ## How to add a new ADR
 
-1. Identify the next free number.
+1. Identify the next free number (check `decisions/` and open PRs).
 2. Copy `decisions/template.md` to `decisions/ADR-NNNN-short-title.md`.
 3. Fill in the sections. Set status to Proposed.
-4. Update the “Current ADRs” list in this file.
+4. Update the “Current ADRs” list in this file (under Active or Historical as appropriate once the final status is known).
 5. Open a pull request that references the related issue and includes `Closes #N` when appropriate.
-6. After review and acceptance, update the status to Accepted (or Rejected / Superseded as appropriate).
+6. After review and acceptance, update the status to Accepted or Rejected before merge. Do not mark a brand-new ADR as Superseded as part of its own initial review.
 
 The process is intentionally lightweight so that both human contributors and AI agents can follow it.
