@@ -45,9 +45,7 @@ body:
     id: evidence
     attributes:
       label: Evidence
-      description: Link reports, test results, review records, CI runs, commit SHAs, or other evidence. If unavailable, explain why.
-    validations:
-      required: true
+      description: Link reports, test results, review records, CI runs, commit SHAs, or other evidence. Evidence is required before recording a performed result; for a planned inspection, leave this blank.
   - type: dropdown
     id: result
     attributes:
