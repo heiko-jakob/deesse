@@ -35,4 +35,5 @@ Refs #
 - [ ] Relevant requirements and decision points are identified.
 - [ ] Verification evidence is recorded; unrun checks and limitations are disclosed.
 - [ ] Documentation and examples are updated where applicable.
+- [ ] If the canonical ADR template (`docs/architecture/decisions/template.md`) or its bootstrap issue form (`.github/ISSUE_TEMPLATE/adr.yml`) changed, both were compared and updated together; any intentional differences are explained.
 - [ ] No secrets or credentials are committed.
