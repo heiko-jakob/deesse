@@ -7,14 +7,13 @@ body:
     attributes:
       value: |
         A **baseline** identifies a controlled set of product versions. Record exact versions, revisions, or commit references; a moving branch name alone is not an exact baseline.
-        Do not assume a baseline is approved merely because it has been recorded.
+        Do not assume a baseline is approved merely because it has been recorded. The issue number is a stable reference; add a separate baseline identifier only when the project has an established allocation convention.
   - type: input
     id: baseline-id
     attributes:
-      label: Baseline ID
-      placeholder: process-baseline-001
-    validations:
-      required: true
+      label: Baseline ID (optional)
+      description: Use only if an identifier allocation convention exists for this project.
+      placeholder: Optional
   - type: textarea
     id: purpose
     attributes:
