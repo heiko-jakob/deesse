@@ -1,38 +1,43 @@
 name: Risk
-description: Identify or treat a risk
+description: Identify, assess, monitor, or treat a project risk
 title: "[Risk] "
 labels: ["risk", "process"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Traceability**
-        - Artifact ID: RISK-
-        - Parent/Affected Product Issue: #
-        - Responsible Role: project-manager
-
-        A **Risk** is an uncertain event that can affect project objectives.
+        A **risk** is an uncertainty that may affect project objectives. Describe the uncertain event and its potential consequences; distinguish assessment from an agreed treatment.
+        The issue number is a stable reference for this risk. Add a separate risk identifier only when the project has an established allocation convention.
+        The category, probability, and impact choices below are intake aids, not classifications or scales defined by the Déesse process model. Explain project-specific scales where needed.
   - type: input
     id: risk-id
     attributes:
-      label: Risk ID
-      placeholder: RISK-001
-    validations:
-      required: true
+      label: Risk ID (optional)
+      description: Use only if an identifier allocation convention exists for this project.
+      placeholder: Optional
   - type: textarea
     id: description
     attributes:
-      label: Risk description
+      label: Problem or need / risk description
+      description: Describe the cause, uncertain event, and potential consequence.
+    validations:
+      required: true
+  - type: textarea
+    id: intended-outcome
+    attributes:
+      label: Intended outcome
+      description: What project objective or exposure should the risk treatment protect?
     validations:
       required: true
   - type: dropdown
     id: category
     attributes:
-      label: Category
+      label: Category (intake aid)
       options:
         - technical
         - schedule
         - cost
+        - quality
         - safety
         - security
         - organizational
@@ -40,7 +45,7 @@ body:
   - type: dropdown
     id: probability
     attributes:
-      label: Probability
+      label: Probability (intake aid)
       options:
         - low
         - medium
@@ -50,7 +55,7 @@ body:
   - type: dropdown
     id: impact
     attributes:
-      label: Impact
+      label: Impact (intake aid)
       options:
         - low
         - medium
@@ -61,13 +66,20 @@ body:
   - type: textarea
     id: mitigation
     attributes:
-      label: Mitigation measures
-  - type: input
+      label: Treatment or mitigation measures
+      description: Describe proposed or agreed measures; distinguish proposals from approved actions.
+  - type: textarea
     id: owner
     attributes:
-      label: Risk owner (role or user)
-  - type: input
-    id: review-cadence
+      label: Risk owner
+      description: Identify the responsible role or actor only where assigned by the applicable project process.
+  - type: textarea
+    id: review
     attributes:
-      label: Review cadence
-      placeholder: weekly / at each decision point
+      label: Review trigger, cadence, and treatment acceptance criteria
+      description: State measurable conditions for effective treatment and when the risk should be reassessed.
+  - type: textarea
+    id: related-items
+    attributes:
+      label: Related requirements, products, activities, and decisions
+      description: Link related issues or use stable identifiers where available.

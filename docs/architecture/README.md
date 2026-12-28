@@ -31,7 +31,7 @@ ADRs use a sequential, stable number:
 
 The number is never reused. The short title is a lowercase, hyphen-separated summary of the decision.
 
-When selecting the next number, check the files under both `decisions/` and `decisions/historical/` **and** any open pull requests that introduce new ADRs, to avoid numbering collisions.
+When selecting the next number, check the files under both `decisions/` and `decisions/historical/`, **open ADR issues**, and any open pull requests that introduce new ADRs. An open proposal issue reserves its number even before an ADR document or pull request exists; do not allocate the same number to another proposal.
 
 ### Statuses
 
@@ -45,7 +45,7 @@ When selecting the next number, check the files under both `decisions/` and `dec
 
 ### Lifecycle
 
-1. **Propose** — During bootstrap, create the decision issue using the [Architecture Decision Record GitHub issue template](../../.github/ISSUE_TEMPLATE/adr.yml). It is a faithful GitHub-form copy of `decisions/template.md`, including its sections and lifecycle metadata. The Markdown file is canonical; keep the GitHub copy synchronized whenever it changes. New proposals normally start with status Proposed. Once Déesse is self-hosted and provides its own ADR workflow, transition to that workflow and retire the GitHub copy as the active entry point.
+1. **Propose** — During bootstrap, create the decision issue using the [Architecture Decision Record GitHub issue template](../../.github/ISSUE_TEMPLATE/adr.yml). It is a GitHub-form adaptation of `decisions/template.md`; the Markdown file remains canonical. Keep both synchronized whenever either changes, and use the synchronization checklist in the pull-request template. New proposals start with status Proposed. Once Déesse is self-hosted and provides its own ADR workflow, transition to that workflow and retire the GitHub copy as the active entry point.
 2. **Review** — Reviewers check the context, decision, alternatives, and consequences. Address feedback in the issue and the ADR pull request.
 3. **Record and accept / reject** — Copy the proposal into a numbered ADR Markdown file using `decisions/template.md`. The ADR document is the durable architectural record. After review and before merge, set its status to Accepted or Rejected. The architecture index is updated to list the ADR under the appropriate section. If the ADR is **Rejected**, move the file from `decisions/` to `decisions/historical/` and update any relative links.
 4. **Supersede** — An accepted ADR is never silently rewritten. To change an accepted decision, create a new ADR that supersedes it.
@@ -102,8 +102,8 @@ The process is established by this documentation. Individual decisions are track
 
 ## How to add a new ADR
 
-1. During bootstrap, create an issue using the [ADR issue template](../../.github/ISSUE_TEMPLATE/adr.yml). Keep it synchronized with the canonical [ADR document template](decisions/template.md). After Déesse is self-hosted, use Déesse's own ADR workflow instead.
-2. Identify the next free number (check `decisions/`, `decisions/historical/`, and open PRs).
+1. During bootstrap, create an issue using the [ADR issue template](../../.github/ISSUE_TEMPLATE/adr.yml). Keep it synchronized with the canonical [ADR document template](decisions/template.md), following the pull-request synchronization checklist. After Déesse is self-hosted, use Déesse's own ADR workflow instead.
+2. Identify the next free number (check `decisions/`, `decisions/historical/`, open ADR issues, and open PRs). An open ADR issue reserves its number.
 3. Copy `decisions/template.md` to `decisions/ADR-NNNN-short-title.md`.
 4. Fill in the sections. Set status to Proposed.
 5. Open a pull request that references the related issue and includes `Closes #N` when appropriate.

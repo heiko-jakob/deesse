@@ -46,7 +46,7 @@ Follow-up work:
 ## References
 
 - Related issues: #N
-- Related ADRs: [ADR-NNNN](ADR-NNNN-short-title.md)
+- Related ADRs: `ADR-NNNN-short-title.md` (replace with a link when the related ADR exists)
 - External sources: …
 
 <!-- When superseding another ADR (after it has been moved to historical/), add: -->

@@ -1,0 +1,62 @@
+name: General Contribution
+description: Propose documentation, tooling, maintenance, or other repository work
+title: "[Contribution] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for repository work that is not primarily a process-model artifact: for example documentation improvements, CI/build changes, developer tooling, maintenance, or implementation tasks that do not fit another form.
+        Every change still needs an issue and traceability. If the work defines or changes a process artifact, choose the corresponding specialized form instead.
+  - type: textarea
+    id: problem-need
+    attributes:
+      label: Problem or need
+      description: What problem, gap, or opportunity motivates this contribution?
+    validations:
+      required: true
+  - type: textarea
+    id: intended-outcome
+    attributes:
+      label: Intended outcome
+      description: What should exist, improve, or become possible after this work?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance / completion criteria
+      description: State observable conditions that demonstrate the intended outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: work-scope
+    attributes:
+      label: Scope and contribution type
+      description: Describe the work (for example documentation, CI/tooling, maintenance, or implementation). This is descriptive intake information, not a process-model classification.
+    validations:
+      required: true
+  - type: textarea
+    id: affected-items
+    attributes:
+      label: Related requirements, products, activities, roles, risks, and decision points
+      description: Link related issues or use stable identifiers where applicable. Explain when no process artifact is affected.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies, constraints, and risks
+      description: Identify relevant dependencies, compatibility constraints, or risks, if known.
+  - type: textarea
+    id: participation
+    attributes:
+      label: Participation record
+      description: Record actor, contribution capacity, scope, and whether participation is planned or actually performed. For an automated agent, include its name/model version and operating human or organization. Preserve material changes as dated entries.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification approach and evidence
+      description: State how completion will be checked and link evidence when available. It is acceptable for evidence to be added after work is performed.

@@ -1,35 +1,32 @@
 name: Problem Report
-description: Report a defect, bug, or non-conformance
+description: Report an observed defect, failure, or non-conformance
 title: "[Problem Report] "
 labels: ["problem-report", "process"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Traceability**
-        - Artifact ID: PR-
-        - Parent/Affected Product Issue: #
-        - Responsible Role: qa-manager
-
-        A **Problem Report** documents a defect or non-conformance against a product or requirement.
-  - type: input
-    id: problem-id
+        A **problem report** records an observed defect, failure, or non-conformance against an expected result.
+        Use a separate linked change request when a controlled change proposal is needed.
+  - type: textarea
+    id: observed-problem
     attributes:
-      label: Problem ID
-      placeholder: PR-001
+      label: Problem or need / observed behavior
+      description: Describe what happened, where it occurred, and the relevant context.
     validations:
       required: true
   - type: textarea
-    id: description
+    id: affected-items
     attributes:
-      label: Description
+      label: Affected products, requirements, versions, or baselines
+      description: Identify affected items by issue number, stable identifier, and version where known. State if unknown.
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected behavior or required condition
+      description: What should have happened or what condition should have been satisfied?
     validations:
       required: true
-  - type: input
-    id: affected-product
-    attributes:
-      label: Affected product / baseline issue
-      placeholder: "#"
   - type: dropdown
     id: severity
     attributes:
@@ -42,21 +39,35 @@ body:
     validations:
       required: true
   - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: Describe actual or potential impact on users, products, project objectives, security, or safety.
+  - type: textarea
     id: reproduction
     attributes:
-      label: Steps to reproduce / observed behaviour
+      label: Reproduction steps and supporting evidence
+      description: Provide steps, logs, screenshots, test results, or links where available.
   - type: textarea
-    id: expected
+    id: intended-outcome
     attributes:
-      label: Expected behaviour
+      label: Intended resolution outcome
+      description: What should be true after this problem is resolved?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Resolution acceptance criteria
+      description: State observable conditions and verification evidence needed to demonstrate resolution.
+    validations:
+      required: true
   - type: textarea
     id: root-cause
     attributes:
       label: Root cause (if known)
-  - type: dropdown
-    id: requires-change-request
+  - type: input
+    id: related-change-request
     attributes:
-      label: Requires change request?
-      options:
-        - no
-        - yes
+      label: Related change request issue
+      placeholder: "#"

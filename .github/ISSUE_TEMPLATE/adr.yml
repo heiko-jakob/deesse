@@ -1,6 +1,6 @@
 name: Architecture Decision Record
 description: Propose or record an architectural decision using Déesse's ADR template
-title: "[ADR-NNNN] "
+title: "ADR: "
 body:
   - type: markdown
     attributes:
@@ -11,7 +11,7 @@ body:
     id: adr-number-title
     attributes:
       label: ADR number and short title
-      description: Use the next available sequential number after checking active ADRs, historical ADRs, and open pull requests.
+      description: Use the next available sequential number after checking active ADRs, historical ADRs, open ADR issues, and open pull requests. This field is authoritative for the ADR number and title; the issue title is only a short display title.
       placeholder: "ADR-0001: Short title of the decision"
     validations:
       required: true
@@ -19,7 +19,8 @@ body:
     id: status
     attributes:
       label: Status
-      description: New proposals normally start as Proposed. Update only through the documented review lifecycle.
+      description: New proposals start as Proposed. Accepted or Rejected is only for recording a decision after review; Superseded or Deprecated applies only to a later lifecycle change.
+      default: 0
       options:
         - Proposed
         - Accepted
@@ -28,6 +29,10 @@ body:
         - Deprecated
     validations:
       required: true
+  - type: markdown
+    attributes:
+      value: |
+        ## Date
   - type: input
     id: date-proposed
     attributes:
@@ -78,22 +83,22 @@ body:
     id: consequences-positive
     attributes:
       label: "Consequences — Positive"
-      description: Record positive consequences.
+      description: Record positive consequences, or enter N/A when there are none.
   - type: textarea
     id: consequences-negative
     attributes:
       label: "Consequences — Negative / trade-offs"
-      description: Record negative consequences and trade-offs.
+      description: Record negative consequences and trade-offs, or enter N/A when there are none.
   - type: textarea
     id: follow-up-work
     attributes:
       label: "Consequences — Follow-up work"
-      description: List follow-up work; link implementation issues where possible.
+      description: List follow-up work and link implementation issues where possible, or enter N/A when none is identified.
   - type: textarea
     id: alternatives
     attributes:
       label: Alternatives considered
-      description: Include each option and why it was rejected, including Do nothing.
+      description: Include each option and why it was rejected, including Do nothing. Explain if an option is not applicable.
       placeholder: |
         - Option A — rejected because …
         - Option B — rejected because …
