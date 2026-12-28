@@ -41,6 +41,8 @@ body:
     attributes:
       label: Related requirements, products, activities, roles, risks, and decision points
       description: Link related issues or use stable identifiers where applicable. Explain when no process artifact is affected.
+    validations:
+      required: true
   - type: textarea
     id: dependencies
     attributes:
@@ -51,6 +53,8 @@ body:
     attributes:
       label: Participation record
       description: Record actor, contribution capacity, scope, and whether participation is planned or actually performed. For an automated agent, include its name/model version and operating human or organization. Preserve material changes as dated entries.
+    validations:
+      required: true
   - type: textarea
     id: verification
     attributes:
