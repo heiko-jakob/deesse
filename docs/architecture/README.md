@@ -8,6 +8,8 @@ These ADRs record decisions about the Déesse repository and platform itself. Th
 
 Only Proposed and Accepted ADRs live in `decisions/`. Superseded, Rejected, and Deprecated ADRs are moved to `decisions/historical/` so that scanning `decisions/` shows only current decisions. Status, dates, and supersession links are explicit. When an ADR is moved, relative links are updated in the same change.
 
+Write ADRs in clear, precise, and unambiguous language, with the intended readers in mind. The drafting guidance in [ISO/IEC Directives, Part 2](https://www.iec.ch/standards-development/isoiec-directives-part-2) is a useful reference; see also [ISO foreword supplementary information](https://www.iso.org/foreword-supplementary-information.html).
+
 ## Structure
 
 - [`README.md`](README.md) — this index and the ADR process
@@ -100,7 +102,7 @@ The process is established by this documentation. Individual decisions are track
 
 ## How to add a new ADR
 
-1. Open or identify an issue for the decision. There is no dedicated ADR issue template in `.github/ISSUE_TEMPLATE/` yet; this gap should be tracked in an issue rather than inventing a template name. Until one exists, use the most appropriate existing template (for example `change-request.yml` or `decision-point.yml`) or open a plain issue that clearly describes the architectural decision to be made.
+1. Open or identify an issue for the decision. There is no dedicated ADR issue template in `.github/ISSUE_TEMPLATE/` yet; this gap should be tracked in an issue rather than inventing a template name. Until one exists, use the most appropriate existing template (for example `change-request.yml` or `decision-point.yml`).
 2. Identify the next free number (check `decisions/`, `decisions/historical/`, and open PRs).
 3. Copy `decisions/template.md` to `decisions/ADR-NNNN-short-title.md`.
 4. Fill in the sections. Set status to Proposed.
