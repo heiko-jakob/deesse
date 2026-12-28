@@ -122,7 +122,7 @@ body:
     attributes:
       label: "References — Related ADRs"
       description: Link related ADR documents.
-      placeholder: "ADR-NNNN (path or link)"
+      placeholder: "ADR-NNNN-short-title.md (replace with a link when the related ADR exists)"
   - type: textarea
     id: external-sources
     attributes:
