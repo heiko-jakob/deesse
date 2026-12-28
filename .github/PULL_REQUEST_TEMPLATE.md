@@ -34,7 +34,5 @@ Refs #
 - [ ] Affected products and process documentation are updated, or non-applicability is explained.
 - [ ] Relevant requirements and decision points are identified.
 - [ ] Verification evidence is recorded; unrun checks and limitations are disclosed.
-- [ ] Tests are updated or added where applicable.
 - [ ] Documentation and examples are updated where applicable.
-- [ ] Bootstrap remains idempotent where relevant.
 - [ ] No secrets or credentials are committed.
