@@ -107,9 +107,11 @@ curl --fail --location --silent --show-error \
   --output /tmp/lychee.tar.gz \
   "https://github.com/lycheeverse/lychee/releases/download/lychee-v${LYCHEE_VERSION}/lychee-x86_64-unknown-linux-gnu.tar.gz"
 echo "${LYCHEE_SHA256}  /tmp/lychee.tar.gz" | sha256sum --check --strict -
-mkdir --parents /tmp/lychee
+mkdir --parents /tmp/lychee "$HOME/.local/bin"
 tar --extract --gzip --file=/tmp/lychee.tar.gz --directory=/tmp/lychee
-install --mode=0755 "$(find /tmp/lychee -type f -name lychee -print -quit)" "$HOME/.local/bin/lychee"
+LYCHEE_BINARY="$(find /tmp/lychee -type f -name lychee -print -quit)"
+test -n "$LYCHEE_BINARY"
+install --mode=0755 "$LYCHEE_BINARY" "$HOME/.local/bin/lychee"
 rm -rf /tmp/lychee /tmp/lychee.tar.gz
 ```
 
