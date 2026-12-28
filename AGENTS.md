@@ -1,13 +1,13 @@
 # Agent contribution instructions
 
-This file is an entry point for automated agents, not a separate policy source. Follow the common repository rules in [CONTRIBUTING.md](CONTRIBUTING.md) and the applicable task-specific guide(s) under [CONTRIBUTING/](CONTRIBUTING/).
+This file is an entry point for automated agents, not a separate policy source. Follow the common repository rules in [CONTRIBUTING.md](CONTRIBUTING.md) and the applicable task-specific guide(s) under `CONTRIBUTING/`.
 
 ## Before starting work
 
 1. Read [CONTRIBUTING.md](CONTRIBUTING.md) and identify the task's work item, requested scope, acceptance expectations, relevant products, and required evidence.
 2. Identify yourself as an **actor** and identify the **contribution capacity** or capacities you are assigned to perform (for example, Developer or Reviewer). An agent is an actor, not a capacity. Do not infer a formal Déesse process role from an agent identity, task label, account, permission, or capacity.
 3. Record the actor, capacity, scope, and whether participation is planned or actually performed in the work item's traceable participation record. For an agent, identify its name and model/version and the operating human or organization; add an execution/session identifier only when needed to disambiguate. Record multiple actors or capacities separately and preserve material changes as history.
-4. Read every applicable guide, such as [Developer](CONTRIBUTING/DEVELOPER.md) or [Reviewer](CONTRIBUTING/REVIEWER.md). Follow the guide for each capacity you actually perform.
+4. Read every applicable guide, such as `CONTRIBUTING/DEVELOPER.md` or `CONTRIBUTING/REVIEWER.md`. Follow the guide for each capacity you actually perform.
 5. Check relevant process documentation for formal role responsibilities, activity inputs/outputs, products, evidence, and decision points. Do not invent missing assignments or authority.
 
 ## Instruction precedence and conflicts
