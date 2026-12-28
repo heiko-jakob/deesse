@@ -18,10 +18,18 @@ concurrency:
 
 jobs:
   markdown-links:
-    name: Check local Markdown links and anchors
+    name: Check local Markdown links and anchors (Debian)
     runs-on: ubuntu-24.04
+    container:
+      image: debian:trixie-slim
     timeout-minutes: 5
     steps:
+      - name: Install runtime dependencies
+        run: |
+          apt-get update
+          apt-get install --no-install-recommends -y ca-certificates git nodejs
+          rm -rf /var/lib/apt/lists/*
+
       - name: Check out the event commit with SHA-256 object format
         env:
           SOURCE_REPOSITORY: ${{ github.repository }}
