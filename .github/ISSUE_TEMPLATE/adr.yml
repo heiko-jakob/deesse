@@ -84,16 +84,22 @@ body:
     attributes:
       label: "Consequences — Positive"
       description: Record positive consequences, or enter N/A when there are none.
+    validations:
+      required: true
   - type: textarea
     id: consequences-negative
     attributes:
       label: "Consequences — Negative / trade-offs"
       description: Record negative consequences and trade-offs, or enter N/A when there are none.
+    validations:
+      required: true
   - type: textarea
     id: follow-up-work
     attributes:
       label: "Consequences — Follow-up work"
       description: List follow-up work and link implementation issues where possible, or enter N/A when none is identified.
+    validations:
+      required: true
   - type: textarea
     id: alternatives
     attributes:
@@ -103,6 +109,8 @@ body:
         - Option A — rejected because …
         - Option B — rejected because …
         - Do nothing — rejected because …
+    validations:
+      required: true
   - type: textarea
     id: related-issues
     attributes:
