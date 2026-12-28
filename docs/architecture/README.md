@@ -102,7 +102,7 @@ The process is established by this documentation. Individual decisions are track
 
 ## How to add a new ADR
 
-1. Open or identify an issue for the decision. There is no dedicated ADR issue template in `.github/ISSUE_TEMPLATE/` yet; this gap should be tracked in an issue rather than inventing a template name. Until one exists, use the most appropriate existing template (for example `change-request.yml` or `decision-point.yml`).
+1. Open or identify an issue for the decision. There is no dedicated ADR issue template in `.github/ISSUE_TEMPLATE/` yet; adding one is tracked in [issue #43](https://github.com/heiko-jakob/deesse/issues/43). Until it is available, use the most appropriate existing template (for example `change-request.yml` or `decision-point.yml`).
 2. Identify the next free number (check `decisions/`, `decisions/historical/`, and open PRs).
 3. Copy `decisions/template.md` to `decisions/ADR-NNNN-short-title.md`.
 4. Fill in the sections. Set status to Proposed.
