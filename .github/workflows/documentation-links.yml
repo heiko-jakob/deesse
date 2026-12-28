@@ -43,7 +43,7 @@ jobs:
           Check-Valid-Until: no
           EOF
           apt-get update -o Acquire::Check-Valid-Until=false
-          apt-get install --no-install-recommends -y ca-certificates coreutils curl findutils git tar
+          apt-get install --no-install-recommends -y bash ca-certificates coreutils curl findutils git tar
           rm -rf /var/lib/apt/lists/*
 
       - name: Check out the event commit with SHA-256 object format
@@ -51,6 +51,7 @@ jobs:
           SOURCE_REPOSITORY: ${{ github.repository }}
           SOURCE_REF: ${{ github.sha }}
           GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
           set -euo pipefail
           git init --object-format=sha256 .
@@ -66,6 +67,7 @@ jobs:
         env:
           LYCHEE_VERSION: 0.25.0
           LYCHEE_SHA256: 740b9737c542a8fb3f78e1c56542b72963b510c7183c2af15730d6f050d6481f
+        shell: bash
         run: |
           set -euo pipefail
           curl --fail --location --silent --show-error \
@@ -81,6 +83,7 @@ jobs:
           lychee --version
 
       - name: Check Markdown links and anchors
+        shell: bash
         run: |
           set -euo pipefail
           mapfile -d '' markdown_files < <(find . -type f -name '*.md' -not -path './.git/*' -print0)
