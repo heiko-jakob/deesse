@@ -29,7 +29,7 @@ The Developer is responsible for performing and recording the work and its self-
 
 - Read the work item, its acceptance criteria, relevant discussion, and linked dependencies.
 - Confirm the intended result, exclusions, affected versions or configurations, and expected deliverables.
-- Identify ambiguities, contradictory instructions, missing acceptance criteria, or scope that cannot be completed safely. Stop the affected work and seek clarification rather than silently choosing an interpretation.
+- Identify ambiguities, contradictory instructions, missing acceptance criteria, or scope that cannot be completed safely. Stop the affected work and seek clarification through the [documented escalation route](../CONTRIBUTING.md#guidance-precedence-and-conflicts) rather than silently choosing an interpretation.
 - Keep the change focused on the agreed work item. If implementation reveals independently reviewable work or a process-model gap, record and link a separate proposal instead of expanding scope without agreement.
 
 ### Identify applicable requirements and process context
@@ -49,7 +49,7 @@ Use the current process documentation as the authority for formal process semant
 - [Products](../docs/process/products.md) describes currently identified product types.
 - [Decision points](../docs/process/decision-points.md) describes the currently documented decision point.
 
-The process documents explicitly leave some activity assignments and responsibility mappings undefined. Do not infer a formal role, activity assignment, product state, approval, or decision-point criterion from a contribution capacity, file ownership, account permission, or tool workflow. Record a relevant gap in the work item and request clarification or a separately governed process change.
+The process documents explicitly leave some activity assignments and responsibility mappings undefined. Do not infer a formal role, activity assignment, product state, approval, or decision-point criterion from a contribution capacity, file ownership, account permission, or tool workflow. Record a relevant gap in the work item and request clarification through the [documented escalation route](../CONTRIBUTING.md#guidance-precedence-and-conflicts), or propose a separately governed process change.
 
 ### Check preconditions and inputs
 
@@ -111,13 +111,13 @@ A completed Developer handover does not itself mean that the work item is comple
 
 ## Review and handover
 
-- Submit the change for review using the repository workflow in [CONTRIBUTING.md](../CONTRIBUTING.md).
+- Submit the change for review using the repository workflow in [CONTRIBUTING.md](../CONTRIBUTING.md). For automated agents, creating or updating a remote branch or publishing a review submission is subject to the [shared-state action boundary](../CONTRIBUTING.md#guidance-precedence-and-conflicts); explicit authorization is required.
 - Identify affected products, requirements, decision points, verification evidence, and any areas requiring particular reviewer attention.
 - Respond to findings, make corrections within the agreed scope, and rerun affected checks. Record the correction and updated evidence.
 - Keep the participation record accurate if another actor takes over or performs an additional capacity. Preserve material changes as history.
 - Do not mark a review finding resolved or claim acceptance merely because a code change was made; provide evidence so the appropriate reviewer or authority can assess it.
 
-Review is a distinct contribution capacity. Follow the Reviewer guide when performing that capacity; do not infer Reviewer responsibilities from this guide.
+Review is a distinct contribution capacity. Follow the Reviewer guide when performing that capacity; do not infer Reviewer responsibilities from this guide. The Reviewer guide will be added in a later stage. Until it is available, follow the common rules in [CONTRIBUTING.md](../CONTRIBUTING.md), record the missing guide as a gap in the work-item record, and do not invent Reviewer-specific requirements.
 
 ## Related guidance
 
