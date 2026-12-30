@@ -51,6 +51,17 @@ Detailed retry and idempotency behavior remains delegated to Issue #62; common a
 - Each conformance declaration requires **evidence for every claimed capability status** — supported, unsupported, or non-equivalent — including the conditions and limitations under which the claim holds.
 - Conformance declarations do not prescribe a serialization format; the versioning and evidence requirements above are format-independent.
 
+### Overall conformance outcome
+
+Per-capability statuses in a conformance declaration determine the overall conformance outcome as follows:
+
+- An adapter **conforms** to a contract version only if all **required semantics** are supported and no behavior violates a **required invariant**.
+- **Unsupported required semantics**, or non-equivalent behavior that fails a required invariant, means the adapter **does not conform** to that contract version — **disclosing the gap does not by itself make the adapter conformant**.
+- Conversely, the **absence of an optional capability** does not by itself invalidate conformance to the required baseline.
+- **Conditional or non-equivalent behavior** is evaluated against the contract's observable conformance criteria and required invariants, and is reported in the conformance declaration with its conditions, limitations, and evidence.
+
+This defines the conformance outcome without prescribing a serialization format.
+
 ### Conformance and contract testing
 
 - Adapters demonstrate satisfaction of the Déesse-owned contract through conformance/contract tests, evaluated against the contract's observable conformance criteria and the adapter's conformance declaration.
