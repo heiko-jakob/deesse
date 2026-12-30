@@ -354,6 +354,8 @@ The role entries above identify reusable role concepts only. This example does n
 
 The following tree is a proposed target structure. Directories and components shown here are not necessarily present in the current repository.
 
+**Metamodel status:** The process metamodel referenced below (`model/metamodel/`) is currently **proposed and unaccepted** ([Issue #12](https://github.com/heiko-jakob/deesse/issues/12), [draft PR #52](https://github.com/heiko-jakob/deesse/pull/52)). No accepted metamodel specification exists under `docs/process/` yet.
+
 ```
 deesse/
 ├── README.md
@@ -800,7 +802,7 @@ Each profile may define its own roles, products, activities, decision points, ev
 
 ### Phase 3: Process Engine
 
-- Process metamodel
+- Process metamodel *(proposed/unaccepted — [Issue #12](https://github.com/heiko-jakob/deesse/issues/12), [draft PR #52](https://github.com/heiko-jakob/deesse/pull/52))*
 - Role and responsibility management
 - Product definitions
 - Activity execution
