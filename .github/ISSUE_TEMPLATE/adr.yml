@@ -1,6 +1,7 @@
 name: Architecture Decision Record
 description: Propose or record an architectural decision using Déesse's ADR template
 title: "ADR: "
+labels: ["adr"]
 body:
   - type: markdown
     attributes:
