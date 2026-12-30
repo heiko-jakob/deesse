@@ -6,6 +6,7 @@ body:
     attributes:
       value: |
         This issue form is the bootstrap copy of `docs/architecture/decisions/template.md`.
+        For ADR work on Déesse itself, implementation of the decision must not begin until a versioned solution proposal has passed review and received separate explicit implementation authorization under `CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md`. This is a temporary Déesse-internal bootstrap rule; it does not govern ADRs or work for other Projects managed using Déesse.
         Keep both templates synchronized. Déesse's own ADR workflow takes over once Déesse is self-hosted.
   - type: input
     id: adr-number-title
