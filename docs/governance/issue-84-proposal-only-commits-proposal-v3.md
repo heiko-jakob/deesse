@@ -1,13 +1,12 @@
-# Issue #84 — Allow proposal-only commits before review without authorizing implementation (proposal v2)
+# Issue #84 — Allow proposal-only commits before review without authorizing implementation (proposal v3)
 
 **Work item:** [#84](https://github.com/heiko-jakob/deesse/issues/84)  
-**Proposal revision:** 2 (supersedes Proposal v1, commit `a87dbe30d375270bf214b8c3337b7ea1c87d9883622869e09a8094b6758aab10`, blob `730983a3bc0cc972e9521d94f40eeff6a9d4ba37f6b3291bb5cff76b7e9ad582`)  
-**Status:** Proposal v2 — preparation artifact only (not implementation and not implementation authorization)  
-**Base commit:** `8fc0a54` (`master`)  
-**Changes from v1:** Addresses independent review ([comment 8230354290](https://github.com/heiko-jakob/deesse/issues/84#issuecomment-8230354290), `MAJOR-1`, `MINOR-1`, `MINOR-2`) and Muse second-opinion review ([comment 8228640231](https://github.com/heiko-jakob/deesse/issues/84#issuecomment-8228640231)) by:
-1. Updating risk classification to **High-risk** (Gate §4 governance-authority trigger).
-2. Replacing the qualitative `"strictly scoped to describing/preparing"` phrasing with an **enforceable, path/content-verifiable proposal-only commit scope test**.
-3. Adding **worked Gate §9 negative counterexample walkthroughs** (missing authorization, material change without re-review/re-authorization, and scope-test violation).
+**Proposal revision:** 3 (supersedes Proposal v2, commit `e04ef7bbe9370a2632f38984606291a1871ef4c0aaddeea5a3784a3f9cbc6cdd`, blob `223253a1f414798556be0226216cdfcd6e304eb8970e161ed79e3bcfb303a76e`, and Proposal v1, commit `a87dbe30d375270bf214b8c3337b7ea1c87d9883622869e09a8094b6758aab10`, blob `730983a3bc0cc972e9521d94f40eeff6a9d4ba37f6b3291bb5cff76b7e9ad582`)  
+**Status:** Proposal v3 — preparation artifact only (not implementation and not implementation authorization)  
+**Base commit:** `e6f2f41` (`master`, post-PR #88 merge; v2 was based on `8fc0a54`)  
+**Changes from v2:** Addresses independent PR #89 review ([comment 8231443569](https://github.com/heiko-jakob/deesse/pull/89#issuecomment-8231443569), `MAJOR-1` and `MAJOR-2`, CI job `52817695292`):
+1. Fixes the broken repository-relative Markdown link in the `CONTRIBUTING.md` Rule 1 blockquote by rendering `[BOOTSTRAP-REVIEW-GATE.md](CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md)` as inline code so Lychee does not resolve a repo-root path relative to `docs/governance/`. No substantive rule wording changed from v2.
+2. Explicitly requires PR #89 verification evidence to record the prior CI failure (job `52817695292`) and report pass only after the updated PR passes `Check local Markdown links and anchors (Debian)`.
 
 ## Problem / Scope
 
@@ -19,7 +18,7 @@ There is a sequencing contradiction between `CONTRIBUTING.md` Rule 1 and `CONTRI
 This proposal covers bounded documentation edits to align all four affected files on the exact sequence (`CORE-1`):
 `valid issue → immutable proposal-only revision commit → review of that exact revision → separate explicit implementation authorization → implementation commits`
 
-Affected files (not edited until independent review passes and separate explicit authorization is recorded):
+Affected files (not edited beyond already-authorized v2 content; updated PR #89 archive waits for independent review of v3 and renewed authorization):
 1. `CONTRIBUTING.md` (Rule 1 and workflow step 2)
 2. `CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md` (§§3 and 8)
 3. `CONTRIBUTING/DEVELOPER.md` ("Implementation authorization precondition")
@@ -38,13 +37,14 @@ Classification of a commit as **proposal-only** must be determined objectively f
 2. **Forbidden paths and content:** A proposal-only commit must **not** add, modify, rename, or delete any target file, source code, configuration, tests, templates, workflows, or implementation scaffolding in the same commit.
 3. **Failure rule:** Any commit that touches any path outside `docs/governance/` — or modifies any target file whose change is the subject of the proposal — is **not** a proposal-only commit. It is classified as an **implementation commit** and remains strictly prohibited before successful review of the exact proposal revision and separate explicit implementation authorization.
 
-*(Note: Preserving earlier proposal revisions verbatim — e.g., keeping `*-proposal-v1.md` intact when adding `*-proposal-v2.md` — maintains immutable revision history and satisfies Gate §3.)*
+*(Note: Preserving earlier proposal revisions verbatim — e.g., keeping `*-proposal-v1.md` and `*-proposal-v2.md` intact when adding `*-proposal-v3.md` — maintains immutable revision history and satisfies Gate §3.)*
 
 ## Proposed exact changes
 
 ### 1. `CONTRIBUTING.md`
 - **Rule 1** (currently prohibits "create a change commit"):
-  > 1. **Every change requires an issue and successful proposal review before implementation.** For a valid issue, committing a **proposal-only artifact** is permitted as preparation/evidence so that review can bind to an immutable revision, **provided it passes the objective scope test**: the commit adds or updates only versioned proposal/evidence files under `docs/governance/` and touches no target file, source code, configuration, tests, templates, workflows, or implementation scaffolding. Such a commit is preparation/evidence only — it is **not** implementation and does **not** authorize implementation. Any commit outside that scope is an implementation commit. Do not start implementation work or create implementation commits without an exact, successfully reviewed solution proposal and separate explicit implementation authorization. The temporary Déesse-only bootstrap procedure is defined in [BOOTSTRAP-REVIEW-GATE.md](CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md). This gate applies only to work on Déesse itself, not work performed with Déesse for other Projects.
+  > 1. **Every change requires an issue and successful proposal review before implementation.** For a valid issue, committing a **proposal-only artifact** is permitted as preparation/evidence so that review can bind to an immutable revision, **provided it passes the objective scope test**: the commit adds or updates only versioned proposal/evidence files under `docs/governance/` and touches no target file, source code, configuration, tests, templates, workflows, or implementation scaffolding. Such a commit is preparation/evidence only — it is **not** implementation and does **not** authorize implementation. Any commit outside that scope is an implementation commit. Do not start implementation work or create implementation commits without an exact, successfully reviewed solution proposal and separate explicit implementation authorization. The temporary Déesse-only bootstrap procedure is defined in `[BOOTSTRAP-REVIEW-GATE.md](CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md)`. This gate applies only to work on Déesse itself, not work performed with Déesse for other Projects.
+  *(In `CONTRIBUTING.md` itself, the Markdown link `[BOOTSTRAP-REVIEW-GATE.md](CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md)` resolves cleanly from the repository root; it is rendered as inline code above so this proposal archive under `docs/governance/` does not contain a broken relative link.)*
 - **Workflow step 2** ("Propose, review, and authorize before implementation"):
   State the required sequence explicitly: `valid issue → immutable proposal-only revision commit (preparation/evidence only, docs/governance/ only) → review of that exact revision → separate explicit implementation authorization → implementation commits`. Reiterate that material proposal changes create a new proposal revision requiring re-review and renewed authorization, and that no wording implies self-authorization or implementation permission before authorization.
 
@@ -54,7 +54,7 @@ Classification of a commit as **proposal-only** must be determined objectively f
   - Committing a proposal-only artifact in Git is a permitted preparation/evidence step required to establish an immutable reference, provided the commit passes the objective scope test: **only** versioned proposal/evidence files under `docs/governance/`, with zero changes to target files, source code, configuration, tests, templates, workflows, or implementation scaffolding.
   - This commit does **not** constitute implementation and does **not** authorize implementation. Any commit touching paths outside `docs/governance/` is an implementation commit and remains strictly prohibited until after successful review and separate explicit authorization.
 - **§8 ("In-flight work"):**
-  Update the permitted preparation activities list to explicitly include `"committing a proposal-only artifact under docs/governance/ (preparation/evidence only, passing the §3 scope test)"`, while keeping the prohibition on implementation work and implementation commits unchanged.
+  Update the permitted preparation activities list to explicitly include `"committing a proposal-only artifact under docs/governance/ (preparation/evidence only, passing the §3 scope test)"`, while keeping the prohibition on implementation work and implementation commits unchanged (and preserving the pre-adoption owner-operated review paragraph merged via PR #88).
 
 ### 3. `CONTRIBUTING/DEVELOPER.md`
 - **"Implementation authorization precondition":**
@@ -94,26 +94,27 @@ To verify enforcement under Gate §9 (not wording inspection alone), the followi
 - **AC 2** (`CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md` explicitly states preserving a proposal revision in Git is preparation, not implementation and not authorization): Covered by Change 2.
 - **AC 3** (Consistent sequence across Developer guide and PR template): Covered by Changes 3 and 4.
 - **AC 4** (No wording permits implementation work/commits before authorization; material changes require re-review/re-authorization): Explicitly preserved across all four edits and verified by Counterexamples A–C.
-- **AC 5** (Documentation link check passes and sequence verified against this example + negative counterexamples): Covered in Verification plan below.
-- **AC 6** (Follows Issue #66 review and authorization requirements before implementation): Covered by committing this v2 proposal-only artifact alone under `docs/governance/`, obtaining fresh **independent** review of this exact revision, and awaiting separate explicit authorization before editing any target file.
+- **AC 5** (Documentation link check passes and sequence verified against this example + negative counterexamples): Fixed in v3 by removing the broken relative link inside this proposal archive; verified by CI `documentation-links` pass after PR #89 updates to archive v3 verbatim.
+- **AC 6** (Follows Issue #66 review and authorization requirements before implementation): Covered by committing this v3 proposal-only artifact alone under `docs/governance/`, obtaining fresh **independent** review of this exact revision, and awaiting renewed separate explicit authorization before updating PR #89's archived proposal to v3.
 
 ## Risk classification and rationale
 
 **Risk classification:** **High-risk**
 
 Rationale:
-- Per independent review ([comment 8230354290](https://github.com/heiko-jakob/deesse/issues/84#issuecomment-8230354290)) and Muse second-opinion review ([comment 8228640231](https://github.com/heiko-jakob/deesse/issues/84#issuecomment-8228640231)), this proposal changes the bootstrap gate's own preparation/implementation boundary and the authorization precondition across four governance surfaces, triggering Gate §4 (**"changes to governance authority"**).
-- **Consequence:** Implementation is **blocked** until an appropriately qualified **independent reviewer** (not operated by Heiko Jakob) posts `REVIEW PASSED` for this exact Proposal v2 revision **and** Heiko Jakob records separate explicit implementation authorization (Gate §5). No convenience waiver is permitted.
+- Per independent reviews ([comment 8230354290](https://github.com/heiko-jakob/deesse/issues/84#issuecomment-8230354290), [comment 8230606017](https://github.com/heiko-jakob/deesse/issues/84#issuecomment-8230606017), [comment 8231443569](https://github.com/heiko-jakob/deesse/pull/89#issuecomment-8231443569)) and Muse second-opinion review ([comment 8228640231](https://github.com/heiko-jakob/deesse/issues/84#issuecomment-8228640231)), this proposal changes the bootstrap gate's own preparation/implementation boundary and the authorization precondition across four governance surfaces, triggering Gate §4 (**"changes to governance authority"**).
+- **Consequence:** Updating PR #89 to archive v3 and merging remain **blocked** until an appropriately qualified **independent reviewer** (not operated by Heiko Jakob) posts `REVIEW PASSED` for this exact Proposal v3 revision **and** Heiko Jakob records renewed explicit implementation authorization (Gate §5). No convenience waiver is permitted.
 
 ## Verification plan
 
-1. Verify this Proposal v2 commit itself passes the objective scope test: `git diff --name-only HEAD~1 HEAD` outputs **only** `docs/governance/issue-84-proposal-only-commits-proposal-v2.md`.
-2. After authorized implementation edits, run the repository documentation-links check (`lychee --offline --include-fragments --no-progress --verbose` across all `*.md` files — locally if installed, otherwise via CI `documentation-links` workflow) and confirm exit code 0.
-3. Record the walkthrough of Issue #84 itself (`valid issue #84 → proposal-only commit under docs/governance/ → independent review → separate authorization → implementation commits`) and Counterexamples A, B, and C in the PR verification evidence.
-4. Review `git diff` to ensure only the four target files (plus verbatim proposal archive) changed and no implied/self-authorization wording exists.
+1. Verify this Proposal v3 commit itself passes the objective scope test: `git diff --name-only HEAD~1 HEAD` outputs **only** `docs/governance/issue-84-proposal-only-commits-proposal-v3.md`.
+2. After independent review and renewed authorization, update PR #89 to replace the archived Proposal v2 file with verbatim Proposal v3 (removing v2 from PR #89 so Lychee passes cleanly) and update PR #89's verification evidence to explicitly record the prior CI failure (job `52817695292`, `MAJOR-2`) before reporting pass once CI is green.
+3. Confirm CI `Check local Markdown links and anchors (Debian)` passes (exit code 0).
+4. Record the walkthrough of Issue #84 itself (including v1 → v2 → v3 revision history) and Counterexamples A, B, and C in PR #89 verification evidence.
+5. Review `git diff` on PR #89 to ensure only the four target files (preserving PR #88 edits) plus the verbatim Proposal v3 archive are included.
 
 ## Participation record
 
 | Actor | Contribution capacity | Scope | Participation |
 |---|---|---|---|
-| Antigravity (Gemini, operated by Heiko Jakob) | Developer | Draft Proposal v2 artifact for Issue #84 addressing independent review findings `MAJOR-1`, `MINOR-1`, `MINOR-2` (preparation only; target files unchanged) | Actually performed 2026-12-30 |
+| Antigravity (Gemini, operated by Heiko Jakob) | Developer | Draft Proposal v3 artifact for Issue #84 resolving PR #89 `MAJOR-1` broken relative link and capturing `MAJOR-2` evidence requirement (preparation only; PR #89 and target files unchanged) | Actually performed 2026-12-30 |
