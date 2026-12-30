@@ -4,7 +4,7 @@
 **Proposal revision:** 1  
 **Review:** Muse review passed, comment 8215396353  
 **Implementation authorization:** comment 8215419679  
-**Preservation purpose:** This file preserves the reviewed proposal as a committed artifact. The review and authorization records remain linked in Issue #66; this file is the durable repository copy of the proposal.
+**Preservation purpose:** This file is a concise committed implementation reference derived from, and not a verbatim copy of, the reviewed proposal in [Issue #66 comment 8215357599](https://github.com/heiko-jakob/deesse/issues/66#issuecomment-8215357599). The Issue #66 comment is the authoritative original proposal text; this file preserves its approved deliverables and constraints for repository traceability. The review and authorization records remain linked in Issue #66. This file must not be used to silently broaden or replace the authorized proposal.
 
 ## Deliverables
 
