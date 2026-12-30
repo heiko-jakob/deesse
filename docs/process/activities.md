@@ -37,6 +37,107 @@ An activity definition should specify, where applicable:
 
 If an element is not applicable, the process definition should say so where its absence could otherwise cause ambiguity.
 
+## Bootstrap activity catalogue
+
+This catalogue defines the six reusable technical activities referenced by the README's `bootstrap-minimal` example. The stable IDs are the identifiers; the display names are the corresponding Bootstrap Process table labels.
+
+**Role-allocation status:** No complete responsibility matrix for these activities has been approved. The role IDs `bootstrap-operator` and `security-owner` appear in the profile as conceptual examples only; they must not be interpreted as assigned responsible or participating roles. The responsible and participating role assignments for each activity remain to be defined through the applicable process/profile work. Only `system-owner` as the approving role for the `installation-ready` decision point is currently documented as binding. Actual actors/principals are associated through project-specific assignments or execution records, not embedded in reusable activity definitions.
+
+### Stable identifier and display-name mapping
+
+| Activity ID | Display name / Bootstrap Process label | Output product |
+|---|---|---|
+| `capture-installation-context` | Capture installation context | `installation-context` |
+| `configure-administrator` | Configure administrator account | `administrator-account` |
+| `configure-identity` | Configure identity and permissions | `identity-configuration` |
+| `configure-system` | Configure system parameters | `system-configuration` |
+| `activate-process-baseline` | Activate process baseline | `process-baseline` |
+| `verify-installation` | Verify installation | `installation-verification-report` |
+
+### `capture-installation-context` — Capture installation context
+
+- **Purpose and applicability:** Establish a traceable description of the target installation and its deployment context. Applies to every `system-bootstrap` project.
+- **Preconditions:** The bootstrap project exists and the deployment target can be identified.
+- **Dependencies:** None among the six bootstrap activities.
+- **Responsible role:** Unassigned; no formal process-role ID is allocated by the current design baseline.
+- **Participating roles:** Unassigned; no formal process-role IDs are allocated by the current design baseline. See the role-allocation note above.
+- **Inputs:** Deployment and environment information, intended instance identity, selected bootstrap profile/version, and references to required services. Secret values must not be copied into the product.
+- **Output:** `installation-context`.
+- **Completion criteria:** The context identifies the target instance, deployment/environment characteristics, selected profile baseline, and required service dependencies sufficiently for subsequent configuration and verification.
+- **Verification evidence:** A completeness check and traceable references to the source of the recorded environment information.
+- **Traceability:** `system-bootstrap`, deployment/change record, selected `bootstrap-minimal` profile version, and downstream bootstrap activities.
+
+### `configure-administrator` — Configure administrator account
+
+- **Purpose and applicability:** Establish the initial administrator identity needed to administer the installation securely.
+- **Preconditions:** `installation-context` is available.
+- **Dependencies:** `capture-installation-context`.
+- **Responsible role:** Unassigned; no formal process-role ID is allocated by the current design baseline.
+- **Participating roles:** Unassigned; no formal process-role IDs are allocated by the current design baseline. See the role-allocation note above.
+- **Inputs:** `installation-context`, approved account/bootstrap policy, and securely handled credential material.
+- **Output:** `administrator-account`.
+- **Completion criteria:** The initial administrator account exists, can authenticate, has only the intended administrative authority, and any temporary credential has been replaced or securely handled. No default password is permitted.
+- **Verification evidence:** Successful authentication and an auditable check of the account's assigned authority. Evidence must not contain passwords, tokens, recovery codes, or other secret values.
+- **Traceability:** `installation-context`, account provisioning/change record, and downstream identity configuration.
+
+### `configure-identity` — Configure identity and permissions
+
+- **Purpose and applicability:** Configure the identity and authorization mechanisms required for controlled system operation.
+- **Preconditions:** `installation-context` and `administrator-account` are available.
+- **Dependencies:** `capture-installation-context`, `configure-administrator`.
+- **Responsible role:** Unassigned; no formal process-role ID is allocated by the current design baseline.
+- **Participating roles:** Unassigned; no formal process-role IDs are allocated by the current design baseline. See the role-allocation note above. The existing `security-owner` example is not an approved assignment.
+- **Inputs:** `installation-context`, `administrator-account`, and the intended identity/authorization configuration.
+- **Output:** `identity-configuration`.
+- **Completion criteria:** Required authentication and authorization settings are configured; the administrator can authenticate; permissions behave according to the approved configuration; and audit events are generated for relevant security actions.
+- **Verification evidence:** Authentication test, permission checks, and audit-event evidence linked to the configuration. No secret values are included.
+- **Traceability:** Identity/security requirements, `administrator-account`, configuration changes, and downstream system verification.
+
+### `configure-system` — Configure system parameters
+
+- **Purpose and applicability:** Configure the application and infrastructure parameters required for the intended system instance.
+- **Preconditions:** `installation-context`, `administrator-account`, and `identity-configuration` are available.
+- **Dependencies:** `capture-installation-context`, `configure-administrator`, `configure-identity`.
+- **Responsible role:** Unassigned; no formal process-role ID is allocated by the current design baseline.
+- **Participating roles:** Unassigned; no formal process-role IDs are allocated by the current design baseline. See the role-allocation note above.
+- **Inputs:** Installation context, administrator and identity configuration, deployment parameters, and references to required services.
+- **Output:** `system-configuration`.
+- **Completion criteria:** Required system settings are present and syntactically valid; persistence and required services are configured; and the configuration is consistent with the selected installation context.
+- **Verification evidence:** Configuration validation, migration/persistence checks, and required service reachability results.
+- **Traceability:** Deployment requirements, `installation-context`, identity configuration, and system configuration changes.
+
+### `activate-process-baseline` — Activate process baseline
+
+- **Purpose and applicability:** Establish the versioned process baseline used to govern the bootstrap project and subsequent operation.
+- **Preconditions:** The installation context and required administrator, identity, and system configuration products are available.
+- **Dependencies:** `capture-installation-context`, `configure-administrator`, `configure-identity`, `configure-system`.
+- **Responsible role:** Unassigned; no formal process-role ID is allocated by the current design baseline.
+- **Participating roles:** Unassigned; no formal process-role IDs are allocated by the current design baseline. See the role-allocation note above.
+- **Inputs:** `installation-context`, `identity-configuration`, `system-configuration`, and the selected `bootstrap-minimal` profile version.
+- **Output:** `process-baseline`.
+- **Completion criteria:** The selected profile is validated, its version and tailoring are recorded, and the resulting baseline is identifiable and available to the bootstrap project.
+- **Verification evidence:** Profile validation result and a traceable record identifying the activated baseline/version.
+- **Traceability:** Profile source/version, tailoring rationale, installation context, and project baseline record.
+
+### `verify-installation` — Verify installation
+
+- **Purpose and applicability:** Assess whether the configured installation satisfies the defined technical, security, and process-readiness checks.
+- **Preconditions:** The five preceding output products are available for assessment.
+- **Dependencies:** `capture-installation-context`, `configure-administrator`, `configure-identity`, `configure-system`, `activate-process-baseline`.
+- **Responsible role:** Unassigned; no formal process-role ID is allocated by the current design baseline.
+- **Participating roles:** Unassigned; no formal process-role IDs are allocated by the current design baseline. See the role-allocation note above. This definition does not impose an independent-verifier or separation-of-duties rule.
+- **Inputs:** `installation-context`, `administrator-account`, `identity-configuration`, `system-configuration`, and `process-baseline`.
+- **Output:** `installation-verification-report`.
+- **Completion criteria:** The report records the checks performed, their results, the product/baseline versions assessed, identified deviations, and references to supporting evidence. The report must clearly identify failed, incomplete, or not-performed checks; it must not represent an incomplete verification as successful.
+- **Verification evidence:** Technical checks (database, migrations, required services, configuration), security checks (authentication, permissions, secret handling, audit events), and process checks (profile/baseline and required work/evidence availability).
+- **Traceability:** All five input products, their versions, verification criteria, test/evidence records, deviations, and the `installation-ready` decision point.
+
+### Boundary to the installation-ready decision
+
+The six activities above produce the six required products: five configuration/baseline products and the verification report. The `installation-ready` decision point evaluates those products and the required approval; it is not an activity. Its authorized decision role is `system-owner`, and its `operational-approval` decision record is an output of that evaluation. See [Decision Points](decision-points.md) and [Products](products.md).
+
+The definitions are a documented design-stage baseline. They do not establish formal process-model acceptance, an approved activity responsibility matrix, a task-state model, or implemented runtime execution.
+
 ## Execution and completion
 
 The intended process is:
@@ -67,25 +168,9 @@ Traceability should work in both directions:
 
 For repository changes, follow [CONTRIBUTING](../../CONTRIBUTING.md): the issue records the need and acceptance criteria; the pull request links the change to that issue; affected products and verification evidence are updated as applicable.
 
-## Conceptual bootstrap example
+## Bootstrap activity examples
 
-The identifiers below are drawn from the root README's `bootstrap-minimal` example and the process documents. The role allocation and criteria are illustrative, not an approved responsibility matrix.
-
-| Field | Example |
-|---|---|
-| Activity | `configure-identity` |
-| Project / profile | `system-bootstrap` / `bootstrap-minimal` |
-| Purpose | Configure identity and permission settings for controlled operation |
-| Responsible role | `bootstrap-operator` (illustrative) |
-| Participating role | `security-owner` (illustrative review) |
-| Input | `administrator-account` |
-| Output | `identity-configuration` |
-| Preconditions | The installation context and administrator account are available |
-| Completion criteria | Required identity settings are configured and checked against the project's approved configuration |
-| Evidence | Configuration record and verification result linked to `identity-configuration` |
-| Downstream decision point | `installation-ready` |
-
-This is a conceptual process example. It does not assert that identity configuration, task creation, role assignment, evidence capture, or automated decision-point evaluation is implemented.
+The canonical definitions and role-allocation status for all six bootstrap activities are maintained in the [Bootstrap activity catalogue](#bootstrap-activity-catalogue) above. Do not define an activity ID a second time in a separate example. Profile-specific role assignments belong in the relevant profile or project assignment records; the catalogue deliberately leaves them unassigned until a responsibility matrix is approved.
 
 ## Relationship to V-Modell XT
 

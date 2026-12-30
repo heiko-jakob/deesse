@@ -214,20 +214,25 @@ Create or reuse bootstrap project
 Load bootstrap process profile
     │
     ▼
-Create missing bootstrap tasks
+Create or reuse the six technical bootstrap tasks
     │
     ▼
-Configure installation
+Configure installation and activate process baseline
     │
     ▼
-Verify installation
+Verify installation and produce installation-verification-report
     │
     ▼
-Decision point: "Installation Operational"
+Evaluate decision point: installation-ready
     │
-    ▼
-Regular system operation
+    ├── Missing or stale prerequisites ──► Remain pending; collect evidence
+    │
+    ├── Rejected ────────────────────────► Record rejection; remediate and re-evaluate
+    │
+    └── Approved ───────────────────────► Regular system operation
 ```
+
+The six technical activities are defined in [Activities](docs/process/activities.md). The final evaluation is a decision point, not a seventh activity. Only an approved `installation-ready` decision permits operational activation.
 
 ### Bootstrap Project
 
@@ -246,17 +251,19 @@ The project must not be deletable and must be discoverable after every startup o
 
 ### Bootstrap Process
 
-The minimal process model contains only the elements required for operational readiness:
+The six technical activities and the final decision point are separate process elements. Stable activity IDs map to the display labels below.
 
-| Activity                              | Result                    | Blocking |
-|---------------------------------------|---------------------------|----------|
-| Capture installation context          | Installation context      | Yes      |
-| Configure administrator account       | Administrator account     | Yes      |
-| Configure identity and permissions    | Identity configuration    | Yes      |
-| Configure system parameters           | System configuration      | Yes      |
-| Activate process profile              | Process baseline          | Yes      |
-| Verify installation                   | Verification report       | Yes      |
-| Approve operation                     | Operational approval      | Yes      |
+| Element | Stable ID | Display name | Result | Blocking |
+|---------|------------|--------------|--------|----------|
+| Activity | `capture-installation-context` | Capture installation context | Installation context | Yes |
+| Activity | `configure-administrator` | Configure administrator account | Administrator account | Yes |
+| Activity | `configure-identity` | Configure identity and permissions | Identity configuration | Yes |
+| Activity | `configure-system` | Configure system parameters | System configuration | Yes |
+| Activity | `activate-process-baseline` | Activate process baseline | Process baseline | Yes |
+| Activity | `verify-installation` | Verify installation | Installation verification report | Yes |
+| Decision point | `installation-ready` | Evaluate installation readiness | Operational approval decision record (approved or rejected) | Yes |
+
+“Approve operation” is the decision-point evaluation represented by `installation-ready`; it is not an activity and does not create a separate task.
 
 ### Example Bootstrap Profile
 
@@ -331,8 +338,15 @@ decision_points:
       - system-configuration
       - process-baseline
       - installation-verification-report
+    required_approvals:
+      - system-owner
+    produces:
       - operational-approval
 ```
+
+The role entries above identify reusable role concepts only. This example does not assign responsible or participating roles to the six activities; the activity responsibility matrix remains undefined. The `system-owner` role is the only bootstrap role with a currently documented binding responsibility: approval of `installation-ready`.
+
+**Profile versus instance terminology:** In a process-profile definition, `requires` declares the product types/identifiers that a decision-point definition depends on. In a project decision-point instance, `required_products` lists the concrete required products for that instance. These names describe different model levels; they are not interchangeable aliases. The profile's `required_approvals` and `produces` likewise describe the decision-point definition and its output contract.
 
 ---
 
@@ -523,14 +537,23 @@ decision_point:
   project_id: system-bootstrap
   status: pending
   required_products:
+    - installation-context
+    - administrator-account
+    - identity-configuration
+    - system-configuration
+    - process-baseline
     - installation-verification-report
   required_approvals:
     - system-owner
   blocking_tasks:
+    - capture-installation-context
     - configure-administrator
     - configure-identity
     - configure-system
+    - activate-process-baseline
     - verify-installation
+  produces:
+    - operational-approval
 ```
 
 ### Multi-Domain Artifacts
@@ -583,6 +606,8 @@ RETIRED
 
 ### Bootstrap States
 
+The following is a conceptual progression, not an implemented state machine:
+
 ```
 NOT_INITIALIZED
     │
@@ -601,24 +626,33 @@ VERIFICATION_PENDING
     ▼
 READY_FOR_APPROVAL
     │
-    ▼
-OPERATIONAL
+    ├── prerequisites missing or stale ──► remain pending / not evaluable
+    │
+    ├── evaluated and rejected ──────────► remediation and a new evaluation
+    │
+    └── evaluated and approved ──────────► OPERATIONAL
 ```
 
-The `OPERATIONAL` state may only be reached when all blocking tasks are complete and all required evidence has been validated.
+The `installation-ready` decision is not evaluable while any required product is missing, stale, or not available for assessment. That condition is pending, not an approval or rejection. Once evaluable, the `system-owner` role records an approved or rejected outcome with its rationale.
 
----
+A rejected outcome does not activate the system. After remediation, a new evaluation is recorded and linked to the prior decision; historical decision records are retained and never overwritten. The system may reach `OPERATIONAL` only after an approved decision and validation of all required evidence.
+
+These outcome descriptions define intended process semantics only. They do not introduce an implemented task-state model or runtime transition rules.
 
 ## Idempotency and Versioning
 
-Every automatically generated bootstrap resource requires a stable key:
+Every automatically generated bootstrap task requires a stable key. The key must be stable across retries for the same logical resource and profile version:
 
 ```
+system-bootstrap:capture-installation-context:v1
 system-bootstrap:configure-administrator:v1
 system-bootstrap:configure-identity:v1
 system-bootstrap:configure-system:v1
+system-bootstrap:activate-process-baseline:v1
 system-bootstrap:verify-installation:v1
 ```
+
+The decision record is a separate output of the `installation-ready` evaluation. Re-evaluation creates a new record linked to the prior decision; it must not overwrite the historical record.
 
 The bootstrap process must correctly handle:
 
@@ -648,7 +682,9 @@ At minimum, the system should provide:
 - Validation of security-relevant configuration
 - Prevention of operational activation when evidence is missing
 - Secure handling of secrets
-- Explicit approval by an accountable role
+- Explicit approval by the `system-owner` role at the `installation-ready` decision point
+- No operational activation while any of the six required products is missing, stale, or unvalidated, or while a mandatory verification check has failed
+- Rejected decisions retain their rationale and require remediation followed by a new evaluation
 
 **Secrets must not be stored in the repository, process profiles, or generated tasks.**
 
@@ -690,8 +726,9 @@ Verification takes place at several levels.
 - A user can sign in
 - A user can work on bootstrap tasks
 - Evidence can be attached
-- Approval can be granted
-- The system transitions to the operational state
+- The `system-owner` can record an authorized approved or rejected `installation-ready` decision
+- A rejected or not-yet-evaluable decision cannot activate the system
+- Only an approved decision allows transition to the operational state
 
 ---
 
@@ -699,7 +736,7 @@ Verification takes place at several levels.
 
 This repository is currently at the process-model and documentation foundation stage. The process concepts and target architecture are being defined, but the application runtime, database migrations, bootstrap kernel, process/task engines, Kubernetes deployment, and automated conformance checks are not yet implemented.
 
-The deployment, bootstrap, state, and verification descriptions elsewhere in this README express intended behavior and acceptance goals. Treat them as design material until corresponding code, tests, and operational evidence exist.
+The deployment, bootstrap, state, and verification descriptions elsewhere in this README express intended behavior and acceptance goals. Treat them as design material until corresponding code, tests, and operational evidence exist. The bootstrap activity definitions and decision-point semantics are documented design-stage baselines, not formal process-model acceptance or implemented runtime capability.
 
 ## Bootstrap Definition of Done
 
@@ -712,9 +749,11 @@ The bootstrap is complete when:
 - An administrator account has been configured
 - Identity and permissions have been verified
 - System configuration has been validated
-- The verification report exists
-- All blocking tasks are complete
-- The `installation-ready` decision point has been approved
+- The installation context, administrator account, identity configuration, system configuration, and process baseline products exist and are current
+- The verification report exists and confirms the required technical, security, and process checks
+- All six technical bootstrap tasks are complete
+- The `installation-ready` decision point has an approved decision recorded by the `system-owner` role
+- Any prior rejected decision remains in the decision history and is linked to the subsequent approved evaluation
 - The system status is `OPERATIONAL`
 - All relevant actions are recorded in the audit log
 
