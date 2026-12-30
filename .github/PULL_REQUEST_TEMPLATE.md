@@ -11,7 +11,7 @@ Refs #
 
 <!-- For work on Déesse itself, link the immutable proposal revision, review record, and separate implementation-authorization record. State the risk classification and rationale. For work not on Déesse itself, enter Not applicable. -->
 - [ ] Scope is work on Déesse itself, or this gate is not applicable because the work is for another Project.
-- Proposal revision (immutable commit/blob or versioned document link):
+- Proposal revision (repository path, revision identifier, and immutable Git blob SHA or containing commit SHA):
 - Review record and outcome for that exact revision:
 - Reviewer independence assessment and risk classification/rationale:
 - Separate implementation-authorization record and authority:
