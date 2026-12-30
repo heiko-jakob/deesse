@@ -332,7 +332,7 @@ decision_points:
 The following tree is a proposed target structure. Directories and components shown here are not necessarily present in the current repository.
 
 ```
-deesee/
+deesse/
 ├── README.md
 ├── LICENSE
 ├── CONTRIBUTING.md
