@@ -149,7 +149,7 @@ Apply these rules to each branch type:
 5. Keep the change focused on the issue and make progress reviewable. If a change must reach multiple lines, track each backport/forward-port explicitly.
 6. Update the relevant product or design documentation before or alongside implementation when the change affects architecture, requirements, interfaces, or the process itself.
 
-### 3. Implement and verify
+### 4. Implement and verify
 
 1. Implement the agreed change and update all affected products.
 2. Verify the result against the issue's acceptance criteria and applicable requirements.
@@ -157,7 +157,7 @@ Apply these rules to each branch type:
 4. For bootstrap changes, verify repeated execution and document the result.
 5. If a decision point is affected, ensure its required products are complete and obtain the documented approval before treating that gate as passed.
 
-### 4. Review and deliver
+### 5. Review and deliver
 
 1. Open a pull request against the target branch selected in step 2. Apply Rule 2 above when referencing the work item: use `Refs #N` for an intermediate stage and `Closes #N` only when the contribution completes all acceptance criteria.
 2. Summarize the change, its rationale, affected products and decision points, and the verification performed.
