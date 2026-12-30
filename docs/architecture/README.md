@@ -79,6 +79,7 @@ See the [template](decisions/template.md) for the exact structure.
 
 - ADRs record *why* an architectural choice was made.
 - Process documentation describes the process model (products, activities, roles, decision points).
+- [Integration contracts specification](integration-contracts.md) defines the provider-neutral capability contract model (Issue #61).
 - Implementation issues track the work required to realize a decision.
 - The root README describes the product direction.
 
