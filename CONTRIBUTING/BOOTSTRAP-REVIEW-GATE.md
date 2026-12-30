@@ -91,6 +91,8 @@ Where necessary to stop ongoing harm, urgent containment may be performed only t
 
 The gate applies prospectively. Work started before adoption is not retrospectively invalidated, but no further implementation or material expansion may proceed until the current proposal has been reviewed and implementation authorization recorded. Reading, documenting current state, preparing a proposal, and conducting review are permitted preparation activities, not implementation authorization.
 
+Pre-adoption reviews performed by owner-operated agents or tools are treated as second-opinion evidence unless reviewer independence was explicitly disclosed and verified. Do not rewrite historical review records; clarify their independence status with an attributable note on the affected work item, as determined by the maintainer.
+
 ## 9. Verification
 
 For each implementation PR, verify:
@@ -116,6 +118,7 @@ The transition decision must link the profile version, conformance evidence, end
 ## Related records
 
 - [Issue #66 — bootstrap review gate](https://github.com/heiko-jakob/deesse/issues/66)
-- [Implementation authorization](https://github.com/heiko-jakob/deesse/issues/66#issuecomment-8215419679)
+- [Founding adoption decision](https://github.com/heiko-jakob/deesse/issues/66#issuecomment-8215349855)
 - [Proposal v1](https://github.com/heiko-jakob/deesse/issues/66#issuecomment-8215357599)
 - [Proposal review](https://github.com/heiko-jakob/deesse/issues/66#issuecomment-8215396353)
+- [Implementation authorization](https://github.com/heiko-jakob/deesse/issues/66#issuecomment-8215419679)
