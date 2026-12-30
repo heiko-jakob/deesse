@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Use this form for repository work that is not primarily a process-model artifact: for example documentation improvements, CI/build changes, developer tooling, maintenance, or implementation tasks that do not fit another form.
-        Every change still needs an issue and traceability. If the work defines or changes a process artifact, choose the corresponding specialized form instead.
+        Every change still needs an issue and traceability. For work on Déesse itself, implementation may start only after a versioned solution proposal has passed review and received separate explicit implementation authorization under `CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md`. This temporary gate does not apply to other Projects managed using Déesse. If the work defines or changes a process artifact, choose the corresponding specialized form instead.
   - type: textarea
     id: problem-need
     attributes:
