@@ -2,6 +2,8 @@
 
 **Status:** Design-stage specification (Issue #61). This document defines a proposed contract model. It is not an accepted architecture decision, does not select any provider or integration product, and does not claim implemented capability. Contribution review, issue closure, or a pull-request merge is not by itself formal Déesse process-model or product acceptance.
 
+**ADR status note:** Per the architecture index ([README.md](README.md): *Active (Accepted) — None yet*), no ADRs have been accepted yet. References to `ADR-0001` (Issue #19), `ADR-0009` (Issue #27), and `ADR-0012` (Issue #30) below denote **Proposed** ADRs tracked in open GitHub issues, not accepted decisions.
+
 ## Purpose
 
 Model process semantics and business capabilities independently of concrete products, vendors, APIs, and provider-specific data structures, so that any capability can be provided by an external product, an alternative provider, or a native Déesse implementation.
@@ -34,7 +36,7 @@ For adapters to be tested against observable semantics rather than just a stable
 - **Version and compatibility information:** the contract version and its compatibility/evolution rules.
 - **Traceability references:** related contracts, owning issues or ADRs, and related standards or process definitions.
 
-Detailed retry and idempotency behavior remains delegated to Issue #62; common adapter-boundary expectations remain with ADR-0001 (Issue #19). A contract lacking observable conformance criteria does not support meaningful adapter conformance testing and should be refined before adapters are written against it. The minimum content above is a concise schema/checklist; it does not prescribe a concrete serialization format.
+Detailed retry and idempotency behavior remains delegated to Issue #62; common adapter-boundary expectations are proposed in ADR-0001 (Issue #19, status: Proposed). A contract lacking observable conformance criteria does not support meaningful adapter conformance testing and should be refined before adapters are written against it. The minimum content above is a concise schema/checklist; it does not prescribe a concrete serialization format.
 
 ### Contract requirements vs. adapter conformance declarations
 
@@ -65,14 +67,14 @@ This defines the conformance outcome without prescribing a serialization format.
 ### Conformance and contract testing
 
 - Adapters demonstrate satisfaction of the Déesse-owned contract through conformance/contract tests, evaluated against the contract's observable conformance criteria and the adapter's conformance declaration.
-- The process core can be tested against fake or in-memory adapters, consistent with ADR-0001 (Issue #19).
+- The process core can be tested against fake or in-memory adapters, consistent with proposed ADR-0001 (Issue #19, status: Proposed).
 - Contract tests are part of the verification evidence for an adapter; they do not by themselves constitute product acceptance.
 
 ## Integration boundary rules
 
 - Provider-specific identifiers, states, lifecycle semantics, and API details remain at integration boundaries and are mapped explicitly to Déesse-owned concepts.
 - Provider-specific workflows or semantics must not become hardcoded process-engine behavior; the engine remains standards-independent and product-neutral (Issue #30).
-- The core remains a modular monolith unless a demonstrated architectural need justifies another boundary (ADR-0001, Issue #19).
+- The core remains a modular monolith unless a demonstrated architectural need justifies another boundary (proposed ADR-0001, Issue #19, status: Proposed).
 
 ## Exchanged data: portability, migration, and ownership
 
@@ -88,23 +90,23 @@ Where external systems exchange or mirror Déesse data, every exchanged data typ
 
 The generic mapping required by this specification does not redefine the detailed ownership of specific data domains:
 
-| Topic | Owner |
+| Topic | Tracking issue / proposed ADR |
 |---|---|
-| Integration boundary pattern, replaceable adapters, modular-monolith constraint | ADR-0001 / Issue #19 |
-| Work-item-specific semantics: hybrid ownership, synchronization direction and ownership per field/type, conflict handling for work items | ADR-0009 / Issue #27 |
+| Integration boundary pattern, replaceable adapters, modular-monolith constraint | Issue #19 / ADR-0001 (Proposed) |
+| Work-item-specific semantics: hybrid ownership, synchronization direction and ownership per field/type, conflict handling for work items | Issue #27 / ADR-0009 (Proposed) |
 | Stable operation identity, idempotency keys, retry/deduplication, deterministic reconciliation/convergence, compensation | Issue #62 |
-| Standards independence of the process engine | Issue #30 / ADR-0012 |
+| Standards independence of the process engine | Issue #30 / ADR-0012 (Proposed) |
 | Staged self-hosting tracking | Issue #53 |
 
 - The generic mapping above requires that ownership, identity/correlation, create/update/delete behavior, conflict policy, and migration/cutover/rollback responsibility be *specified* for each exchanged data type; the detailed semantics remain with their owning issues: work-item specifics remain with **Issue #27**, and retry, deduplication, and convergence mechanics remain with **Issue #62**. This specification references them and does not duplicate them.
 
 ## Ownership map and gap assignment
 
-Existing decisions are mapped, not duplicated:
+Related work items and proposed ADRs are mapped, not duplicated:
 
-- **ADR-0001 / Issue #19** owns the ports-and-adapters pattern, dependency inversion, replaceable adapters, and the modular-monolith starting point. This specification does not re-decide them.
-- **ADR-0009 / Issue #27** owns hybrid Déesse/external work-management ownership and synchronization semantics for work items. This specification does not re-decide them.
-- **Issue #62** owns the detailed idempotency and reconciliation contract. This specification references it for exchanged-data behavior.
+- **ADR-0001 / Issue #19 (status: Proposed)** proposes the ports-and-adapters pattern, dependency inversion, replaceable adapters, and the modular-monolith starting point. This specification does not re-decide them.
+- **ADR-0009 / Issue #27 (status: Proposed)** proposes hybrid Déesse/external work-management ownership and synchronization semantics for work items. This specification does not re-decide them.
+- **Issue #62** tracks the detailed idempotency and reconciliation contract. This specification references it for exchanged-data behavior.
 
 Gaps assigned by this specification:
 
@@ -114,10 +116,10 @@ Gaps assigned by this specification:
 ## Non-goals
 
 - Selecting any provider or integration product.
-- Re-deciding choices owned by ADR-0001 (#19), ADR-0009 (#27), or Issue #62.
+- Re-deciding choices proposed in ADR-0001 (#19, Proposed), ADR-0009 (#27, Proposed), or tracked in Issue #62.
 - Defining detailed retry, deduplication, convergence, or compensation semantics (owned by #62).
 - Claiming implemented runtime capability or formal process-model acceptance.
 
 ## Related work
 
-- Issue #61 (this work item), Issue #53 (parent tracking), Issue #19 (ADR-0001), Issue #27 (ADR-0009), Issue #62 (idempotency/reconciliation contract), Issue #30 (standards independence).
+- Issue #61 (this work item), Issue #53 (parent tracking), Issue #19 (ADR-0001, Proposed), Issue #27 (ADR-0009, Proposed), Issue #62 (idempotency/reconciliation contract), Issue #30 (standards independence / ADR-0012, Proposed).

@@ -177,7 +177,9 @@ The process documentation describes the repository's currently defined products 
 
 ## Local checks
 
-### Markdown links and local anchors
+### Available checks
+
+#### Markdown links and local anchors
 
 The documentation link check validates relative links and local anchors in all repository Markdown files, including Markdown files at the repository root and in subdirectories. It runs for every pull request targeting `master` and every push to `master`, so changes to non-Markdown link targets are covered as well. External HTTP(S) links are intentionally ignored so that the check does not depend on third-party network availability.
 
@@ -220,7 +222,9 @@ lychee --offline --include-fragments --no-progress --verbose "${markdown_files[@
 
 The check fails when a relative target or local anchor cannot be resolved, and also fails if no Markdown files are found. The `--offline` option keeps external website availability outside this quality gate. Keep the workflow's `LYCHEE_VERSION` and `LYCHEE_SHA256` values synchronized with the version and checksum in these instructions whenever upgrading lychee.
 
-The following Make targets are planned for Phase 1; they are not yet established as available checks:
+### Planned checks (not yet available)
+
+The following Make targets are planned for Phase 1; they **do not exist yet** and must not be reported as run or passed:
 
 ```bash
 make test
@@ -228,7 +232,7 @@ make test-bootstrap
 make test-process-conformance
 ```
 
-Until these targets are implemented, run the checks applicable to the changed files and describe the commands and results in the pull request.
+Until these targets are implemented, run only the available checks applicable to the changed files and explicitly state in the pull request or inspection record which relevant checks were not run or are not yet available and why.
 
 ## V-Modell XT references
 
