@@ -55,6 +55,11 @@ The design goal is to go beyond documentation: core process elements are intende
 
 ## Domains and Profiles
 
+In both this table and the [Standards](#standards) table below, **Implemented & supported** reports the status of Déesse's own capability or profile support:
+
+- **Yes** — Déesse implements the listed domain/profile capability or standards-related process support, and recorded verification evidence demonstrates that the Déesse capability works as described. It does not by itself assert formal conformance to any standard, legal or regulatory conformity, certification, or validation of a user's product.
+- **No** — The entry is considered as a design objective or intended capability only and is not yet implemented or verified.
+
 | Category | Name                    | Type / Scope                      | Implemented & supported | Since version |
 |----------|-------------------------|-----------------------------------|-------------------------|---------------|
 | Domain   | Software                | Primary domain                    | No                      | —             |
@@ -73,7 +78,11 @@ The design goal is to go beyond documentation: core process elements are intende
 
 ## Standards
 
-Déesse supports the *process* aspects of the following standards (lifecycle, evidence, traceability, roles, decision points). It does not by itself confer product certification.
+Déesse is designed as a standards-independent process engine: its design objective is to represent the *process* aspects of the following standards and related references (lifecycle, evidence, traceability, roles, decision points) through composable, versioned declarative definitions and configuration—not hardcoded workflow logic in the engine.
+
+None of the entries below is currently implemented or verified in Déesse (see the shared definition of **Implemented & supported** under [Domains and Profiles](#domains-and-profiles)). Listing or supporting a process profile does not by itself confer product certification or establish legal or regulatory conformity.
+
+The names, edition years, publication status, and grouping in this table are preliminary design references and are **not** verified or endorsed by this status table. Source-edition verification, provenance, and classification of regulations, frameworks, protocols, and other non-standard entries are tracked separately under [Issue #31](https://github.com/heiko-jakob/deesse/issues/31) (ADR-0013) and [Issue #38](https://github.com/heiko-jakob/deesse/issues/38) (ADR-0020).
 
 | Standard                              | Scope / Focus                          | Implemented & supported | Since version |
 |---------------------------------------|----------------------------------------|-------------------------|---------------|
