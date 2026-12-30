@@ -34,6 +34,8 @@ Every proposal must have a revision identifier and a durable, immutable referenc
 
 A material change creates a new proposal revision. The prior review and authorization do not automatically apply to the changed revision. Re-review and renewed authorization are required before implementation of the materially changed scope.
 
+Committing a proposal-only artifact in Git is a permitted preparation/evidence step required to establish an immutable reference, provided the commit passes the objective **proposal-only commit scope test** (`git diff --name-only`): the commit adds or updates **only** versioned proposal/evidence files under `docs/governance/`, with zero changes to target files, source code, configuration, tests, templates, workflows, or implementation scaffolding. Such a commit does **not** constitute implementation and does **not** authorize implementation. Any commit touching paths outside `docs/governance/` — or modifying any target file whose change is the subject of the proposal — is classified as an **implementation commit** and remains strictly prohibited until after successful review and separate explicit implementation authorization.
+
 ## 4. Review record
 
 A review report must identify:
@@ -89,7 +91,7 @@ Where necessary to stop ongoing harm, urgent containment may be performed only t
 
 ## 8. In-flight work
 
-The gate applies prospectively. Work started before adoption is not retrospectively invalidated, but no further implementation or material expansion may proceed until the current proposal has been reviewed and implementation authorization recorded. Reading, documenting current state, preparing a proposal, and conducting review are permitted preparation activities, not implementation authorization.
+The gate applies prospectively. Work started before adoption is not retrospectively invalidated, but no further implementation or material expansion may proceed until the current proposal has been reviewed and implementation authorization recorded. Reading, documenting current state, preparing a proposal, committing a proposal-only artifact under `docs/governance/` (preparation/evidence only, passing the §3 scope test), and conducting review are permitted preparation activities, not implementation authorization. Implementation work and implementation commits remain strictly prohibited before successful review and separate explicit authorization.
 
 Pre-adoption reviews performed by owner-operated agents or tools are treated as second-opinion evidence unless reviewer independence was explicitly disclosed and verified. Do not rewrite historical review records; clarify their independence status with an attributable note on the affected work item, as determined by the maintainer.
 
