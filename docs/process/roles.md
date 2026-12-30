@@ -52,7 +52,7 @@ These are distinct responsibilities:
 
 A process definition should identify the role responsible for each required check or decision. Task completion must not be treated as automatic product acceptance or approval.
 
-The current [Decision Points](decision-points.md) document identifies `system-owner` as the responsible role for `installation-ready`. The repository does not yet define a complete responsibility matrix for the individual bootstrap activities.
+The current [Decision Points](decision-points.md) document identifies `system-owner` as the responsible role for `installation-ready`. The repository does not yet define a complete responsibility matrix for the individual bootstrap activities. The six activity definitions in [Activities](activities.md) therefore leave responsible and participating role allocations explicitly unassigned; the `bootstrap-operator` and `security-owner` examples are not binding assignments. Do not infer activity responsibility or separation of duties from those role identifiers.
 
 ## Separation of duties
 
