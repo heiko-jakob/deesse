@@ -108,7 +108,7 @@ For work on Déesse itself, follow the [temporary bootstrap review gate](CONTRIB
 
 ### 3. Select the branch and prepare the change
 
-Use the branch types defined in the [README](README.md#the-branches). The branch names and rules below are Déesse's **repository-specific tailoring**; they are not branch names or mandatory Git rules prescribed by V-Modell XT.
+This is workflow step 3 (after the proposal has passed review and implementation has been explicitly authorized). Use the branch types defined in the [README](README.md#the-branches). The branch names and rules below are Déesse's **repository-specific tailoring**; they are not branch names or mandatory Git rules prescribed by V-Modell XT.
 
 | Branch type | Purpose | Typical source | Integration / destination | Lifetime |
 |---|---|---|---|---|
