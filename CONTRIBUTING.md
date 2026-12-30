@@ -55,6 +55,17 @@ Use ordinary headings and links as the convention for now. Stable machine-readab
 
 ## Guidance precedence and conflicts
 
+### Current authority boundaries
+
+This table summarizes the currently documented state only. It does **not** grant, assign, or alter any process authority.
+
+| Authority type | Current holder / state | Scope and basis |
+|---|---|---|
+| Review recommendation | Assigned `Reviewer` contribution capacity | Evaluates work and recommends an outcome; **does not** authorize implementation, accept products, or approve decision points ([Reviewer guide](CONTRIBUTING/REVIEWER.md)). |
+| Bootstrap implementation authorization (Déesse itself) | `Heiko Jakob` (repository owner and maintainer) | Temporary bootstrap gate only ([BOOTSTRAP-REVIEW-GATE.md](CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md) §5); does **not** govern other Projects managed using Déesse. |
+| Formal product acceptance | `undefined` | Process-model gap tracked in Issues #12 and #64; review, PR merge, or issue closure is **not** formal product acceptance. |
+| Formal decision-point approval | `system-owner` role for `installation-ready` (unassigned in repository); all other decision points `undefined` | Only `installation-ready` has a documented responsible role ([Decision points](docs/process/decision-points.md)). |
+
 Apply the following sources according to their subject:
 
 1. **Déesse process documentation** governs formal process semantics, formal role responsibilities and authority, decision points, required products, and approvals.
@@ -115,6 +126,7 @@ This is workflow step 3 (after the proposal has passed review and implementation
 | `master` | Main stable line; should ideally contain deployable code | Initial repository line or accepted release integration | Receives approved release-ready changes; release tags identify delivered baselines | Permanent |
 | `feature/*` | New feature or user story | Active integration line (normally `develop`, or `master` if no `develop` exists) | Pull request to the same integration line after review and verification | Hours to a few days |
 | `bugfix/*` | Normal defect correction during development | The affected integration or supported release line | Pull request to the line from which it was created; backport/forward-port separately where required | Short-lived |
+| `docs/*` | Documentation, process, governance, or specification changes | Active integration line (normally `develop`, or `master` if no `develop` exists) | Pull request to the same integration line after review and verification | Hours to a few days |
 | `release/*` | Stabilisation and preparation of a specific version (e.g. `release/2.4.0`) | Integration line at the agreed feature/content freeze | Release verification and approval, then merge/tag the release baseline; propagate release fixes back to the integration line | Days to weeks |
 | `hotfix/*` | Urgent correction to an already released production version | The exact deployed release tag or its corresponding supported maintenance line | Expedited but recorded review and verification; merge into the affected production line and forward-port to active development lines | Very short-lived |
 | `develop` | Shared integration line for upcoming development (GitFlow) | Created from the repository's agreed initial integration point | Receives reviewed feature and development bug-fix changes; supplies release branches | Permanent while GitFlow is active |
@@ -139,6 +151,9 @@ Apply these rules to each branch type:
 5. **`hotfix/*`:** Branch from the exact production version that needs correction, not from the newest development head. Link the production impact and urgency to an issue. The process may be expedited, but it must still record the change, review, targeted verification, release decision, and propagation to other affected lines.
 6. **`develop`:** Use it only when this branch is part of the active project strategy. It is an integration line, not automatically a releasable baseline. Accept feature and development bug-fix branches through pull requests and verification. If the repository does not currently have `develop`, do not create or assume it implicitly; use the documented active integration line.
 7. **`maintenance/*`:** Keep each branch tied to a clearly identified supported release/version. Accept only changes applicable to that version, with issue traceability and verification against that line. Record whether a fix must also be propagated to newer supported lines.
+8. **`docs/*`:** Use for documentation, process, governance, or specification changes branched from the active integration line. Keep the branch focused and merge after review and applicable link/verification checks.
+
+Historical merged pull requests that used `fix/*`, `vibe/*`, or unprefixed branch names are pre-convention legacy practice (history is not rewritten); all new branches must use the documented branch types above.
 
 **Branch selection procedure**
 

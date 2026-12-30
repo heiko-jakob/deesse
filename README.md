@@ -850,10 +850,13 @@ No standard build, test, or Make targets are established yet. Until executable c
 | `master`       | Main stable branch; should ideally always contain deployable code | Permanent         |
 | `feature/*`    | Development of a new feature or user story           | Hours to a few days |
 | `bugfix/*`     | Fixing a normal bug during development               | Short-lived       |
+| `docs/*`       | Documentation, process, governance, or specification changes | Hours to a few days |
 | `release/*`    | Preparing a specific version (e.g. `release/2.4.0`)  | Days to weeks     |
 | `hotfix/*`     | Urgent fix for a production issue                    | Very short-lived  |
 | `develop`      | Optional integration branch when GitFlow is explicitly selected | Only while that strategy is active |
 | `maintenance/*`| Maintaining older supported versions                 | Long-term         |
+
+Historical merged pull requests that used `fix/*`, `vibe/*`, or unprefixed branch names are pre-convention legacy practice (history is not rewritten); all new branches must use the documented branch types above.
 
 ---
 

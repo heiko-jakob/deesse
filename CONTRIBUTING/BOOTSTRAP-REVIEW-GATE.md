@@ -73,6 +73,8 @@ After a successful review, the owning authority must record a separate authoriza
 
 Implementation authorization is distinct from review outcome. A PR approval, merge permission, issue label, repository permission, or automated check is not authorization.
 
+For the consolidated overview of review, authorization, acceptance, and approval boundaries, see [Current authority boundaries](../CONTRIBUTING.md#current-authority-boundaries).
+
 ## 6. Exceptions and urgent containment
 
 There is no general exception or emergency bypass under this bootstrap procedure. Until a separately reviewed and authorized exception procedure exists, no waiver may be presumed.
