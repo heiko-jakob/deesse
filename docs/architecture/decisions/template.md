@@ -1,6 +1,6 @@
 # ADR-NNNN: Short title of the decision
 
-> **Déesse repository bootstrap rule:** For an ADR concerning Déesse itself, implementation of the proposed decision must not begin until the exact solution proposal has passed review and received separate explicit implementation authorization under [the temporary bootstrap review gate](../../CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md). This temporary rule applies only to work on Déesse itself, not to other Projects managed using Déesse.
+> **Déesse repository bootstrap rule:** For an ADR concerning Déesse itself, implementation of the proposed decision must not begin until the exact solution proposal has passed review and received separate explicit implementation authorization under [the temporary bootstrap review gate](../../../CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md). This temporary rule applies only to work on Déesse itself, not to other Projects managed using Déesse.
 
 ## Status
 
