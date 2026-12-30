@@ -159,7 +159,7 @@ Apply these rules to each branch type:
 
 ### 5. Review and deliver
 
-1. Open a pull request against the target branch selected in step 2. Apply Rule 2 above when referencing the work item: use `Refs #N` for an intermediate stage and `Closes #N` only when the contribution completes all acceptance criteria.
+1. Open a pull request against the target branch selected in the branch-selection procedure under workflow step 3. Apply Rule 2 above when referencing the work item: use `Refs #N` for an intermediate stage and `Closes #N` only when the contribution completes all acceptance criteria.
 2. Summarize the change, its rationale, affected products and decision points, and the verification performed.
 3. Complete the V-Modell XT alignment checklist in the pull-request template.
 4. Address review feedback and update the affected products and evidence.
