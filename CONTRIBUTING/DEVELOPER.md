@@ -65,7 +65,9 @@ Do not treat the absence of a documented precondition as permission to invent on
 
 ## Implementation authorization precondition
 
-Before creating implementation changes for work on Déesse itself, verify all of the following against the linked work-item record:
+The required sequence for work on Déesse itself is: **valid issue → immutable proposal-only revision (`docs/governance/` only) → review → separate explicit implementation authorization → implementation commits**. Committing a proposal-only artifact passing the `BOOTSTRAP-REVIEW-GATE.md` §3 objective scope test (`docs/governance/`-only, zero target/source/config/test/template/workflow/scaffolding changes) is permitted preparation/evidence, not implementation and not authorization.
+
+Before creating implementation changes or implementation commits for work on Déesse itself, verify all of the following against the linked work-item record:
 
 1. A versioned solution proposal exists and its exact revision is preserved by an immutable Git commit/blob reference.
 2. A review record explicitly records **REVIEW PASSED** for that exact revision, including reviewer actors, contribution capacities, operating relationships, independence assessment, scope, findings, and dispositions.
