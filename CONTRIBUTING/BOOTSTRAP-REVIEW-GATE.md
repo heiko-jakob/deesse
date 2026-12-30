@@ -30,7 +30,7 @@ Labels are a GitHub-specific status projection only. The linked work-item, propo
 
 ## 3. Proposal identity and revision integrity
 
-Every proposal must have a revision identifier and a durable, immutable reference. For this repository, preserve each reviewed proposal revision as a committed file or commit-addressed artifact. Bind the review and authorization to its exact Git commit/blob identity; do not rely solely on an editable issue comment.
+Every proposal must have a revision identifier and a durable, immutable reference. For this repository, preserve each reviewed proposal revision as a committed file or commit-addressed artifact. Bind the review and authorization to the exact Git blob SHA of the committed proposal file (and record its repository path and revision identifier) or to a commit SHA that contains it. Record that immutable identity in the work-item review and authorization records. A proposal file cannot contain the hash of the commit that creates that same file; therefore, do not require a self-referential hash inside the proposal. The PR head/merge commit is the implementation revision, not a substitute for identifying the proposal artifact. Do not rely solely on an editable issue comment.
 
 A material change creates a new proposal revision. The prior review and authorization do not automatically apply to the changed revision. Re-review and renewed authorization are required before implementation of the materially changed scope.
 
@@ -102,7 +102,7 @@ For each implementation PR, verify:
 - Any material changes since review have been re-reviewed and re-authorized.
 - The gate is not being applied to another Project managed using Déesse.
 - Labels are consistent with records but are not treated as authority.
-- A negative check: an example issue/PR with missing authorization evidence is identified and rejected by the documented inspection process.
+- A negative check: an example issue/PR with missing authorization evidence is identified and rejected by the documented inspection process. Record the inspected example, missing evidence, and rejection outcome in the work-item or PR verification record.
 
 ## 10. Transition out of bootstrap
 
