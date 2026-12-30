@@ -4,7 +4,7 @@ This guide is the authoritative source for common repository contribution rules.
 
 ## Rules
 
-1. **Every change requires an issue.** Do not start implementation work or create a change commit without a valid issue in this repository.
+1. **Every change requires an issue and successful proposal review before implementation.** Do not start implementation work or create a change commit without a valid issue and an exact, successfully reviewed solution proposal with explicit implementation authorization. The temporary Déesse-only bootstrap procedure is defined in [BOOTSTRAP-REVIEW-GATE.md](CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md). This gate applies only to work on Déesse itself, not work performed with Déesse for other Projects.
 2. **Maintain traceability.** Every contribution must reference its work item and link relevant requirements, products, verification evidence, and decisions back to it. Do not mark a work item complete merely because one staged contribution has been submitted. For this repository's GitHub pull requests, use `Refs #N` for an intermediate stage and reserve `Closes #N` for the contribution that completes all acceptance criteria. This syntax is a repository integration convention, not a general process requirement.
 3. **Treat process artifacts as project products.** For process-related changes, update the relevant product, activity, role, or decision-point documentation instead of relying on undocumented conventions.
 4. **Identify affected decision points.** Before requesting approval, check the required products and evidence for each affected decision point. Obtain the approval required by the documented decision point.
@@ -102,9 +102,13 @@ For work-item instances such as tasks, risks, requirements, and baselines, the G
 
 The forms are a GitHub-specific intake aid for the repository workflow; they do not define or enforce the Déesse process model. Complete fields that apply to the work and explain non-applicability where it would otherwise be ambiguous. Do not invent role assignments, approval authority, product states, or decision criteria that are not defined by the applicable process documentation.
 
-### 2. Select the branch and prepare the change
+### 2. Propose, review, and authorize before implementation
 
-Use the branch types defined in the [README](README.md#the-branches). The branch names and rules below are Déesse's **repository-specific tailoring**; they are not branch names or mandatory Git rules prescribed by V-Modell XT.
+For work on Déesse itself, follow the [temporary bootstrap review gate](CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md) before creating implementation changes. A proposal must be versioned and reviewable; the review record must identify the exact immutable revision, reviewers, independence assessment, findings, dispositions, and outcome. A successful review is not implementation authorization: a separate explicit authorization record from the owning authority is required. Material proposal changes require re-review and renewed authorization. Do not infer approval or authority from issue labels, PR approvals, repository permissions, or automation. This temporary rule does not govern other Projects managed using Déesse.
+
+### 3. Select the branch and prepare the change
+
+This is workflow step 3 (after the proposal has passed review and implementation has been explicitly authorized). Use the branch types defined in the [README](README.md#the-branches). The branch names and rules below are Déesse's **repository-specific tailoring**; they are not branch names or mandatory Git rules prescribed by V-Modell XT.
 
 | Branch type | Purpose | Typical source | Integration / destination | Lifetime |
 |---|---|---|---|---|
@@ -145,7 +149,7 @@ Apply these rules to each branch type:
 5. Keep the change focused on the issue and make progress reviewable. If a change must reach multiple lines, track each backport/forward-port explicitly.
 6. Update the relevant product or design documentation before or alongside implementation when the change affects architecture, requirements, interfaces, or the process itself.
 
-### 3. Implement and verify
+### 4. Implement and verify
 
 1. Implement the agreed change and update all affected products.
 2. Verify the result against the issue's acceptance criteria and applicable requirements.
@@ -153,9 +157,9 @@ Apply these rules to each branch type:
 4. For bootstrap changes, verify repeated execution and document the result.
 5. If a decision point is affected, ensure its required products are complete and obtain the documented approval before treating that gate as passed.
 
-### 4. Review and deliver
+### 5. Review and deliver
 
-1. Open a pull request against the target branch selected in step 2. Apply Rule 2 above when referencing the work item: use `Refs #N` for an intermediate stage and `Closes #N` only when the contribution completes all acceptance criteria.
+1. Open a pull request against the target branch selected in the branch-selection procedure under workflow step 3. Apply Rule 2 above when referencing the work item: use `Refs #N` for an intermediate stage and `Closes #N` only when the contribution completes all acceptance criteria.
 2. Summarize the change, its rationale, affected products and decision points, and the verification performed.
 3. Complete the V-Modell XT alignment checklist in the pull-request template.
 4. Address review feedback and update the affected products and evidence.
