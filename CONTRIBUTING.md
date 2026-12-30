@@ -4,7 +4,7 @@ This guide is the authoritative source for common repository contribution rules.
 
 ## Rules
 
-1. **Every change requires an issue.** Do not start implementation work or create a change commit without a valid issue in this repository.
+1. **Every change requires an issue and successful proposal review before implementation.** Do not start implementation work or create a change commit without a valid issue and an exact, successfully reviewed solution proposal with explicit implementation authorization. The temporary Déesse-only bootstrap procedure is defined in [BOOTSTRAP-REVIEW-GATE.md](CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md). This gate applies only to work on Déesse itself, not work performed with Déesse for other Projects.
 2. **Maintain traceability.** Every contribution must reference its work item and link relevant requirements, products, verification evidence, and decisions back to it. Do not mark a work item complete merely because one staged contribution has been submitted. For this repository's GitHub pull requests, use `Refs #N` for an intermediate stage and reserve `Closes #N` for the contribution that completes all acceptance criteria. This syntax is a repository integration convention, not a general process requirement.
 3. **Treat process artifacts as project products.** For process-related changes, update the relevant product, activity, role, or decision-point documentation instead of relying on undocumented conventions.
 4. **Identify affected decision points.** Before requesting approval, check the required products and evidence for each affected decision point. Obtain the approval required by the documented decision point.
@@ -102,7 +102,11 @@ For work-item instances such as tasks, risks, requirements, and baselines, the G
 
 The forms are a GitHub-specific intake aid for the repository workflow; they do not define or enforce the Déesse process model. Complete fields that apply to the work and explain non-applicability where it would otherwise be ambiguous. Do not invent role assignments, approval authority, product states, or decision criteria that are not defined by the applicable process documentation.
 
-### 2. Select the branch and prepare the change
+### 2. Propose, review, and authorize before implementation
+
+For work on Déesse itself, follow the [temporary bootstrap review gate](CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md) before creating implementation changes. A proposal must be versioned and reviewable; the review record must identify the exact immutable revision, reviewers, independence assessment, findings, dispositions, and outcome. A successful review is not implementation authorization: a separate explicit authorization record from the owning authority is required. Material proposal changes require re-review and renewed authorization. Do not infer approval or authority from issue labels, PR approvals, repository permissions, or automation. This temporary rule does not govern other Projects managed using Déesse.
+
+### 3. Select the branch and prepare the change
 
 Use the branch types defined in the [README](README.md#the-branches). The branch names and rules below are Déesse's **repository-specific tailoring**; they are not branch names or mandatory Git rules prescribed by V-Modell XT.
 
