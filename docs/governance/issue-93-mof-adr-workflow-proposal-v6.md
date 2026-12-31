@@ -1,4 +1,4 @@
-# Issue #93 — MOF-based ADR workflow and migration proposal (v5)
+# Issue #93 — MOF-based ADR workflow and migration proposal (v6)
 
 **Status:** Proposal only — second-opinion revision; not accepted and not authorized for implementation  
 **Revision:** v6  
@@ -189,7 +189,7 @@ A claim is not a MOF `conforms-to` relation. Vendor statements, certification wh
 
 External conformance claims use the same immutable-record and append-only lifecycle principles as other claims, while retaining their own assessment subject and scope. The assessment key is the tuple of (1) exact claimant identity and revision (ProductReleaseReference or M1 realization revision), (2) exact ExternalSpecificationReference revision, and (3) declared claim scope, including the scope kind and the exact included/excluded requirement or capability set. Two claims with different keys are not competing assessments and cannot supersede one another.
 
-A claim is effective only when an authorized assessment in the accepted process-side lifecycle has selected it as the current claim for that exact key. The derived current status is one of:
+A ConformanceClaim result uses the closed vocabulary `conforms`, `does-not-conform`, `partially-conforms`, or `inconclusive`, assessed only against its declared scope. A claim is effective only when an authorized assessment in the accepted process-side lifecycle has selected it as the current claim for that exact key. The derived current status is one of:
 - `unassessed`: no claim has been assessed;
 - `supported`: the effective claim is valid and its result is positive for its complete declared scope;
 - `not-supported`: the effective claim is valid and its result is negative for its declared scope;
@@ -197,7 +197,7 @@ A claim is effective only when an authorized assessment in the accepted process-
 - `inconclusive`: evidence does not support a positive or negative determination;
 - `invalidated`, `withdrawn`, or `conflicted`: the effective claim is no longer usable as current positive evidence.
 
-These are derived projection values, not mutable claim fields. The underlying assessment must record the result vocabulary, criteria, evidence, assessor, timestamp, assumptions, limitations, and provenance. A new assessment creates a new immutable claim ID. Supersession is explicit, links claims with the same assessment key, and never rewrites the predecessor. At most one effective current claim exists for a key. Concurrent or materially conflicting claims remain conflicted until the authorized process-side adjudicator records the selected effective claim and dispositions the competing claims. Without that adjudication, no positive current conformance assertion is emitted.
+These are derived projection values, not mutable claim fields. `supported` requires `conforms` across the complete declared scope; `not-supported` requires `does-not-conform`; `partial` requires `partially-conforms` with the supported subset explicitly enumerated; and `inconclusive` requires an inconclusive result. The underlying assessment must record the result vocabulary, criteria, evidence, assessor, timestamp, assumptions, limitations, and provenance. A new assessment creates a new immutable claim ID. Supersession is explicit, links claims with the same assessment key, and never rewrites the predecessor. At most one effective current claim exists for a key. Concurrent or materially conflicting claims remain conflicted until the authorized process-side adjudicator records the selected effective claim and dispositions the competing claims. Without that adjudication, no positive current conformance assertion is emitted.
 
 A change to the claimant release/build, specification edition/errata, claimed scope, evidence, or material environment assumptions triggers impact assessment. The default is invalidation pending reassessment where the change may affect the claim. A claim may remain valid only through a recorded, scoped non-impact assessment. Withdrawal is an explicit lifecycle event and does not imply that a claim was false; invalidation means its prior evidence no longer establishes current validity. Supersession means a successor assessment replaces it for the same key. These meanings must not be conflated.
 
@@ -259,7 +259,8 @@ The architecture model must not create competing canonical requirement or eviden
 | **references** | ADR record or subject → cited artifact/record/subject | Informational only; no normative dependency or conformance implied. |
 | **supersedes-record** | New ADR record → earlier ADR record | Replaces the earlier record within explicit scope and reason. |
 | **supersedes-subject-revision** | New revision of subject S → earlier revision of the same subject S | Revision succession only; both endpoints must share the same stable subject identity. |
-| **supersedes-claim** | New immutable claim record → earlier claim record for the same assessment subject/pair | Explicit claim succession; exact claim IDs/revisions; never inferred from timestamps or status. |
+| **supersedes-claim** | New immutable claim record → earlier claim record for the same assessment key | Explicit claim succession; exact claim IDs/revisions; never inferred from timestamps or status. |
+| **supersedes-assessment** | New immutable InstanceValidityAssessment → earlier assessment for the same M0/M1/scope key | Explicit succession; exact assessment IDs/revisions; never inferred from timestamps or status. |
 | **supersedes-assessment** | New immutable instance-validity assessment → earlier assessment for the same exact M0/M1 assessment key | Explicit succession within the same deployment/realization/scope key; exact assessment IDs; never inferred from timestamps or status. |
 
 The inverse of `instantiates` is derived; there is no separate `defines` relationship. `supersedes-claim` is distinct from subject-revision and ADR-record supersession.
