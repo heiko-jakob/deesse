@@ -230,7 +230,7 @@ There may be multiple historical claims for a pair, but at most one effective cu
 
 Claim and evidence content is immutable. Lifecycle is represented by append-only assessment and transition events; the displayed current status is a derived projection, not a mutable field that rewrites the original claim. Claim IDs are never reused. The claim key is the claim ID; the realization/requirement pair is an assessment subject, not a unique claim identifier.
 
-Multiple claims may concern the same pair over time or from concurrent assessors. Historical claims remain addressable. A new assessment creates a new claim record; it may supersede an earlier claim only through an explicit `supersedes-claim` relationship naming the prior claim ID and revision. Supersession does not erase or mutate the earlier assessment. A claim cannot supersede a claim for a different realization/requirement pair. Concurrent claims remain unresolved until the authorized claim-lifecycle process adjudicates them; no effective current claim or derived `satisfies` edge is produced while material conflict remains.
+Multiple claims may concern the same pair over time or from concurrent assessors. Historical claims remain addressable. A new assessment creates a new claim record; it may supersede an earlier claim only through an explicit `supersedes-claim` relationship naming the prior claim ID and revision. Supersession does not erase or mutate the earlier assessment. A SatisfactionClaim cannot supersede a claim for a different realization/requirement pair; a ConformanceClaim cannot supersede a claim with a different claimant/specification/scope key. Concurrent claims remain unresolved until the authorized claim-lifecycle process adjudicates them; no effective current claim or derived `satisfies` edge is produced while material conflict remains.
 
 Permitted derived lifecycle statuses include proposed, assessed, valid, invalidated, withdrawn, superseded, and conflicted. These lifecycle statuses are distinct from assessment-result vocabularies: a lifecycle status describes whether a record is current and usable, while a result describes what the assessment concluded. For SatisfactionClaim, the result vocabulary is `satisfied`, `not-satisfied`, `partially-satisfied`, or `inconclusive`; for InstanceValidityAssessment it is `valid`, `nonconforming`, or `inconclusive`; external ConformanceClaim results are scoped to their declared whole-specification/profile or subset criteria and must not be inferred from lifecycle status. Each transition records actor, timestamp, reason, triggering revision/event, and references to supporting evidence. Superseded status requires an explicit supersession relation; invalidation does not. The generic event vocabulary and adjudication authority remain owned by the accepted process-side lifecycle (anticipated in #35 if accepted), not invented here.
 
@@ -260,7 +260,6 @@ The architecture model must not create competing canonical requirement or eviden
 | **supersedes-record** | New ADR record → earlier ADR record | Replaces the earlier record within explicit scope and reason. |
 | **supersedes-subject-revision** | New revision of subject S → earlier revision of the same subject S | Revision succession only; both endpoints must share the same stable subject identity. |
 | **supersedes-claim** | New immutable claim record → earlier claim record for the same assessment key | Explicit claim succession; exact claim IDs/revisions; never inferred from timestamps or status. |
-| **supersedes-assessment** | New immutable InstanceValidityAssessment → earlier assessment for the same M0/M1/scope key | Explicit succession; exact assessment IDs/revisions; never inferred from timestamps or status. |
 | **supersedes-assessment** | New immutable instance-validity assessment → earlier assessment for the same exact M0/M1 assessment key | Explicit succession within the same deployment/realization/scope key; exact assessment IDs; never inferred from timestamps or status. |
 
 The inverse of `instantiates` is derived; there is no separate `defines` relationship. `supersedes-claim` is distinct from subject-revision and ADR-record supersession.
@@ -304,11 +303,14 @@ Structural relationships and validity assessments are distinct. A deployment can
 - **instantiates:** a classifier/realization revision change triggers assessment of its instances. Existing instance links remain structurally recorded; instance validity is separately assessed.
 - **realizes:** a requirement revision change triggers impact analysis of all realization models linked by `realizes`; realization revisions remain historical and must be reassessed against the new requirement revision.
 - **satisfies:** a requirement or realization revision change invalidates the affected SatisfactionClaim by default. A claim may remain valid only after a recorded assessment demonstrates that the change is non-semantic for that claim's declared scope.
+- **external ConformanceClaim:** a claimant release/build, specification edition/erratum, declared scope, evidence, or material environment-assumption change triggers impact assessment; potentially semantic changes invalidate the affected claim by default pending reassessment.
+- **InstanceValidityAssessment:** a deployment revision, realization revision, criteria, evidence, or material environment-assumption change triggers impact assessment; potentially semantic changes invalidate the affected assessment by default pending reassessment.
 - **specializes/refines:** changes to a parent/target trigger constraint-preservation reassessment of all direct and transitive specializations/refinements.
 - **depends-on:** changes to a target trigger impact analysis of all transitive dependants in reverse dependency order. Acyclicity ensures a finite evaluation order.
 - **references:** no automatic normative invalidation; references may be flagged for human review if their target changes.
 - **supersedes:** historical succession remains unchanged; a new revision does not rewrite previous links.
 - **supersedes-claim:** the successor claim is a new immutable assessment; prior claim and evidence remain historically addressable.
+- **supersedes-assessment:** the successor InstanceValidityAssessment is a new immutable assessment; prior assessment and evidence remain historically addressable.
 
 ### 6.2 Compatibility and invalidation rule
 
@@ -449,7 +451,7 @@ No current ADR issue/file, template, issue form, architecture index, process met
 - [ ] Migration preserves all 23 source identities/statuses, provenance, numbering, and idempotency.
 - [ ] M0 operations receive no implicit bootstrap-gate exemption.
 - [ ] No implementation or existing governance artifact is changed by this proposal.
-- [ ] Exact v5 revision receives required independent review and separate implementation authorization.
+- [ ] Exact v6 revision receives required independent review and separate implementation authorization.
 
 ## 12. Remaining foundation questions
 
