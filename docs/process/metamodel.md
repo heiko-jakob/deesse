@@ -1,8 +1,8 @@
-# Déesse Process Metamodel — Proposal
+# Déesse Process Metamodel
 
-> **Status: Proposed — under independent review.**
+> **Status: Accepted at an earlier revision.**
 >
-> This document is a design candidate for [Issue #12](https://github.com/heiko-jakob/deesse/issues/12). It is not yet an accepted process specification, a machine-readable schema, or evidence that the described capabilities are implemented. Open design decisions are intentionally visible. Do not treat illustrative examples or proposed semantics as binding until the product has been reviewed and accepted through an authorized process.
+> Heiko Jakob [accepted](https://github.com/heiko-jakob/deesse/issues/12#issuecomment-8290687087) the content of blob `08bdbe930c52a0992598de56c46b6735769ccceb71a96508a87c861d9734f800` (commit `c691f1d45598367a6e00f0c782bae28bc9626a1c919b41eb505e0902ce43220d`). Rules, identifiers, and tables are unchanged. The title, this status, and descriptive wording in sections 1.1, 3, and 14 differ, and those edits are not themselves accepted. The specification is not a machine-readable schema or evidence that the described capabilities are implemented. Open design decisions are listed in section 12.
 
 ## 1. Purpose and design principles
 
@@ -20,7 +20,7 @@ The metamodel is intended to be:
 
 ### 1.1 Scope boundary
 
-This proposal specifies a generic process metamodel. It does not define the complete semantics of requirements engineering, risk management, configuration management, every engineering domain, or any individual standard. Such concepts may be introduced by composable profiles and specialized metamodel extensions, subject to LV-7. Profile types follow the direction proposed in [Issue #22](https://github.com/heiko-jakob/deesse/issues/22). Both issues are open and not accepted decisions.
+This document specifies a generic process metamodel. It does not define the complete semantics of requirements engineering, risk management, configuration management, every engineering domain, or any individual standard. Such concepts may be introduced by composable profiles and specialized metamodel extensions, subject to LV-7. Profile types follow the direction proposed in [Issue #22](https://github.com/heiko-jakob/deesse/issues/22). Both issues are open and not accepted decisions.
 
 The model can reference externally or separately defined requirements, risks, source clauses, controls, and engineering artifacts through typed references and traceability relationships without claiming to define their full domain models here.
 
@@ -59,7 +59,7 @@ Terms such as *review*, *verification*, *acceptance*, and *approval* must not be
 
 ## 3. Levels and element kinds
 
-The rules in sections 3 to 8 are the proposed normative text of this document. Each has an identifier and is stated once. Until the metamodel is accepted, all of them are proposals. **MUST** and **MUST NOT** state what a conforming model has to satisfy. Text marked *Note* or *Example* is informative.
+The rules in sections 3 to 8 are the normative text of this document. Each has an identifier and is stated once. The status at the top states which revision is accepted. **MUST** and **MUST NOT** state what a conforming model has to satisfy. Text marked *Note* or *Example* is informative.
 
 - **LV-1.** The metamodel uses the levels M3, M2, M1a, M1b, and M0 and the pinned version tuple as defined in [Modelling levels](README.md#modelling-levels).
 - **LV-2.** Every element kind is an M2 class. Every M1a, M1b, or M0 element is `typed-by` exactly one M2 class.
@@ -535,7 +535,7 @@ Record findings with severity, evidence, impact, and expected resolution in acco
 
 ## 14. Relationship to implementation
 
-This document is a conceptual proposal only.
+This document is a conceptual specification only.
 
 It does not define:
 - A JSON/YAML/XML schema or serialization format.
