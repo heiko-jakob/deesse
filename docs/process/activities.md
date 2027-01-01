@@ -4,7 +4,7 @@
 
 An **activity** is a defined unit of work in a project's process model. It describes the purpose of the work, when it applies, which roles are responsible or participate, what inputs are needed, which products it creates or changes, and how completion is assessed.
 
-A project uses the activities included in its selected process profile, together with explicit project-specific tailoring. An activity definition is not the same as a task: an activity describes the repeatable process; a task records a concrete instance of work in a project.
+A project uses the activities included in its selected process profile, together with explicit project-specific tailoring. An activity definition is not the same as a task. The definition describes the repeatable process. An activity execution is one occurrence of it in a project, and a task is a concrete unit of work within that execution.
 
 This document describes the intended Déesse process model. It does not assert that an activity engine, task generator, task lifecycle, or automated process execution has been implemented.
 
@@ -16,10 +16,36 @@ This document describes the intended Déesse process model. It does not assert t
 | Roles | The activity identifies a responsible role and any participating roles. Actual people or accounts are assigned to roles at project level. |
 | Inputs | Products, information, prior decisions, or evidence needed before work starts. |
 | Outputs | Products created or updated by performing the activity. |
-| Tasks | Concrete project work items that refer back to the activity definition and record execution. |
+| Activity executions | Occurrences of the activity definition in a project. Each refers to exactly one definition revision. |
+| Tasks | Concrete project work items. Each belongs to exactly one activity execution and through it refers to the activity definition. |
 | Evidence | Records that support completion, review, verification, or acceptance. |
 | Decision points | Gates that assess required products and approvals; activity outputs may contribute to those gates. |
 | Traceability | Links to requirements, risks, issues/changes, related products, evidence, and downstream decisions. |
+
+## Definitions, executions, and tasks
+
+These are design-stage rules from [Issue #83](https://github.com/heiko-jakob/deesse/issues/83), proposal v5. They are not an accepted process metamodel (see [Issue #12](https://github.com/heiko-jakob/deesse/issues/12)) and describe no implemented behavior. **MUST** and **MUST NOT** state what a conforming model has to satisfy.
+
+The levels M1a, M1b, and M0 are explained in [Modelling levels](README.md#modelling-levels).
+
+The three concepts are mandatory and distinct:
+
+- `ActivityDefinition` is an immutable, versioned M1a definition.
+- `ActivityExecution` is an M0 occurrence of exactly one pinned `ActivityDefinition` revision in one project scope and one pinned M1b configuration.
+- `Task` is an M0 assignable unit of work belonging to exactly one `ActivityExecution`.
+
+The following cardinalities are normative:
+
+| Relationship | Cardinality | Guard / invariant |
+|---|---:|---|
+| ActivityDefinition revision → ActivityExecution | `1 : 0..*` | Each execution references exactly one immutable definition revision. A definition may have no executions or many executions. |
+| ActivityExecution → Task | `1 : 0..*` while planned; `1 : 1..*` once started | A planned execution may have no tasks. Before the execution enters an active/started state, at least one task MUST exist. |
+| Task → ActivityExecution | `1 : 1` | Every task belongs to exactly one execution. A task MUST NOT exist independently or be shared across executions. |
+| ActivityExecution → ActivityDefinition | `1 : 1` | An execution MUST NOT combine tasks derived from different definition revisions. |
+
+A profile MAY constrain an execution to exactly one task (`1:1`) where that is appropriate, including a linear minimal profile. This is a profile-level restriction of the M2 cardinality, not a different metamodel.
+
+An execution MUST retain the exact ActivityDefinition revision and M1b configuration revision under which it was opened. Updating a definition or project configuration MUST NOT mutate an existing execution's references. A task reassignment changes the task's assignment history, not its identity or execution ownership. A task moved to a different execution MUST be represented by a newly created task linked to the prior task; ownership is immutable.
 
 ## Activity definition
 
@@ -144,7 +170,7 @@ The intended process is:
 
 1. Determine whether the activity applies under the project's selected and tailored profile.
 2. Check its preconditions, dependencies, and required inputs.
-3. Create or identify project task records for the work.
+3. Open an activity execution for the exact definition revision and project configuration, and create its task records. At least one task must exist before the execution starts.
 4. Assign the responsible and participating roles.
 5. Perform the work and create or update the specified products.
 6. Record the evidence required by the completion criteria.
