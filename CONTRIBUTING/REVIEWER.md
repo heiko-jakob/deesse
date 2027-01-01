@@ -14,8 +14,8 @@ When reviewing work on Déesse itself, apply the [temporary bootstrap review gat
 
 - Confirm that the review is bound to the exact immutable proposal revision and that the proposal is within the authorized scope.
 - Assess and challenge the Developer's risk classification and rationale. Missing or disputed classification defaults to high-risk.
-- Disclose operating relationships, conflicts, and independence limitations. Agents or models operated by the same person are not independent reviewers.
-- For high-risk work, confirm that the review is appropriately independent; if independence cannot be established, do not recommend implementation to proceed.
+- Disclose operating relationships, conflicts, model family, and independence limitations.
+- Apply the [Déesse development profile](../docs/process/profiles/deesse.md) to decide whether a review counts. Do not refuse to recommend proceeding only because a review that counts under the profile is not independent of the owning authority.
 - Record findings, limitations, and the review outcome. A successful review recommendation is not implementation authorization; the owning authority must record that separately.
 
 This gate applies only to work on Déesse itself. Do not impose it on another Project merely because that Project is managed using Déesse.

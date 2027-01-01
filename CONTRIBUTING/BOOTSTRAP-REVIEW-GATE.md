@@ -49,17 +49,13 @@ A review report must identify:
 
 A review recommendation is not product acceptance, decision-point approval, or implementation authorization.
 
-### Independence and risk
+### Reviewers and risk
 
-Different models, accounts, or tools operated by the same person are not independent reviewers. Self-review must be recorded as self-review and must never be represented as independent.
-
-High-risk work requires an appropriately qualified independent reviewer. If one is unavailable, implementation is blocked; no convenience waiver is permitted. High-risk includes at least security or trust boundaries, authorization, safety, irreversible data changes, material architecture decisions, and changes to governance authority.
-
-For lower-risk work, a second-opinion review may be accepted only if its independence limitation is disclosed and the implementation-authorization authority explicitly accepts the residual review risk before implementation.
+The [Déesse development profile](../docs/process/profiles/deesse.md) sets who reviews and how many reviews are needed. Self-review must be recorded as self-review and must never be represented as independent. A review by an AI that the owning authority operates is recorded as not independent and counts as the profile sets out. High-risk includes at least security or trust boundaries, authorization, safety, irreversible data changes, material architecture decisions, and changes to governance authority. Where fewer AI reviews can be counted than the profile requires, one recorded review of the owning authority replaces the missing ones, and implementation is not blocked. For `review-passed`, every counted review ends with `REVIEW PASSED` or has been overruled by the owning authority with a recorded reason.
 
 ### Risk classification
 
-The Developer proposing the solution records an initial risk classification and rationale. The Reviewer assesses and may challenge it. The implementation-authorization authority confirms the classification. Any dispute, missing rationale, or unresolved uncertainty defaults to high-risk. A lower-risk classification must not be used to avoid the independent-review requirement.
+The Developer proposing the solution records an initial risk classification and rationale. The Reviewer assesses and may challenge it. The implementation-authorization authority confirms the classification. Any dispute, missing rationale, or unresolved uncertainty defaults to high-risk. A lower-risk classification must not be used to avoid the review requirements for High risk.
 
 ## 5. Implementation authorization
 

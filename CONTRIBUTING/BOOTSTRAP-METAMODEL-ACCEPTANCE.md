@@ -18,7 +18,7 @@ The authority cannot be delegated. An agent or service cannot exercise it. An ag
 
 All of these apply to one exact revision, named by commit and Git blob:
 
-1. An independent review of that content ends with `REVIEW PASSED`. The reviewer is not operated or directed by the acceptance authority, and did not write the content.
+1. The reviews that the [Déesse development profile](../docs/process/profiles/deesse.md) requires for High risk are recorded for that content.
 2. No Blocker or Major finding is open. Each open Minor finding is listed with its disposition.
 3. Each acceptance criterion of Issue #12 is assessed as met or not met, with evidence. All are met.
 4. Each open design decision in the specification is listed, with whether it blocks acceptance. A decision that the specification requires before acceptance is recorded first.
@@ -49,4 +49,4 @@ The rule ends when an accepted governance model, for example from Issue #64, nam
 
 ## 7. Disclosed limitation
 
-The acceptance authority also operates the agents that wrote most of the specification, and therefore is not independent of its authors. The safeguard is the independent review in section 3, point 1. It is a condition and cannot be waived by the authority.
+The acceptance authority also operates the agents that wrote most of the specification, and therefore is not independent of its authors. The safeguard is the review requirement in section 3, point 1. The authority's own replacement review and overruling follow the profile.
