@@ -8,6 +8,18 @@ The Reviewer evaluates the submitted result; the Reviewer does not take over imp
 
 This guide is subordinate to the Déesse process model and the common repository rules in [CONTRIBUTING.md](../CONTRIBUTING.md). It does not create a formal process role, role assignment, acceptance authority, decision point, approval criterion, or mandatory separation-of-duties rule.
 
+## Temporary bootstrap review gate for work on Déesse itself
+
+When reviewing work on Déesse itself, apply the [temporary bootstrap review gate](BOOTSTRAP-REVIEW-GATE.md) in addition to this guide. In particular:
+
+- Confirm that the review is bound to the exact immutable proposal revision and that the proposal is within the authorized scope.
+- Assess and challenge the Developer's risk classification and rationale. Missing or disputed classification defaults to high-risk.
+- Disclose operating relationships, conflicts, and independence limitations. Agents or models operated by the same person are not independent reviewers.
+- For high-risk work, confirm that the review is appropriately independent; if independence cannot be established, do not recommend implementation to proceed.
+- Record findings, limitations, and the review outcome. A successful review recommendation is not implementation authorization; the owning authority must record that separately.
+
+This gate applies only to work on Déesse itself. Do not impose it on another Project merely because that Project is managed using Déesse.
+
 ## Responsibilities
 
 The Reviewer is responsible for an evidence-based assessment of the submitted work within the agreed review scope. The Reviewer should:

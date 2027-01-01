@@ -20,7 +20,7 @@ The mapping is maintained in the repository so that work submissions can referen
 1. **Use documented identifiers only.** Do not create activity, role, product, or decision-point identifiers in this mapping unless they are added through the separately governed process-model documentation.
 2. **Distinguish repository workflow from process-model definition.** The common contribution workflow requires an issue, traceability, implementation, verification, and review. Those repository rules do not automatically constitute formal process activity definitions.
 3. **Treat outputs and evidence according to their actual status.** A code or documentation change and its test results can be linked as work products and evidence for a contribution. Do not claim that the current product catalog has formally typed every such artifact.
-4. **Do not infer authority.** Performing a contribution capacity, owning a file, publishing through an account, or having tool permissions does not create a formal process-role assignment or approval authority.
+4. **Do not infer authority.** Performing a contribution capacity, owning a file, publishing through an account, or having tool permissions does not create a formal process-role assignment or approval authority. See [Current authority boundaries](../CONTRIBUTING.md#current-authority-boundaries) for the currently documented state.
 5. **Record gaps explicitly.** Where an activity, product type, responsibility, assignment, or decision criterion is not defined, record the gap in the work item or a separate process proposal. Do not resolve it by treating this mapping as a normative process definition.
 
 ## Maintenance

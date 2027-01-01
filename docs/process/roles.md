@@ -52,7 +52,7 @@ These are distinct responsibilities:
 
 A process definition should identify the role responsible for each required check or decision. Task completion must not be treated as automatic product acceptance or approval.
 
-The current [Decision Points](decision-points.md) document identifies `system-owner` as the responsible role for `installation-ready`. The repository does not yet define a complete responsibility matrix for the individual bootstrap activities.
+The current [Decision Points](decision-points.md) document identifies `system-owner` as the responsible role for `installation-ready`. The repository does not yet define a complete responsibility matrix for the individual bootstrap activities. The six activity definitions in [Activities](activities.md) therefore leave responsible and participating role allocations explicitly unassigned; the `bootstrap-operator` and `security-owner` examples are not binding assignments. Do not infer activity responsibility or separation of duties from those role identifiers.
 
 ## Separation of duties
 
@@ -70,15 +70,22 @@ The repository has not yet defined a complete separation-of-duties policy or imp
 
 ## Conceptual bootstrap roles
 
-The root README's `bootstrap-minimal` example defines these identifiers:
+Only one bootstrap role currently has a documented binding responsibility in the repository:
 
-| Role ID | Example name | Possible process focus |
+| Role ID | Example name | Documented responsibility |
 |---|---|---|
-| `bootstrap-operator` | Bootstrap Operator | Performs or coordinates installation configuration activities |
-| `system-owner` | System Owner | Accountable for the system and responsible for the `installation-ready` approval identified in [Decision Points](decision-points.md) |
-| `security-owner` | Security Owner | Provides security-focused input or review where the process requires it |
+| `system-owner` | System Owner | Accountable for the system and responsible for the `installation-ready` approval identified in [Decision Points](decision-points.md) (unassigned to any person/account in this repository). |
 
-The "possible process focus" column is explanatory, not an approved responsibility matrix. Only the `system-owner` responsibility for the `installation-ready` decision point is explicitly present in the current decision-point documentation. Other activity, product, review, and verification assignments must be defined before they are treated as binding process rules.
+### Illustrative / candidate roles (non-normative)
+
+The following identifiers appear in the root README's illustrative `bootstrap-minimal` example only. They are **outside the binding role catalogue**, carry **no assigned activities** in [Activities](activities.md), and must not be treated as approved responsibilities or separation-of-duties controls:
+
+| Role ID | Example name | Illustrative focus (non-binding) |
+|---|---|---|
+| `bootstrap-operator` | Bootstrap Operator | Could perform or coordinate installation configuration activities if assigned by a future accepted profile |
+| `security-owner` | Security Owner | Could provide security-focused input or review if required and assigned by a future accepted profile |
+
+Other activity, product, review, and verification assignments must be defined in a reviewed, accepted process profile before they are treated as binding process rules.
 
 ### Illustrative assignment
 

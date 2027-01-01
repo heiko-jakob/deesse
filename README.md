@@ -55,6 +55,11 @@ The design goal is to go beyond documentation: core process elements are intende
 
 ## Domains and Profiles
 
+In both this table and the [Standards](#standards) table below, **Implemented & supported** reports the status of Déesse's own capability or profile support:
+
+- **Yes** — Déesse implements the listed domain/profile capability or standards-related process support, and recorded verification evidence demonstrates that the Déesse capability works as described. It does not by itself assert formal conformance to any standard, legal or regulatory conformity, certification, or validation of a user's product.
+- **No** — The entry is considered as a design objective or intended capability only and is not yet implemented or verified.
+
 | Category | Name                    | Type / Scope                      | Implemented & supported | Since version |
 |----------|-------------------------|-----------------------------------|-------------------------|---------------|
 | Domain   | Software                | Primary domain                    | No                      | —             |
@@ -73,7 +78,11 @@ The design goal is to go beyond documentation: core process elements are intende
 
 ## Standards
 
-Déesse supports the *process* aspects of the following standards (lifecycle, evidence, traceability, roles, decision points). It does not by itself confer product certification.
+Déesse is designed as a standards-independent process engine: its design objective is to represent the *process* aspects of the following standards and related references (lifecycle, evidence, traceability, roles, decision points) through composable, versioned declarative definitions and configuration—not hardcoded workflow logic in the engine.
+
+None of the entries below is currently implemented or verified in Déesse (see the shared definition of **Implemented & supported** under [Domains and Profiles](#domains-and-profiles)). Listing or supporting a process profile does not by itself confer product certification or establish legal or regulatory conformity.
+
+The names, edition years, publication status, and grouping in this table are preliminary design references and are **not** verified or endorsed by this status table. Source-edition verification, provenance, and classification of regulations, frameworks, protocols, and other non-standard entries are tracked separately under [Issue #31](https://github.com/heiko-jakob/deesse/issues/31) (ADR-0013) and [Issue #38](https://github.com/heiko-jakob/deesse/issues/38) (ADR-0020).
 
 | Standard                              | Scope / Focus                          | Implemented & supported | Since version |
 |---------------------------------------|----------------------------------------|-------------------------|---------------|
@@ -205,20 +214,25 @@ Create or reuse bootstrap project
 Load bootstrap process profile
     │
     ▼
-Create missing bootstrap tasks
+Create or reuse the six technical bootstrap tasks
     │
     ▼
-Configure installation
+Configure installation and activate process baseline
     │
     ▼
-Verify installation
+Verify installation and produce installation-verification-report
     │
     ▼
-Decision point: "Installation Operational"
+Evaluate decision point: installation-ready
     │
-    ▼
-Regular system operation
+    ├── Missing or stale prerequisites ──► Remain pending; collect evidence
+    │
+    ├── Rejected ────────────────────────► Record rejection; remediate and re-evaluate
+    │
+    └── Approved ───────────────────────► Regular system operation
 ```
+
+The six technical activities are defined in [Activities](docs/process/activities.md). The final evaluation is a decision point, not a seventh activity. Only an approved `installation-ready` decision permits operational activation.
 
 ### Bootstrap Project
 
@@ -237,17 +251,19 @@ The project must not be deletable and must be discoverable after every startup o
 
 ### Bootstrap Process
 
-The minimal process model contains only the elements required for operational readiness:
+The six technical activities and the final decision point are separate process elements. Stable activity IDs map to the display labels below.
 
-| Activity                              | Result                    | Blocking |
-|---------------------------------------|---------------------------|----------|
-| Capture installation context          | Installation context      | Yes      |
-| Configure administrator account       | Administrator account     | Yes      |
-| Configure identity and permissions    | Identity configuration    | Yes      |
-| Configure system parameters           | System configuration      | Yes      |
-| Activate process profile              | Process baseline          | Yes      |
-| Verify installation                   | Verification report       | Yes      |
-| Approve operation                     | Operational approval      | Yes      |
+| Element | Stable ID | Display name | Result | Blocking |
+|---------|------------|--------------|--------|----------|
+| Activity | `capture-installation-context` | Capture installation context | Installation context | Yes |
+| Activity | `configure-administrator` | Configure administrator account | Administrator account | Yes |
+| Activity | `configure-identity` | Configure identity and permissions | Identity configuration | Yes |
+| Activity | `configure-system` | Configure system parameters | System configuration | Yes |
+| Activity | `activate-process-baseline` | Activate process baseline | Process baseline | Yes |
+| Activity | `verify-installation` | Verify installation | Installation verification report | Yes |
+| Decision point | `installation-ready` | Evaluate installation readiness | Operational approval decision record (approved or rejected) | Yes |
+
+“Approve operation” is the decision-point evaluation represented by `installation-ready`; it is not an activity and does not create a separate task.
 
 ### Example Bootstrap Profile
 
@@ -322,8 +338,15 @@ decision_points:
       - system-configuration
       - process-baseline
       - installation-verification-report
+    required_approvals:
+      - system-owner
+    produces:
       - operational-approval
 ```
+
+The role entries above identify reusable role concepts only. This example does not assign responsible or participating roles to the six activities; the activity responsibility matrix remains undefined. The `system-owner` role is the only bootstrap role with a currently documented binding responsibility: approval of `installation-ready`.
+
+**Profile versus instance terminology:** In a process-profile definition, `requires` declares the product types/identifiers that a decision-point definition depends on. In a project decision-point instance, `required_products` lists the concrete required products for that instance. These names describe different model levels; they are not interchangeable aliases. The profile's `required_approvals` and `produces` likewise describe the decision-point definition and its output contract.
 
 ---
 
@@ -331,8 +354,10 @@ decision_points:
 
 The following tree is a proposed target structure. Directories and components shown here are not necessarily present in the current repository.
 
+**Metamodel status:** The process metamodel referenced below (`model/metamodel/`) is currently **proposed and unaccepted** ([Issue #12](https://github.com/heiko-jakob/deesse/issues/12), [draft PR #52](https://github.com/heiko-jakob/deesse/pull/52)). No accepted metamodel specification exists under `docs/process/` yet.
+
 ```
-deesee/
+deesse/
 ├── README.md
 ├── LICENSE
 ├── CONTRIBUTING.md
@@ -514,14 +539,23 @@ decision_point:
   project_id: system-bootstrap
   status: pending
   required_products:
+    - installation-context
+    - administrator-account
+    - identity-configuration
+    - system-configuration
+    - process-baseline
     - installation-verification-report
   required_approvals:
     - system-owner
   blocking_tasks:
+    - capture-installation-context
     - configure-administrator
     - configure-identity
     - configure-system
+    - activate-process-baseline
     - verify-installation
+  produces:
+    - operational-approval
 ```
 
 ### Multi-Domain Artifacts
@@ -574,6 +608,8 @@ RETIRED
 
 ### Bootstrap States
 
+The following is a conceptual progression, not an implemented state machine:
+
 ```
 NOT_INITIALIZED
     │
@@ -592,24 +628,33 @@ VERIFICATION_PENDING
     ▼
 READY_FOR_APPROVAL
     │
-    ▼
-OPERATIONAL
+    ├── prerequisites missing or stale ──► remain pending / not evaluable
+    │
+    ├── evaluated and rejected ──────────► remediation and a new evaluation
+    │
+    └── evaluated and approved ──────────► OPERATIONAL
 ```
 
-The `OPERATIONAL` state may only be reached when all blocking tasks are complete and all required evidence has been validated.
+The `installation-ready` decision is not evaluable while any required product is missing, stale, or not available for assessment. That condition is pending, not an approval or rejection. Once evaluable, the `system-owner` role records an approved or rejected outcome with its rationale.
 
----
+A rejected outcome does not activate the system. After remediation, a new evaluation is recorded and linked to the prior decision; historical decision records are retained and never overwritten. The system may reach `OPERATIONAL` only after an approved decision and validation of all required evidence.
+
+These outcome descriptions define intended process semantics only. They do not introduce an implemented task-state model or runtime transition rules.
 
 ## Idempotency and Versioning
 
-Every automatically generated bootstrap resource requires a stable key:
+Every automatically generated bootstrap task requires a stable key. The key must be stable across retries for the same logical resource and profile version:
 
 ```
+system-bootstrap:capture-installation-context:v1
 system-bootstrap:configure-administrator:v1
 system-bootstrap:configure-identity:v1
 system-bootstrap:configure-system:v1
+system-bootstrap:activate-process-baseline:v1
 system-bootstrap:verify-installation:v1
 ```
+
+The decision record is a separate output of the `installation-ready` evaluation. Re-evaluation creates a new record linked to the prior decision; it must not overwrite the historical record.
 
 The bootstrap process must correctly handle:
 
@@ -639,7 +684,9 @@ At minimum, the system should provide:
 - Validation of security-relevant configuration
 - Prevention of operational activation when evidence is missing
 - Secure handling of secrets
-- Explicit approval by an accountable role
+- Explicit approval by the `system-owner` role at the `installation-ready` decision point
+- No operational activation while any of the six required products is missing, stale, or unvalidated, or while a mandatory verification check has failed
+- Rejected decisions retain their rationale and require remediation followed by a new evaluation
 
 **Secrets must not be stored in the repository, process profiles, or generated tasks.**
 
@@ -681,8 +728,9 @@ Verification takes place at several levels.
 - A user can sign in
 - A user can work on bootstrap tasks
 - Evidence can be attached
-- Approval can be granted
-- The system transitions to the operational state
+- The `system-owner` can record an authorized approved or rejected `installation-ready` decision
+- A rejected or not-yet-evaluable decision cannot activate the system
+- Only an approved decision allows transition to the operational state
 
 ---
 
@@ -690,7 +738,7 @@ Verification takes place at several levels.
 
 This repository is currently at the process-model and documentation foundation stage. The process concepts and target architecture are being defined, but the application runtime, database migrations, bootstrap kernel, process/task engines, Kubernetes deployment, and automated conformance checks are not yet implemented.
 
-The deployment, bootstrap, state, and verification descriptions elsewhere in this README express intended behavior and acceptance goals. Treat them as design material until corresponding code, tests, and operational evidence exist.
+The deployment, bootstrap, state, and verification descriptions elsewhere in this README express intended behavior and acceptance goals. Treat them as design material until corresponding code, tests, and operational evidence exist. The bootstrap activity definitions and decision-point semantics are documented design-stage baselines, not formal process-model acceptance or implemented runtime capability.
 
 ## Bootstrap Definition of Done
 
@@ -703,9 +751,11 @@ The bootstrap is complete when:
 - An administrator account has been configured
 - Identity and permissions have been verified
 - System configuration has been validated
-- The verification report exists
-- All blocking tasks are complete
-- The `installation-ready` decision point has been approved
+- The installation context, administrator account, identity configuration, system configuration, and process baseline products exist and are current
+- The verification report exists and confirms the required technical, security, and process checks
+- All six technical bootstrap tasks are complete
+- The `installation-ready` decision point has an approved decision recorded by the `system-owner` role
+- Any prior rejected decision remains in the decision history and is linked to the subsequent approved evaluation
 - The system status is `OPERATIONAL`
 - All relevant actions are recorded in the audit log
 
@@ -752,7 +802,7 @@ Each profile may define its own roles, products, activities, decision points, ev
 
 ### Phase 3: Process Engine
 
-- Process metamodel
+- Process metamodel *(proposed/unaccepted — [Issue #12](https://github.com/heiko-jakob/deesse/issues/12), [draft PR #52](https://github.com/heiko-jakob/deesse/pull/52))*
 - Role and responsibility management
 - Product definitions
 - Activity execution
@@ -800,10 +850,13 @@ No standard build, test, or Make targets are established yet. Until executable c
 | `master`       | Main stable branch; should ideally always contain deployable code | Permanent         |
 | `feature/*`    | Development of a new feature or user story           | Hours to a few days |
 | `bugfix/*`     | Fixing a normal bug during development               | Short-lived       |
+| `docs/*`       | Documentation, process, governance, or specification changes | Hours to a few days |
 | `release/*`    | Preparing a specific version (e.g. `release/2.4.0`)  | Days to weeks     |
 | `hotfix/*`     | Urgent fix for a production issue                    | Very short-lived  |
 | `develop`      | Optional integration branch when GitFlow is explicitly selected | Only while that strategy is active |
 | `maintenance/*`| Maintaining older supported versions                 | Long-term         |
+
+Historical merged pull requests that used `fix/*`, `vibe/*`, or unprefixed branch names are pre-convention legacy practice (history is not rewritten); all new branches must use the documented branch types above.
 
 ---
 

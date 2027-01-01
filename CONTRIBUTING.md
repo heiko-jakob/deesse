@@ -4,7 +4,7 @@ This guide is the authoritative source for common repository contribution rules.
 
 ## Rules
 
-1. **Every change requires an issue.** Do not start implementation work or create a change commit without a valid issue in this repository.
+1. **Every change requires an issue and successful proposal review before implementation.** For a valid issue, committing a **proposal-only artifact** is permitted as preparation/evidence so that review can bind to an immutable revision, **provided it passes the objective scope test**: the commit adds or updates only versioned proposal/evidence files under `docs/governance/` and touches no target file, source code, configuration, tests, templates, workflows, or implementation scaffolding. Such a commit is preparation/evidence only — it is **not** implementation and does **not** authorize implementation. Any commit outside that scope is an implementation commit. Do not start implementation work or create implementation commits without an exact, successfully reviewed solution proposal and separate explicit implementation authorization. The temporary Déesse-only bootstrap procedure is defined in [BOOTSTRAP-REVIEW-GATE.md](CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md). This gate applies only to work on Déesse itself, not work performed with Déesse for other Projects.
 2. **Maintain traceability.** Every contribution must reference its work item and link relevant requirements, products, verification evidence, and decisions back to it. Do not mark a work item complete merely because one staged contribution has been submitted. For this repository's GitHub pull requests, use `Refs #N` for an intermediate stage and reserve `Closes #N` for the contribution that completes all acceptance criteria. This syntax is a repository integration convention, not a general process requirement.
 3. **Treat process artifacts as project products.** For process-related changes, update the relevant product, activity, role, or decision-point documentation instead of relying on undocumented conventions.
 4. **Identify affected decision points.** Before requesting approval, check the required products and evidence for each affected decision point. Obtain the approval required by the documented decision point.
@@ -55,6 +55,17 @@ Use ordinary headings and links as the convention for now. Stable machine-readab
 
 ## Guidance precedence and conflicts
 
+### Current authority boundaries
+
+This table summarizes the currently documented state only. It does **not** grant, assign, or alter any process authority.
+
+| Authority type | Current holder / state | Scope and basis |
+|---|---|---|
+| Review recommendation | Assigned `Reviewer` contribution capacity | Evaluates work and recommends an outcome; **does not** authorize implementation, accept products, or approve decision points ([Reviewer guide](CONTRIBUTING/REVIEWER.md)). |
+| Bootstrap implementation authorization (Déesse itself) | `Heiko Jakob` (repository owner and maintainer) | Temporary bootstrap gate only ([BOOTSTRAP-REVIEW-GATE.md](CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md) §5); does **not** govern other Projects managed using Déesse. |
+| Formal product acceptance | `undefined` | Process-model gap tracked in Issues #12 and #64; review, PR merge, or issue closure is **not** formal product acceptance. |
+| Formal decision-point approval | `system-owner` role for `installation-ready` (unassigned in repository); all other decision points `undefined` | Only `installation-ready` has a documented responsible role ([Decision points](docs/process/decision-points.md)). |
+
 Apply the following sources according to their subject:
 
 1. **Déesse process documentation** governs formal process semantics, formal role responsibilities and authority, decision points, required products, and approvals.
@@ -102,15 +113,20 @@ For work-item instances such as tasks, risks, requirements, and baselines, the G
 
 The forms are a GitHub-specific intake aid for the repository workflow; they do not define or enforce the Déesse process model. Complete fields that apply to the work and explain non-applicability where it would otherwise be ambiguous. Do not invent role assignments, approval authority, product states, or decision criteria that are not defined by the applicable process documentation.
 
-### 2. Select the branch and prepare the change
+### 2. Propose, review, and authorize before implementation
 
-Use the branch types defined in the [README](README.md#the-branches). The branch names and rules below are Déesse's **repository-specific tailoring**; they are not branch names or mandatory Git rules prescribed by V-Modell XT.
+For work on Déesse itself, follow the [temporary bootstrap review gate](CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md) before creating implementation changes. The required sequence is: **valid issue → immutable proposal-only revision commit (preparation/evidence only, `docs/governance/` only) → review of that exact revision → separate explicit implementation authorization → implementation commits**. A proposal must be versioned and reviewable; the review record must identify the exact immutable revision, reviewers, independence assessment, findings, dispositions, and outcome. A successful review is not implementation authorization: a separate explicit authorization record from the owning authority is required. Material proposal changes create a new proposal revision requiring re-review and renewed authorization. No wording implies self-authorization or permits implementation before authorization. Do not infer approval or authority from issue labels, PR approvals, repository permissions, or automation. This temporary rule does not govern other Projects managed using Déesse.
+
+### 3. Select the branch and prepare the change
+
+This is workflow step 3 (after the proposal has passed review and implementation has been explicitly authorized). Use the branch types defined in the [README](README.md#the-branches). The branch names and rules below are Déesse's **repository-specific tailoring**; they are not branch names or mandatory Git rules prescribed by V-Modell XT.
 
 | Branch type | Purpose | Typical source | Integration / destination | Lifetime |
 |---|---|---|---|---|
 | `master` | Main stable line; should ideally contain deployable code | Initial repository line or accepted release integration | Receives approved release-ready changes; release tags identify delivered baselines | Permanent |
 | `feature/*` | New feature or user story | Active integration line (normally `develop`, or `master` if no `develop` exists) | Pull request to the same integration line after review and verification | Hours to a few days |
 | `bugfix/*` | Normal defect correction during development | The affected integration or supported release line | Pull request to the line from which it was created; backport/forward-port separately where required | Short-lived |
+| `docs/*` | Documentation, process, governance, or specification changes | Active integration line (normally `develop`, or `master` if no `develop` exists) | Pull request to the same integration line after review and verification | Hours to a few days |
 | `release/*` | Stabilisation and preparation of a specific version (e.g. `release/2.4.0`) | Integration line at the agreed feature/content freeze | Release verification and approval, then merge/tag the release baseline; propagate release fixes back to the integration line | Days to weeks |
 | `hotfix/*` | Urgent correction to an already released production version | The exact deployed release tag or its corresponding supported maintenance line | Expedited but recorded review and verification; merge into the affected production line and forward-port to active development lines | Very short-lived |
 | `develop` | Shared integration line for upcoming development (GitFlow) | Created from the repository's agreed initial integration point | Receives reviewed feature and development bug-fix changes; supplies release branches | Permanent while GitFlow is active |
@@ -135,6 +151,9 @@ Apply these rules to each branch type:
 5. **`hotfix/*`:** Branch from the exact production version that needs correction, not from the newest development head. Link the production impact and urgency to an issue. The process may be expedited, but it must still record the change, review, targeted verification, release decision, and propagation to other affected lines.
 6. **`develop`:** Use it only when this branch is part of the active project strategy. It is an integration line, not automatically a releasable baseline. Accept feature and development bug-fix branches through pull requests and verification. If the repository does not currently have `develop`, do not create or assume it implicitly; use the documented active integration line.
 7. **`maintenance/*`:** Keep each branch tied to a clearly identified supported release/version. Accept only changes applicable to that version, with issue traceability and verification against that line. Record whether a fix must also be propagated to newer supported lines.
+8. **`docs/*`:** Use for documentation, process, governance, or specification changes branched from the active integration line. Keep the branch focused and merge after review and applicable link/verification checks.
+
+Historical merged pull requests that used `fix/*`, `vibe/*`, or unprefixed branch names are pre-convention legacy practice (history is not rewritten); all new branches must use the documented branch types above.
 
 **Branch selection procedure**
 
@@ -145,7 +164,7 @@ Apply these rules to each branch type:
 5. Keep the change focused on the issue and make progress reviewable. If a change must reach multiple lines, track each backport/forward-port explicitly.
 6. Update the relevant product or design documentation before or alongside implementation when the change affects architecture, requirements, interfaces, or the process itself.
 
-### 3. Implement and verify
+### 4. Implement and verify
 
 1. Implement the agreed change and update all affected products.
 2. Verify the result against the issue's acceptance criteria and applicable requirements.
@@ -153,9 +172,9 @@ Apply these rules to each branch type:
 4. For bootstrap changes, verify repeated execution and document the result.
 5. If a decision point is affected, ensure its required products are complete and obtain the documented approval before treating that gate as passed.
 
-### 4. Review and deliver
+### 5. Review and deliver
 
-1. Open a pull request against the target branch selected in step 2. Apply Rule 2 above when referencing the work item: use `Refs #N` for an intermediate stage and `Closes #N` only when the contribution completes all acceptance criteria.
+1. Open a pull request against the target branch selected in the branch-selection procedure under workflow step 3. Apply Rule 2 above when referencing the work item: use `Refs #N` for an intermediate stage and `Closes #N` only when the contribution completes all acceptance criteria.
 2. Summarize the change, its rationale, affected products and decision points, and the verification performed.
 3. Complete the V-Modell XT alignment checklist in the pull-request template.
 4. Address review feedback and update the affected products and evidence.
@@ -173,7 +192,9 @@ The process documentation describes the repository's currently defined products 
 
 ## Local checks
 
-### Markdown links and local anchors
+### Available checks
+
+#### Markdown links and local anchors
 
 The documentation link check validates relative links and local anchors in all repository Markdown files, including Markdown files at the repository root and in subdirectories. It runs for every pull request targeting `master` and every push to `master`, so changes to non-Markdown link targets are covered as well. External HTTP(S) links are intentionally ignored so that the check does not depend on third-party network availability.
 
@@ -216,7 +237,9 @@ lychee --offline --include-fragments --no-progress --verbose "${markdown_files[@
 
 The check fails when a relative target or local anchor cannot be resolved, and also fails if no Markdown files are found. The `--offline` option keeps external website availability outside this quality gate. Keep the workflow's `LYCHEE_VERSION` and `LYCHEE_SHA256` values synchronized with the version and checksum in these instructions whenever upgrading lychee.
 
-The following Make targets are planned for Phase 1; they are not yet established as available checks:
+### Planned checks (not yet available)
+
+The following Make targets are planned for Phase 1; they **do not exist yet** and must not be reported as run or passed:
 
 ```bash
 make test
@@ -224,7 +247,7 @@ make test-bootstrap
 make test-process-conformance
 ```
 
-Until these targets are implemented, run the checks applicable to the changed files and describe the commands and results in the pull request.
+Until these targets are implemented, run only the available checks applicable to the changed files and explicitly state in the pull request or inspection record which relevant checks were not run or are not yet available and why.
 
 ## V-Modell XT references
 
