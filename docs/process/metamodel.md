@@ -499,7 +499,7 @@ The root README has the requirement "Housing must provide IP65 protection". It i
 | 1 | Which edition of the MOF specification does M3 refer to, and is the part called EMOF sufficient? | LV-1 | Before the first M3 release |
 | 2 | Are phases needed as a concept of their own? | ID-11, CF-1 | Later profiles |
 | 3 | Is the default in PR-4 for agents and services right for Déesse? | PR-4 | Owner decision, before acceptance |
-| 4 | Who formally accepts the metamodel, and at which decision point? | None | Before acceptance (recorded in Issue #12) |
+| 4 | Who formally accepts the metamodel, and at which decision point? | None | Set for this specification by the [temporary bootstrap acceptance rule](../../CONTRIBUTING/BOOTSTRAP-METAMODEL-ACCEPTANCE.md); no decision point |
 
 ### 12.1 Moved to other issues
 
@@ -544,7 +544,7 @@ Those decisions belong to later, separately scoped work. In particular, [Issue #
 [Issue #12](https://github.com/heiko-jakob/deesse/issues/12) records these gaps. This document does not fill them.
 
 1. No reusable activity for process-model design and development is defined.
-2. No authority and decision route for the formal acceptance of process-model specifications is defined.
+2. No authority and decision route for the formal acceptance of process-model specifications is defined in the process model. For this specification only, the [temporary bootstrap acceptance rule](../../CONTRIBUTING/BOOTSTRAP-METAMODEL-ACCEPTANCE.md) applies.
 3. The product catalogue does not include this product type.
 
 ## 16. Relationship to V-Modell XT
