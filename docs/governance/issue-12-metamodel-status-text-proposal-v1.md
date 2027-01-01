@@ -37,7 +37,7 @@ The acceptance applies to blob `08bdbe930c52a0992598de56c46b6735769ccceb71a96508
 8. The "Metamodel status" paragraph becomes:
 
 ```markdown
-**Metamodel status:** The [process metamodel](docs/process/metamodel.md) is accepted at the revision named in its status ([Issue #12](https://github.com/heiko-jakob/deesse/issues/12)). The files under `model/metamodel/` referenced below are not covered by that acceptance.
+**Metamodel status:** The [process metamodel](docs/process/metamodel.md) is accepted at the revision named in its status ([Issue #12](https://github.com/heiko-jakob/deesse/issues/12)). The `model/metamodel/` layout shown below does not exist yet and is not covered by that acceptance.
 ```
 
 9. The list entry becomes `- [Process metamodel](docs/process/metamodel.md) *(accepted at the revision named in its status)*`.
