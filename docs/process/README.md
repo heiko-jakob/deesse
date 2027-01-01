@@ -4,7 +4,7 @@ This directory defines Déesse's process concepts and repository-specific tailor
 
 ## Contents
 
-- [Metamodel proposal](metamodel.md) — proposed conceptual metamodel; under independent review and not yet accepted
+- [Process metamodel](metamodel.md) — conceptual metamodel; its status states the accepted revision
 - [Activities](activities.md) — Units of process work, including inputs, outputs, responsibilities, dependencies, and completion criteria
 - [Roles](roles.md) — Role definitions, project assignments, responsibilities, and approval authority
 - [Products](products.md) — Product types and examples
@@ -12,7 +12,7 @@ This directory defines Déesse's process concepts and repository-specific tailor
 
 ## How to read these documents
 
-These documents describe the intended process model and the conventions currently defined by the repository. The metamodel document is explicitly a proposal until reviewed and accepted. None of these documents implies that a process engine, task lifecycle, role-assignment service, evidence store, or automated approval mechanism has been implemented.
+These documents describe the intended process model and the conventions currently defined by the repository. The metamodel document states which revision of it is accepted. None of these documents implies that a process engine, task lifecycle, role-assignment service, evidence store, or automated approval mechanism has been implemented.
 
 The root [README](../../README.md) describes the product direction and bootstrap concept. [CONTRIBUTING](../../CONTRIBUTING.md) defines the repository's contribution workflow and its explicit tailoring of V-Modell XT concepts. Architecture decisions are recorded in the [architecture documentation](../architecture/README.md).
 
