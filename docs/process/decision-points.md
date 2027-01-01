@@ -194,7 +194,7 @@ M1b MUST explicitly state whether the finalizer may also be a designated voter i
 
 The finalizer may finalize only one of these outcomes:
 
-- `approved`: the configured threshold is met, no effective veto remains, all required prerequisites are evaluable, and the finalizer has valid authority.
+- `approved`: the configured threshold is met, no effective veto remains, all required prerequisites are evaluable, and the finalizer has valid authority. For a configuration whose tailoring differs from that of its predecessor, every `approve` vote that [TA-5](metamodel.md#82-tailoring-and-applicability) requires must also be effective.
 - `rejected`: an effective veto applies or the authorized decision-maker records a rejection within the declared authority.
 - `not-evaluable`: required evidence or authority is missing, stale (see [Products](products.md#evidence-for-the-verified-state)), invalid, or unverifiable. This is not an approval or rejection and MUST NOT be converted to one.
 
