@@ -55,7 +55,7 @@ The six activities ([activities.md](../process/activities.md)), the six prerequi
 | Condition key | Fields | Meaning |
 |---|---|---|
 | `product-state` | `product` (id), `states` (a non-empty set of product states) | the current revision of the product is in one of the listed states. No ordering of states is assumed. |
-| `evidence` | `requirement` (id from §9, for example `identity-configuration.review`) | every required item of that requirement is present, valid, and bound to the exact subject |
+| `evidence` | `requirement` (id from §9, for example `identity-configuration.review-second-opinion`) | every required item of that requirement is present, valid, and bound to the exact subject |
 | `criterion` | `criterion` (reference), `result: met` | the criterion result is `met` for the exact subject |
 | `activity-completed` | `activity` (id), `occurrence: 1` | the required execution of the activity is `completed` |
 | `earlier-decision` | `decision-point` (id), `outcome` | a finalized decision record with that outcome exists |
