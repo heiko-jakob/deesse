@@ -45,13 +45,13 @@ The candidate files contain the complete new text. They are proposal evidence an
 
 | Candidate in `issue-103-metamodel-1.0-candidate/` | Target | Blob |
 |---|---|---|
-| `metamodel.md` | `docs/process/metamodel.md` | `53f75e881c5916dc06c8ade14eb73a970a07f6c177b74d315e4ad42536d99eb5` |
+| `metamodel.md` | `docs/process/metamodel.md` | `5b9b2061c447c12c24c379f6c209cb901c8ac833bef198ee95424c43b5e0690f` |
 | `README.md` | `docs/process/README.md` | `1ce7c881308d2e3156f6073c0cce3714425b6cbe40def33888d108e587091b4a` |
 | `activities.md` | `docs/process/activities.md` | `8a06db7ed495d348893defd684fb547f947e5200e9b2c5e675f19e4161cca810` |
 | `products.md` | `docs/process/products.md` | `c28be8d532fb69726a23853f256f6e1b123a9f3321d4ac67f24769722a805a11` |
 | `decision-points.md` | `docs/process/decision-points.md` | `4126ba581d5bea6d091d7253de29117bf56e4e9386b1dfe280a0ebb070d95743` |
 | `m3.md` | `docs/process/m3.md` | `0a09c42f6725c227962b40f52988d6e5d8168835930a558de9975fb4da1e3606` |
-| `process-metamodel-1.0.md` | `docs/process/releases/process-metamodel-1.0.md` | `2d1c612d22c48635b8a6c292f4e220bd6c09b9fc5b5b93e68855b11423df6dae` |
+| `process-metamodel-1.0.md` | `docs/process/releases/process-metamodel-1.0.md` | `a0f401acfdf599a465840cad97b25b169a78eb9d7a69bf520591234a7a19c286` |
 | `releases-README.md` | `docs/process/releases/README.md` | `98255cc269357409f11155d715476d7c4e2c11749f284ad867765168ffd35ec0` |
 | `BOOTSTRAP-METAMODEL-ACCEPTANCE.md` | `CONTRIBUTING/BOOTSTRAP-METAMODEL-ACCEPTANCE.md` | `1dcdc4ae0a36cf912cac6bae7be602624d98b3be7298dc6a914107e9e54d2261` |
 
@@ -60,8 +60,8 @@ To see the changes, compare each candidate with its target at the baseline. For 
 Three lines outside these files also change. They are not part of the release:
 
 - `CONTRIBUTING.md`, row "Formal product acceptance": "Process metamodel specification" becomes "Process metamodel releases".
-- Root `README.md`, "Metamodel status": the first sentence becomes "[Metamodel releases](docs/process/releases/README.md) states which release of the [process metamodel](docs/process/metamodel.md) is accepted." In the second sentence, "is not covered by that acceptance" becomes "is not part of any release".
-- Root `README.md`, list of documents: "*(accepted at the revision named in its status)*" after the link to the process metamodel becomes "*([releases](docs/process/releases/README.md))*".
+- Root `README.md`, "Metamodel status": the first sentence becomes `[Metamodel releases](docs/process/releases/README.md) states which release of the [process metamodel](docs/process/metamodel.md) is accepted.` In the second sentence, "is not covered by that acceptance" becomes "is not part of any release".
+- Root `README.md`, list of documents: `*(accepted at the revision named in its status)*` after the link to the process metamodel becomes `*([releases](docs/process/releases/README.md))*`.
 
 ## 4. Steps after the reviews
 
@@ -113,4 +113,5 @@ Three counted reviews assessed v1: [Grok](https://github.com/heiko-jakob/deesse/
 | Mistral F6: wrong rule cited | Nit | Corrected to CF-11. |
 | Mistral F7: scope of "cannot be overruled" | Nit | Corrected. |
 | Mistral F8: a new commit makes a review outdated | Nit | The acceptance rule now covers the copy of unchanged files. |
+| Found by the author while correcting F-02: v1 permitted a recovery only if all needed approvers were gone, and only the lost project's own roles could prepare it for another project | Major | Corrected in CF-15 and the configuration lifecycle. The loss of one needed approver is enough, and a role of the system project can prepare the recovery. |
 | Grok F1: unavailability cannot be checked | Nit | No change requested. |

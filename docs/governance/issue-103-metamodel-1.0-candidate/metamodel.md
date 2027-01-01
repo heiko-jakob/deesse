@@ -327,8 +327,8 @@ The written syntax of conditions follows ID-12.
 
 | From | To | Guard | Who may trigger it |
 |---|---|---|---|
-| (new) | `proposed` | Composition has succeeded (CO-7) | Role named in the profile, the installer under CF-10, or the recovering person under CF-15 |
-| `proposed` | `effective` | The configuration is valid and its activation is approved (CF-5, CF-10 for the system project's first, CF-11 for another project's first, or CF-15 for a recovery). The step is atomic and follows CF-13. The previous revision becomes `superseded` in the same step. | Role named in the profile, the installer under CF-10, or the recovering person under CF-15 |
+| (new) | `proposed` | Composition has succeeded (CO-7) | Role named in the profile, the installer under CF-10, or for a recovery (CF-15) the recovering person or a human with a role that the CF-11 decision point of the system project names |
+| `proposed` | `effective` | The configuration is valid and its activation is approved (CF-5, CF-10 for the system project's first, CF-11 for another project's first, or CF-15 for a recovery). The step is atomic and follows CF-13. The previous revision becomes `superseded` in the same step. | Role named in the profile, the installer under CF-10, or for a recovery (CF-15) the recovering person or a human with a role that the CF-11 decision point of the system project names |
 | `proposed` | `withdrawn` | A reason is recorded | Role named in the profile |
 | `effective` | `superseded` | Only together with the activation of a successor | Same step |
 
