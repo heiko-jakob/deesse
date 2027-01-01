@@ -230,7 +230,7 @@ Independence is assessed per reviewer and MUST NOT be stored only as a ReviewRec
 
 A mapped standard tier MUST NOT upgrade a `second-opinion` or `self-review` classification to `independent`. Independence cannot be inferred from model count, account count, tool count, or agent/human distinction.
 
-A review campaign with multiple ReviewRecords MUST preserve each reviewer's classification. Campaign-level conclusions MUST state the aggregation rule and MUST NOT describe the campaign as independent if any review relied upon to satisfy an independent-review requirement is not independently qualified and disclosed. An owner-operated second opinion is evidence only and does not satisfy the independent-review requirement for High-risk work in section 4 of the [bootstrap review gate](../../CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md).
+A review campaign with multiple ReviewRecords MUST preserve each reviewer's classification. Campaign-level conclusions MUST state the aggregation rule and MUST NOT describe the campaign as independent if any review relied upon to satisfy an independent-review requirement is not independently qualified and disclosed. Whether a review counts toward the High-risk requirement of the [bootstrap review gate](../../CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md) is set by the [Déesse development profile](profiles/deesse.md). Counting a review does not change its independence classification. The profile's `REVIEW PASSED` is the outcome `passed`, and `CHANGES REQUESTED` is `changes-requested`.
 
 ### Findings and outcomes
 
@@ -240,7 +240,7 @@ The outcome vocabulary and its mapping to the [bootstrap review gate](../../CONT
 
 | ReviewRecord outcome | Meaning | Gate status (section 2) |
 |---|---|---|
-| `passed` | The exact subject revision meets the review criteria; no blocking finding remains unresolved. | May support `review-passed`, subject to the High-risk independent-review requirement and complete evidence under section 4 of the Gate. |
+| `passed` | The exact subject revision meets the review criteria; no blocking finding remains unresolved. | May support `review-passed`, subject to the review requirements of the Déesse development profile and complete evidence under section 4 of the Gate. |
 | `passed-with-conditions` | Review is otherwise positive but one or more explicit conditions remain. | Does **not** by itself satisfy `review-passed`. Conditions must be met or formally dispositioned by an authorized risk-accepting authority; a new immutable ReviewRecord must then record the resulting `passed` outcome for the exact revision. |
 | `changes-requested` | Correction or further evidence is required. | Maps to `changes-requested`; implementation remains blocked. |
 | `rejected` | The submission is not acceptable under the stated criteria or is invalid for the proposed purpose. | Maps to `changes-requested`; implementation remains blocked. |
