@@ -2,7 +2,7 @@
 
 **Work item:** [Issue #13](https://github.com/heiko-jakob/deesse/issues/13) — Create a versioned, machine-readable bootstrap process profile
 **Revision:** v9 (this file). Supersedes [v8](issue-13-bootstrap-profile-proposal-v8.md). Reviews of earlier versions do not apply to v9.
-**Status:** `solution-proposed`. Not reviewed. Not authorized. Not ready for review while decision P1 in section 2 is pending.
+**Status:** `solution-proposed`. Not reviewed. Not authorized. Not ready for review while decisions P1 and P2 in section 2 are pending.
 **Baseline:** `master` at commit `c23e0750d50c0368505e5e3ce53167b41c4f5d371ba6e1f963dc88343d189471`. All rules are cited from there.
 **Author:** Claude Opus 5.6 (model family Anthropic), Developer capacity, operated by the Owner. Versions 1 to 8 were written by Claude Haiku 5.5 (same family).
 **Risk:** High. The work decides roles, approval, acceptance, review requirements, and release, which are changes to governance authority ([gate](../../CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md), section 4).
@@ -28,7 +28,7 @@ The Owner has decided:
 | E3 | One seat for each decision point. A rejection blocks. The person who opens an evaluation may also finalize it. | 11 |
 | F | For someone who installs alone, with no agent and no other person, their own recorded review is enough. It is marked as not independent. | 7, 8 |
 
-## 2. Pending decision of the Owner
+## 2. Pending decisions of the Owner
 
 **P1 — Which metamodel release the profile names.** ID-8 requires exactly one M2 release, and ID-1 requires its namespace, identifier, version, and digest. The accepted metamodel states no version. Until the Owner decides, the version and the digest in section 4 are open.
 
@@ -37,7 +37,14 @@ The Owner has decided:
 | A number for the accepted revision now | That number | `git-blob-sha256:08bdbe930c52a0992598de56c46b6735769ccceb71a96508a87c861d9734f800` |
 | 1.0 after named fixes | `1.0` | The digest of the fixed and accepted release. This proposal is then checked against the changed rules. |
 
-The answer creates a new revision of this file. Reviews start on that revision.
+**P2 — Whether a serious review finding may be accepted instead of fixed.** The Owner has not decided this. Versions 6 to 8 assumed it. [products.md](../process/products.md#evidence-for-the-verified-state) lets a profile require that findings are "closed or formally dispositioned".
+
+| If the Owner decides | Effect on this proposal |
+|---|---|
+| Yes, `system-owner` may accept the risk with a recorded reason | The parts marked P2 stay as written. |
+| No | The decision point `finding-accepted`, the criterion `risk-described`, and the risk-accepting authority are removed. A Blocker or Major finding must be corrected, or recorded as `not-applicable` with the reason. A finding that is valid and cannot be corrected then blocks the installation. |
+
+The text below shows the "yes" form so that it can be assessed. The answers create a new revision of this file. Reviews start on that revision.
 
 ## 3. Files
 
@@ -147,7 +154,7 @@ criteria:
 
 | Role | Who can hold it | Responsibility and authority |
 |---|---|---|
-| `system-owner` | Exactly one human | Accountable for the system. Holds the one seat and is the opening, finalization, and cancellation authority in every decision point (section 11). Accepts products (section 9). Approves tailoring (TA-5). Proposes, withdraws, and activates configurations (section 13). May overrule the review outcome of a service or agent with a recorded reason (PR-4). Is the risk-accepting authority for review findings (section 8). |
+| `system-owner` | Exactly one human | Accountable for the system. Holds the one seat and is the opening, finalization, and cancellation authority in every decision point (section 11). Accepts products (section 9). Approves tailoring (TA-5). Proposes, withdraws, and activates configurations (section 13). May overrule the review outcome of a service or agent with a recorded reason (PR-4). Is the risk-accepting authority for review findings (section 8; **pending, P2**). |
 | `bootstrap-operator` | At least one human. Services and agents may hold it in addition. | Responsible for `capture-installation-context`, `configure-administrator`, `configure-system`, and `activate-process-baseline`. Approves and accepts nothing. |
 | `security-owner` | At least one human. Services and agents may hold it in addition. | Responsible for `configure-identity` and `verify-installation`. Approves and accepts nothing. |
 
@@ -199,7 +206,7 @@ To prepare a revision means to perform a task that contributes to it. A `second-
 - **Non-independent review.** The profile states explicitly that a review that is not independent is enough for these two products, as [products.md](../process/products.md#evidence-for-the-verified-state) requires.
 - **Role.** These reviews require no role. The review record says so and names the reviewer as a principal (PR-1, PR-3).
 - **Findings.** Blocker and Major findings must be closed or formally dispositioned. Minor and Nit findings are recorded.
-- **Accepting a finding.** A Blocker or Major finding can be `accepted-as-is` only through the decision point `finding-accepted` (section 11). This provides the decision record that [Findings and outcomes](../process/decision-points.md#findings-and-outcomes) requires. A new review record with the outcome `passed` follows.
+- **Accepting a finding (pending, P2).** A Blocker or Major finding can be `accepted-as-is` only through the decision point `finding-accepted` (section 11). This provides the decision record that [Findings and outcomes](../process/decision-points.md#findings-and-outcomes) requires. A new review record with the outcome `passed` follows.
 - **Overruling.** `system-owner` can overrule the outcome of a service or agent (PR-4). Because only a `passed` review record satisfies a review requirement, a new `passed` record from a principal who meets the minimum class is still needed.
 - **Recommendation.** For `identity-configuration`, an `independent` review is recommended as a later step. It is not required.
 
@@ -230,7 +237,7 @@ Every criterion is version `1.0`. For a statement with several parts, the record
 | `checks-passed` | `ProductRevision` | `rule` | The results in the report | Every technical, security, and process check listed for `verify-installation` has passed. A failed check gives `not-met`. A missing or not performed check gives `not-determined`. |
 | `product-acceptable` | `ProductRevision` | `judgement` | The revision and its passed reviews and verifications | The verified revision is suitable for this installation, and its open findings and limitations are acceptable. |
 | `configuration-valid` | `ProjectConfiguration` | `rule` | The new configuration revision, the profile, the effective configuration | (a) Every check of CF-6 passes. (b) CF-14 is satisfied. (c) The role assignments follow the profile that the revision resolves. (d) If the revision has no predecessor, it contains no tailoring records (CF-10, CF-11). |
-| `risk-described` | `ProductRevision` | `judgement` | The review record and the finding | The finding, the exact revision, the reason for accepting it, and the remaining risk are stated. |
+| `risk-described` (pending, P2) | `ProductRevision` | `judgement` | The review record and the finding | The finding, the exact revision, the reason for accepting it, and the remaining risk are stated. |
 
 The statements of the six completion criteria are copied word for word from the field "Completion criteria" in the [activity catalogue](../process/activities.md#bootstrap-activity-catalogue) at the baseline.
 
@@ -294,11 +301,11 @@ The identifiers, purposes, inputs, outputs, completion criteria, and dependencie
 | `installation-ready` | The current revisions of the six products | `all-of`: `product-state` with `requires: accepted` for the five products that need acceptance, `product-state` with `requires: verified` for all six, and `checks-passed` for `installation-verification-report` |
 | `configuration-approved` (CF-5) | The exact new configuration revision of the system project | `configuration-valid` of the subject |
 | `project-configuration-approved` (CF-11) | The exact first configuration revision of another project | `configuration-valid` of the subject |
-| `finding-accepted` | The exact product revision that the finding concerns | `risk-described` of the subject |
+| `finding-accepted` (**pending, P2**) | The exact product revision that the finding concerns | `risk-described` of the subject |
 
 `installation-ready` asks for `accepted` and for `verified`, because only the `verified` predicate also requires that the evidence is still valid. Both are satisfied by the same accepted revision. The required product states for DP-1 are `accepted` for the five products and `verified` for the report.
 
-`finding-accepted` is new in v9. Without it, the decision record that a formally accepted finding needs could not exist, because a decision record always concludes the evaluation of a decision point (metamodel, section 5).
+`finding-accepted` is new in v9 and depends on P2. If findings may be accepted, it is needed: without it, the decision record that a formally accepted finding needs could not exist, because a decision record always concludes the evaluation of a decision point (metamodel, section 5).
 
 All four use the same configuration:
 
@@ -383,7 +390,7 @@ P is the only human. Each row was checked for a second person and for a dead end
 | Situation | Way out for P alone |
 |---|---|
 | The agent fails for good | New configuration with `second-reviewer: none` (section 7) |
-| The agent reports a Blocker or Major finding | Correct it in a new revision, or accept it through `finding-accepted`, and repeat the review |
+| The agent reports a Blocker or Major finding | Correct it in a new revision, or accept it through `finding-accepted` (pending, P2), and repeat the review |
 | The agent's finding is wrong | Record it as `not-applicable` with the reason, and repeat the review. Another agent may do it. |
 | P and the only agent both prepared the product | A new revision that only one of them prepares, reviewed by the other |
 | A verification fails | New revision and new verification |
@@ -451,4 +458,4 @@ Found while writing v9 and not raised by a review: the missing roles for product
 
 ## 20. Revision identity
 
-Reviews bind to the path `docs/governance/issue-13-bootstrap-profile-proposal-v9.md` or, after P1, to the path of its successor, together with the Git blob and commit named in the review request on Issue #13. The file cannot contain its own hash ([gate](../../CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md), section 3).
+Reviews bind to the path `docs/governance/issue-13-bootstrap-profile-proposal-v9.md` or, after P1 and P2, to the path of its successor, together with the Git blob and commit named in the review request on Issue #13. The file cannot contain its own hash ([gate](../../CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md), section 3).
