@@ -73,7 +73,7 @@ Before creating implementation changes or implementation commits for work on Dé
 2. A review record explicitly records **REVIEW PASSED** for that exact revision, including reviewer actors, contribution capacities, operating relationships, independence assessment, scope, findings, and dispositions.
 3. A separate implementation-authorization record names the authorized decision-maker and authority basis, identifies the exact reviewed proposal revision and review record, and states accepted conditions and limitations.
 4. The work item has not materially changed since that authorization. If it has, stop and obtain re-review and renewed authorization.
-5. The risk classification and rationale are recorded. The Reviewer must assess or challenge the classification; the implementation-authorization authority confirms it. Disputed or undocumented classification defaults to high-risk. High-risk work requires appropriately qualified independent review; if unavailable, do not implement.
+5. The risk classification and rationale are recorded. The Reviewer must assess or challenge the classification; the implementation-authorization authority confirms it. Disputed or undocumented classification defaults to high-risk. High-risk work requires the reviews that the [Déesse development profile](../docs/process/profiles/deesse.md) sets out.
 
 A status label, PR approval, merge permission, or tool/account permission is not review evidence or implementation authorization. The bootstrap gate applies only to work on Déesse itself, not work performed with Déesse for another Project. Follow [BOOTSTRAP-REVIEW-GATE.md](BOOTSTRAP-REVIEW-GATE.md).
 

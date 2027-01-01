@@ -173,6 +173,7 @@ The written syntax of conditions follows ID-12.
   - Of several attempts at the same time, at most one succeeds. Every other attempt is rejected, changes no configuration, and is recorded with the principal, the revision, the time, and the reason.
   - Under CF-5 and CF-11, finalizing an evaluation with the outcome `approved` is part of this operation. If the activation cannot take place, no decision record with that outcome is created, and the evaluation stays `open`.
   - A rejected, not evaluable, cancelled, or failed approval leaves the target revision inactive. A project without an effective configuration then has no M0 record (CF-3).
+- **CF-14.** Every configuration MUST leave at least one human principal able to approve its successor. A configuration is invalid (CF-6) if its assigned human principals cannot satisfy the decision point for new configurations, including its voting rule and independence constraints. No permission for a service or agent and no independence constraint can remove this.
 
 *Note:* CF-12 cannot detect that all persistent data of an installation, including the record, was destroyed or replaced. Whoever can do that is inside the trust boundary of CF-10, and the result is a new installation with a new identity. The same applies to a restore from a backup taken before the first activation, if no later record is available.
 
@@ -187,7 +188,7 @@ The written syntax of conditions follows ID-12.
 - **PR-1.** Wherever a principal is named, the entry contains its identifier, its kind (`human`, `service`, or `agent`), and for a service or agent the accountable person or organization. A human is accountable for their own actions. For an agent, it also contains the model and version at the time of the action, or states that the version is not known. *Principal* means the same as *actor* in the repository's contribution rules.
 - **PR-2.** A `RoleAssignment` links one principal to one role definition version, with its scope, validity period, and basis of authority. A change creates a new configuration revision.
 - **PR-3.** Activity executions, tasks, product revisions, reviews, verifications, acceptances, votes, and decisions name the role assignment under which the principal acted. If no role was required, the record says so.
-- **PR-4.** A service or agent principal MUST NOT vote, open or finalize an evaluation, accept a product, or approve tailoring, unless the profile permits it for that exact function and names an accountable human.
+- **PR-4.** A service or agent principal MAY perform work, verification, and review where the profile permits it, and a review by it MAY satisfy a required review. Issuing a review outcome is not finalizing an evaluation. A service or agent principal MUST NOT vote, finalize an evaluation, accept a product, or approve tailoring, and no profile can permit it. It MAY open an evaluation only if the profile permits it and names an accountable human. A human named by the profile can overrule any review outcome of a service or agent, with a recorded reason. The absence or failure of a service or agent MUST NOT prevent a human from performing any function.
 - **PR-5.** An `IndependenceConstraint` names two duties, the required separation, and the role that may approve an exception. The separation is one of: different principals, different accountable persons, or different organizations.
 - **PR-6.** Two principals with the same accountable person are not independent of each other. This includes two agents operated by one person, and a person and their own agent.
 - **PR-7.** Process roles, technical permissions, and repository contribution capacities are different things. None of them creates another. Contribution capacities are not part of the metamodel.
@@ -498,7 +499,7 @@ The root README has the requirement "Housing must provide IP65 protection". It i
 |---|---|---|---|
 | 1 | Which edition of the MOF specification does M3 refer to, and is the part called EMOF sufficient? | LV-1 | Before the first M3 release |
 | 2 | Are phases needed as a concept of their own? | ID-11, CF-1 | Later profiles |
-| 3 | Is the default in PR-4 for agents and services right for Déesse? | PR-4 | Owner decision, before acceptance |
+| 3 | Is the default in PR-4 for agents and services right for Déesse? | PR-4 | Decided: PR-4 states the rule, and the [Déesse development profile](profiles/deesse.md) applies it |
 | 4 | Who formally accepts the metamodel, and at which decision point? | None | Set for this specification by the [temporary bootstrap acceptance rule](../../CONTRIBUTING/BOOTSTRAP-METAMODEL-ACCEPTANCE.md); no decision point |
 
 ### 12.1 Moved to other issues
