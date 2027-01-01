@@ -11,7 +11,9 @@
 
 LC-10 becomes:
 
-> - **LC-10.** A verification or review record is created when the assessment is finished. The progress of the assessment is the state of the task that performs it. A verification record has a result for each subject (EV-4). A review record has one outcome from [Review records](decision-points.md#review-records).
+```markdown
+- **LC-10.** A verification or review record is created when the assessment is finished. The progress of the assessment is the state of the task that performs it. A verification record has a result for each subject (EV-4). A review record has one outcome from [Review records](decision-points.md#review-records).
+```
 
 In `products.md`, the sentence "Rejection is an outcome of a ReviewRecord, VerificationRecord, AcceptanceRecord, or DecisionRecord." becomes:
 
@@ -21,7 +23,9 @@ In `products.md`, the sentence "Rejection is an outcome of a ReviewRecord, Verif
 
 The sentence beginning "An owner-operated second opinion is evidence only" becomes:
 
-> Whether a review counts toward the High-risk requirement of the [bootstrap review gate](../../CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md) is set by the [Déesse development profile](profiles/deesse.md). Counting a review does not change its independence classification. The profile's `REVIEW PASSED` is the outcome `passed`, and `CHANGES REQUESTED` is `changes-requested`.
+```markdown
+Whether a review counts toward the High-risk requirement of the [bootstrap review gate](../../CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md) is set by the [Déesse development profile](profiles/deesse.md). Counting a review does not change its independence classification. The profile's `REVIEW PASSED` is the outcome `passed`, and `CHANGES REQUESTED` is `changes-requested`.
+```
 
 In the `passed` row of the outcome table, "subject to the High-risk independent-review requirement and complete evidence under section 4 of the Gate" becomes "subject to the review requirements of the Déesse development profile and complete evidence under section 4 of the Gate".
 
