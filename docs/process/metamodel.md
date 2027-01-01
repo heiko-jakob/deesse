@@ -51,18 +51,45 @@ The model can reference externally or separately defined requirements, risks, so
 
 Terms such as *review*, *verification*, *acceptance*, and *approval* must not be used interchangeably. A review recommendation is not product acceptance; product acceptance is not automatically a decision-point approval.
 
-## 3. Conceptual layers
+## 3. Conceptual layers (MOF-style levels)
 
-The proposal separates four conceptual layers:
+The proposal organizes process concepts into four conceptual levels, following the usual MOF-style layering of meta-metamodel (M3), metamodel (M2), model (M1), and instances (M0). The levels are modeling conventions for this document. They are not a claim of formal MOF conformance or of any tool implementation.
 
-1. **Metamodel layer** — defines element kinds, attributes, relationship types, constraints, and lifecycle semantics.
-2. **Definition/profile layer** — contains reusable process definitions and versioned profile composition/tailoring rules.
-3. **Project configuration layer** — selects and resolves a profile baseline, assigns principals to roles, and records project-specific applicability and tailoring.
-4. **Execution and evidence layer** — records activity executions, tasks, product instances, verification, evidence, and decisions.
+| Level | Name | Content | Relation to the level below |
+|---|---|---|---|
+| **M3** | MOF foundation | Meta-constructs used to describe M2: *Class* (a named kind with attributes), *Property* (a typed attribute or reference), *Association* (a typed relationship between classes), *Generalization* (`specializes`), and *Instance* (`instantiates`). | Each M2 kind is a Class built from these constructs. |
+| **M2** | Process metamodel | The element kinds of this proposal: **Activity**, **Task**, **Product**, **Evidence**, **Verification**, **DecisionApproval**, together with supporting kinds **Role**, **Profile**, **DecisionPoint**, **Project**, **Principal**, **TailoringRecord**, **TraceLink**, and **MetamodelRelease**. Each kind has attributes, associations, constraints, and lifecycle semantics. | Each M1 element instantiates exactly one M2 kind. |
+| **M1** | Definitions and project configuration | Reusable definitions (activity, product, verification, and decision-point definitions; role definitions; versioned profiles) and project configuration (the resolved baseline, role assignments, tailoring records). Each M1 element is an instance of an M2 kind. | Each M0 element instantiates one M1 definition or configuration element. |
+| **M0** | Execution and evidence | Project occurrences: activity executions, task records, product instances, verification records, evidence records, and decision records. Each M0 element is an instance of an M2 kind and of the M1 definition it uses. | Leaf level; not defined further here. |
 
-These layers are conceptual boundaries, not a required software deployment architecture.
+### 3.1 Process element kinds (M2)
 
-### 3.1 Definition versus instance
+The following M2 kinds are distinct. A kind must not be used as a synonym for another:
+
+- **Activity**: a repeatable unit of process work.
+- **Task**: a bounded work item that records work performed under an activity execution.
+- **Product**: a managed result or artifact.
+- **Evidence**: a record supporting a claim about a subject. It is not proof of correctness.
+- **Verification**: an assessment against criteria that produces a result and evidence.
+- **DecisionApproval**: an attributable, authorized outcome recorded when a decision point is evaluated. It is distinct from the decision point itself (the gate definition), from verification, and from product acceptance. Product acceptance is not modeled as a separate M2 kind in this revision; its representation is open (Section 12, item 7).
+
+### 3.2 Relations between levels and kinds
+
+The proposal uses three relations. Each relation has one meaning, and no relation implies another:
+
+- **instantiates** relates an element to the kind or definition it is an occurrence of. It connects M1 to M2 (a definition instantiates a kind) and M0 to M1 (an execution instantiates a definition). It expresses that the element has the structure and constraints of its target.
+- **specializes** relates a more specific kind or definition to a more general one. It is generalization: every instance of the specific kind is also an instance of the general kind. It is used, for example, when a profile defines a product kind that specializes the generic Product kind. It does not mean that one level is refined by another.
+- **refines** relates a more detailed element to the less detailed element it elaborates, at the same kind. The refining element adds detail or constraints but does not change its kind. It is used, for example, when a profile activity definition refines a generic preparation activity. Refinement does not make the refining element a subtype.
+
+Relations are typed and attributable. Each relation must name its source and target, the profile or release that asserts it, and the version context in which it holds.
+
+### 3.3 Correspondence to the previous four layers
+
+The earlier four conceptual layers map onto the MOF levels as follows: the metamodel layer becomes M2 (with the meta-constructs in M3); the definition/profile layer and the project configuration layer become M1; the execution and evidence layer becomes M0.
+
+These levels are conceptual boundaries, not a required software deployment architecture.
+
+### 3.4 Definition versus instance
 
 A definition answers: *What is this process element, what does it require, and how is it related to other definitions?*
 
@@ -72,7 +99,7 @@ A project instance must retain references to the exact profile and definition ve
 
 ## 4. Candidate entities
 
-The following entities form the proposed core. Attributes are conceptual; names and serialization shapes are not yet prescribed.
+The following entities form the proposed core. Attributes are conceptual; names and serialization shapes are not yet prescribed. Each subsection below describes an M2 kind (Section 3.1) together with its M1 definition and M0 occurrence. Where a subsection names both a definition and a record, the definition is at M1 and the record is at M0. Records of the distinct kinds Activity, Task, Product, Evidence, Verification, and DecisionApproval are never merged into one another.
 
 ### 4.1 Metamodel release
 
@@ -318,6 +345,12 @@ The table describes conceptual cardinalities. Exact constraints, optionality, an
 | Decision record | evaluates | Decision-point instance/context | Exactly one evaluation context; may reference many required products and evidence records. |
 | Tailoring record | modifies | Profile element reference | One or more explicit operations, each with rationale and provenance. |
 | Trace link | connects | Two referenceable elements | Exactly one source and one target; relationship type is mandatory. |
+| M1 element (definition) | instantiates | M2 kind | Exactly one M2 kind per definition; a definition may not instantiate two kinds. |
+| M0 element (execution or record) | instantiates | M1 definition or configuration element | Exactly one definition version; the version must be recorded. |
+| Profile-specific kind or definition | specializes | Generic M2 kind or definition | Zero or more; the specialization must preserve all constraints of the general kind. |
+| Profile-specific definition | refines | Generic or base definition of the same kind | Zero or more; the refining element must not change the kind it refines. |
+
+The relations in the last four rows use the meanings defined in Section 3.2.
 
 ### 5.1 Relationship integrity
 
