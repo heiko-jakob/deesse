@@ -17,7 +17,7 @@ Only the named sections belong to the release. Other sections of these files, su
 
 | File in `docs/process/` | Normative sections | Digest of the file |
 |---|---|---|
-| `metamodel.md` | 3 to 8. Sections 1, 2, and 9 to 12 explain them. | `git-blob-sha256:5b9b2061c447c12c24c379f6c209cb901c8ac833bef198ee95424c43b5e0690f` |
+| `metamodel.md` | 3 to 8. Sections 1, 2, and 9 to 12 explain them. | `git-blob-sha256:aaf124d22d406eb4967b1e8d5e62a7cff99d8edf8a12de7bb29dbe91506fccd8` |
 | `README.md` | "Modelling levels" | `git-blob-sha256:1ce7c881308d2e3156f6073c0cce3714425b6cbe40def33888d108e587091b4a` |
 | `activities.md` | "Definitions, executions, and tasks" | `git-blob-sha256:8a06db7ed495d348893defd684fb547f947e5200e9b2c5e675f19e4161cca810` |
 | `products.md` | From "Product instances and revisions" to "Evidence for the verified state" | `git-blob-sha256:c28be8d532fb69726a23853f256f6e1b123a9f3321d4ac67f24769722a805a11` |
