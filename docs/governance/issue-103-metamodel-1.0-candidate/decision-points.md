@@ -260,11 +260,11 @@ No unresolved Blocker or Major finding may coexist with a `passed` outcome unles
 
 ### Overruling a review outcome
 
-PR-4 lets a human with the role that the profile names overrule the review outcome of a service or agent. The review outcome of a human cannot be overruled.
+PR-4 lets a human with the role that the profile names overrule the review outcome of a service or agent. Under PR-4, the review outcome of a human cannot be overruled.
 
 - An overrule is an immutable event that is linked to one ReviewRecord. It names the human, the role assignment, the time, the reason, and one of two effects. The ReviewRecord keeps its original outcome and its independence classification.
 - **Counts as passed:** the record satisfies the review requirement for which it was made, if it also meets the minimum classification and every other evidence rule. For each open Blocker and Major finding, the event MUST state why the finding is incorrect or does not apply. A correct finding cannot be set aside in this way. It is corrected, or it is `accepted-as-is` under the rules above.
-- **Does not count:** the record satisfies no review requirement. If it was already used as evidence, EV-6 applies.
+- **Does not count:** the record satisfies no review requirement. If it was already used as evidence, it is stale and EV-6 applies. A product revision that is already `verified` keeps its state, but it satisfies the `verified` predicate again only when new passing evidence is recorded.
 - A result that relies on an overrule MUST be described as such.
 - An overrule is not a verification, a product acceptance, or a decision-point approval.
 
@@ -284,4 +284,4 @@ A task marked complete does not by itself mean that its output product has been 
 
 ## Status and acceptance boundary
 
-These are documented design-stage semantics, not an implemented runtime decision engine or state machine. The repository has not yet established a formal process-role/decision-point route for accepting the process model. A positive contribution review, issue closure, or GitHub merge is not by itself formal Déesse process-model acceptance. Draft PR #52's proposed metamodel and outcome vocabulary remain unaccepted; this document does not rely on them.
+These are documented design-stage semantics, not an implemented runtime decision engine or state machine. Only the sections that the release record names belong to a release of the process metamodel. [Metamodel releases](releases/README.md) states which release is accepted and under which rule. A positive contribution review, issue closure, or GitHub merge is not by itself formal Déesse process-model acceptance.

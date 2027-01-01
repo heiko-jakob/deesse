@@ -18,7 +18,7 @@ The authority cannot be delegated. An agent or service cannot exercise it. An ag
 
 All of these apply to one exact release, named by the commit and the Git blobs of its release record and of its M3 release. The blobs in the release record fix the remaining content:
 
-1. The reviews that the [Déesse development profile](../docs/process/profiles/deesse.md) requires for High risk are recorded for that content.
+1. The reviews that the [Déesse development profile](../docs/process/profiles/deesse.md) requires for High risk are recorded for that content. A review of a proposal counts here if the accepted files have exactly the blobs that it assessed. A later commit that only copies these files does not make it outdated.
 2. No Blocker or Major finding is open. Each open Minor finding is listed with its disposition.
 3. Each acceptance criterion of the issue under which the release is prepared is assessed as met or not met, with evidence. All are met.
 4. Each open design decision in the specification is listed, with whether it blocks acceptance. A decision that the specification requires before acceptance is recorded first.

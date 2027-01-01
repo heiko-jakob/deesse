@@ -114,7 +114,7 @@ The outcome is exactly one of:
 
 Both outcomes can be recorded only for a revision that is `verified`. A refusal does not create a rework revision by itself. The responsible role decides whether to start rework ([Creation of revisions](#product-instances-and-revisions)) or to withdraw the revision. A refused revision can later be accepted only through a new AcceptanceRecord that refers to the refusal and states what changed in the evidence, criteria, or circumstances. If its content must change, a new revision is required. AcceptanceRecords are never edited or deleted.
 
-M1b MUST name the acceptance authority for every product type that requires separate acceptance. Without one, no revision of that type can become `accepted`. No such authority is currently defined for Déesse itself. This gap is tracked in [Issue #12](https://github.com/heiko-jakob/deesse/issues/12).
+M1b MUST name the acceptance authority for every product type that requires separate acceptance. Without one, no revision of that type can become `accepted`.
 
 ## Evidence for the verified state
 
@@ -138,6 +138,7 @@ Evidence is **stale** if at least one of the following holds:
 - A later assessment of the same subject and criteria has failed, or has invalidated it.
 - A validity period declared in M1b has expired.
 - A recorded defect invalidates its result.
+- It is a ReviewRecord that was overruled as not counting.
 
 A ReviewRecord is assessment evidence, not a VerificationRecord; a VerificationRecord is not a ReviewRecord. M1b MUST explicitly state which of these evidence types is required. “Review(s) and/or verification(s)” without a declared, non-empty requirement set is not a valid rule.
 
