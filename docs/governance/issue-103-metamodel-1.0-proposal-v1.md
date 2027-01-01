@@ -4,9 +4,10 @@
 **Revision:** v1 (this file, together with the candidate files in section 3)
 **Status:** `solution-proposed`. Not reviewed. Not authorized.
 **Baseline:** `master` at commit `c23e0750d50c0368505e5e3ce53167b41c4f5d371ba6e1f963dc88343d189471`
-**Author:** Claude Opus 5.6 (model family Anthropic), Developer capacity, operated by the Owner. Most of the changed documents were also written by Anthropic models.
+**Author:** Claude Opus 5.6 (model family Anthropic), Developer capacity, operated by the Owner.
+**Authoring families:** Anthropic and OpenAI. This proposal and its changes were written by an Anthropic model. The release as a whole also contains text from the first metamodel draft, which ChatGPT (OpenAI) wrote ([PR #52](https://github.com/heiko-jakob/deesse/pull/52)). The reviews are also meant to cover the accepted content, so both families count as authors, as in the acceptance under Issue #12. The normative sections of the other four files come from Anthropic models only, according to the commit history. Older parts of those files, such as the bootstrap catalogues, have no recorded model family. They do not belong to the release and are not changed here.
 **Risk:** High. The change affects who may approve configurations, what overrules a review, and what the acceptance rule covers ([gate](../../CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md), section 4).
-**Reviews needed:** three counted AI reviews from three model families other than Anthropic ([Déesse development profile](../process/profiles/deesse.md), points 1 to 4).
+**Reviews needed:** three counted AI reviews from three model families other than Anthropic and OpenAI ([Déesse development profile](../process/profiles/deesse.md), points 1 to 4).
 
 ## 1. Goal
 
@@ -25,7 +26,7 @@ The metamodel accepted under Issue #12 has no version and cannot be named comple
 
 PR-4 also changes from "a human named by the profile" to "a human who holds the role that the profile names", because a profile names roles and no persons (LV-5).
 
-**G6 is a choice of the Owner.** The Owner answers it before the review is requested. The candidate files contain the recovery rule. If the Owner refuses it, a new revision states instead that no recovery exists.
+**G6 was a choice of the Owner.** On 2027-01-01, the Owner chose to allow a limited recovery instead of stating that none exists.
 
 Everything else in the rules is unchanged. The version is 1.0 because no earlier version exists. ID-7 therefore does not apply to these changes.
 
