@@ -42,18 +42,18 @@ The model can reference externally or separately defined requirements, risks, so
 | Role assignment | A project- and scope-specific assignment of a principal to a formal role. |
 | Product | A managed result or artifact that is defined by a product type and instantiated in a project. |
 | Evidence | A record that identifies and supports a claim about a subject, activity, product, requirement, verification, or decision. Evidence is not automatically proof of correctness. |
-| Verification | The execution of defined checks against criteria, with a result |
+| Verification | The execution of defined checks against criteria, with a result. |
 | Decision point | A defined quality gate with applicability, required conditions, required products/evidence, and authorized decision responsibilities. |
 | Decision record | The finalized, attributable record of one evaluation and its outcome. |
 | Tailoring | A justified, traceable change to the resolved profile of one project (TA-1). |
-| Principal | A human, service, or agent that acts in a project |
+| Principal | A human, service, or agent that acts in a project. |
 | Trace link | A typed, attributable relationship between model elements, project instances, requirements, evidence, and decisions. |
 | Review | The assessment of one exact revision by one reviewer. It gives a recommendation. |
-| Acceptance | The formal decision of an authorized role that one exact product revision meets its acceptance criteria |
-| Approval | A finalized decision record with the outcome `approved` at a decision point |
-| Project configuration | The immutable record of all rules that apply to a project |
-| Product baseline | A controlled set of exact product revisions |
-| Evaluation | One cycle of a decision point, from opening to finalization or cancellation |
+| Acceptance | The formal decision of an authorized role that one exact product revision meets its acceptance criteria. |
+| Approval | A finalized decision record with the outcome `approved` at a decision point. |
+| Project configuration | The immutable record of all rules that apply to a project. |
+| Product baseline | A controlled set of exact product revisions. |
+| Evaluation | One cycle of a decision point, from opening to finalization or cancellation. |
 
 Terms such as *review*, *verification*, *acceptance*, and *approval* must not be used interchangeably. A review recommendation is not product acceptance; product acceptance is not automatically a decision-point approval.
 
@@ -137,7 +137,7 @@ The written syntax of conditions follows ID-12.
 
 ### 4.2 Project and project configuration
 
-- **CF-1.** A `Project` has a stable identifier, name, purpose, context attributes, and a lifecycle status. Context attributes describe the project, for example its kind or strategy. They have an effect only where a condition refers to them.
+- **CF-1.** A `Project` has a stable identifier, name, purpose, and context attributes. Context attributes describe the project, for example its kind or strategy. They have an effect only where a condition refers to them. This version of the metamodel defines no project lifecycle. Whether a project can have M0 records follows from CF-3.
 - **CF-2.** A `ProjectConfiguration` is the immutable record of the rules that apply to a project. This list is its complete content:
   - the project, the configuration revision, and the content digest
   - exactly one resolved profile release, with its exact M2 and M3 releases
@@ -167,7 +167,7 @@ The written syntax of conditions follows ID-12.
   - A service or agent MUST NOT hold this authority, and PR-4 cannot grant it.
 
   The installer is recorded by name, as a principal (PR-1), with the time, the exact configuration revision, and any self-assignment, in the activation event of that revision (LC-4).
-- **CF-11.** The first configuration of any other project is approved by a decision record of the system project. The profile of the system project MUST define a decision point for this purpose and name its role seats. It names roles and never principals. The principals come from the role assignments in the system project's effective configuration. The decision record names the new configuration revision as its subject and pins the system project's configuration. Independence constraints apply as to any decision. Without such a decision point, no other project can be activated.
+- **CF-11.** The first configuration of any other project is approved by a decision record of the system project. The profile of the system project MUST define a decision point for this purpose and name its role seats. It names roles and never principals. The principals come from the role assignments in the system project's effective configuration. The decision record names the new configuration revision as its subject and pins the system project's configuration. Independence constraints apply as to any decision. Without such a decision point, no other project can be activated. The configuration that it approves contains no tailoring records. Tailoring needs a later revision under CF-5.
 - **CF-12.** Every installation has one **installation record**. It contains the installation identity and the state `unconfigured` or `configured`, is protected against undetected change, and is kept outside any configuration, as release metadata (LC-4). It is created only once, when the persistent data of the installation is first set up from empty. The state changes only from `unconfigured` to `configured`, in the first activation (CF-13). A backup MUST contain the record, and a restore MUST NOT change the state from `configured` to `unconfigured`. If the record is missing while project data exists, cannot be read, fails its integrity check, or contradicts the stored configurations, its state is `not-determined`, and no configuration can be activated (CR-5). An installation has at most one system project.
 - **CF-13.** Every activation of a configuration is one atomic operation: all of its parts take effect, or none. It checks that the revision is still `proposed` and valid, and that the revision it succeeds is the one that is `effective` now, or that there is none. It then records the approval, makes this revision `effective`, supersedes the predecessor, and applies the effects recorded under CF-7 and CF-8. The first activation of an installation also requires the state `unconfigured` and sets it to `configured`.
   - Of several attempts at the same time, at most one succeeds. Every other attempt is rejected, changes no configuration, and is recorded with the principal, the revision, the time, and the reason.
@@ -213,7 +213,7 @@ The written syntax of conditions follows ID-12.
 
 **Decision points**
 
-- **DP-1.** A `DecisionPointDefinition` contains its conditions, the required state of each required product definition, the role seats, and the voting rule. It names definitions and never project records.
+- **DP-1.** A `DecisionPointDefinition` contains its conditions, the required state of each required product definition, the required evidence types, the role seats, and the voting rule. It has at least one condition, required product definition, or required evidence type. It names definitions and never project records.
 - **DP-2.** A `DecisionPointEvaluation` is one evaluation cycle in one project. At opening, it selects its exact subjects and evidence and records them.
 - **DP-3.** A `Vote` is the contribution of one role seat. Each vote is a separate record. **Approval** means a finalized decision record with the outcome `approved`.
 - **DP-4.** The pending state of a decision point in a project is derived and not stored: a decision point is pending while no finalized evaluation with the outcome `approved` or `rejected` exists, or while a new evaluation is required under CF-8.
@@ -254,7 +254,7 @@ The written syntax of conditions follows ID-12.
 | Activity definition | requires | Product definition | 0..* | 0..* |
 | Activity definition | produces | Product definition | 1..* | 0..* |
 | Decision-point definition | role seat | Role definition | 1..* | 0..* |
-| Decision-point definition | requires | Product definition with state, evidence type, or other condition | 1..* | 0..* |
+| Decision-point definition | requires | Product definition with a required state, or evidence type | 0..* | 0..* |
 | Project | has | Project configuration | 0..*; at most one effective | 1 |
 | Project configuration | resolves | Profile release | 1 | 0..* |
 | Project configuration | contains | Role assignment | 0..* | 1..* |
@@ -275,6 +275,7 @@ The written syntax of conditions follows ID-12.
 | Verification record | instantiates | Verification definition version | 1 | 0..* |
 | Verification record | assesses | Exact subject | 1..*, with a result for each | 0..* |
 | Verification record | uses | Evidence record | 1..* | 0..* |
+| Review record | instantiates | Review definition version | 0..1; 1 if the configuration requires the review | 0..* |
 | Review record | assesses | Exact subject revision | 1 | 0..* |
 | Evidence record | supports | Exact subject | 1..* | 0..* |
 | Acceptance record | concerns | Product revision | 1 | 0..* |
@@ -339,7 +340,7 @@ The written syntax of conditions follows ID-12.
 
 **Assessments and decisions**
 
-- **LC-10.** A verification or review record is created when the assessment is finished. The progress of the assessment is the state of the task that performs it. The record itself has only an outcome (EV-4).
+- **LC-10.** A verification or review record is created when the assessment is finished. The progress of the assessment is the state of the task that performs it. A verification record has a result for each subject (EV-4). A review record has one outcome from [Review records](decision-points.md#review-records).
 - **LC-11.** A decision-point evaluation has these transitions. The cycle rules are those in [Approval by several roles](decision-points.md#approval-by-several-roles).
 
 | From | To | Guard | Who may trigger it |
@@ -410,7 +411,7 @@ The written syntax of conditions follows ID-12.
 |---|---|---|
 | `include` | The exact version exists and may be used (LC-7) | The element becomes part of the result |
 | `exclude` | The element is not `mandatory`. Every reference to it is resolved in the same step. | The element is removed, and the exclusion stays recorded |
-| `adapt` | The element is not `mandatory`, or the change only strengthens it (CO-6) | The named attributes change, and the identifier is kept |
+| `adapt` | The element is not `mandatory`, or the change only strengthens it (CO-6) | The named attributes or declared relationships change, and the identifier is kept |
 | `replace` | The element is not `mandatory`. The new element has the same class. | All references point to the new element |
 
 - **CO-4.** An operation MUST record its reason, source, and author. This applies to profiles and to project tailoring. The result keeps the origin of every element and operation.
@@ -424,7 +425,7 @@ The written syntax of conditions follows ID-12.
 | Obligation | One profile sets `mandatory` and another sets a weaker obligation | None needed. `mandatory` applies. |
 | Mandatory rule | An operation would exclude, replace, or weaken a `mandatory` element | None. Composition fails. |
 | Reference | An element refers to something that is not included | Include it, or change the reference |
-| Cycle | Activities depend on each other in a circle | Remove a dependency |
+| Cycle | Activities depend on each other in a circle | Remove a dependency with an `adapt` operation. If CO-3 does not permit it, composition fails (CO-7). |
 | Language | The profiles use different M2 releases without a declaration that they are compatible | None. Composition fails. |
 
 The row "Mandatory rule" takes precedence over every other row. No recorded resolution can remove, skip, or override such a conflict, and a resolution of another conflict MUST NOT weaken a `mandatory` element.
@@ -439,7 +440,7 @@ The row "Mandatory rule" takes precedence over every other row. No recorded reso
 - **TA-2.** Tailoring MUST NOT exclude, replace, or weaken a `mandatory` element, whether or not this is documented.
 - **TA-3.** Tailoring MUST NOT grant authority that the profile does not define.
 - **TA-4.** If an excluded element is used elsewhere, for example as a required product of a decision point, the same tailoring record MUST resolve that use.
-- **TA-5.** The profile MUST name the role that approves tailoring. This role has a seat in the decision point for new configurations. Tailoring takes effect only through a new configuration (CF-5).
+- **TA-5.** The profile MUST name the role that approves tailoring. This role has a seat in the decision point for new configurations. Tailoring takes effect only through a new configuration (CF-5). A configuration whose tailoring differs from that of its predecessor, because a tailoring record or operation is added, changed, or left out, needs the approval of the role that approves tailoring. The evaluation for it can be finalized with the outcome `approved` only if the seat of that role has an effective `approve` vote, whatever the voting rule is. If the profile of the new configuration names different roles for different scopes, each role whose scope is affected MUST approve.
 - **TA-6.** An `ApplicabilityDetermination` records, for one definition with an applicability condition, whether it applies to the project, with the inputs and the reason. Leaving out an applicable element is tailoring and not a determination.
 - **TA-7.** An activity execution exists only for an applicable activity. If a decision point does not apply, no evaluation is opened. "Not applicable" is not a decision outcome.
 
@@ -480,7 +481,7 @@ The examples are informative. They use assumed values where the bootstrap profil
 
 **Repeated start:** the bootstrap runs again after step 4. The same inputs give the same identities (ID-10), so the existing execution, task, and product instance are found. Nothing is created twice.
 
-**What this settles:** `operational-approval` is a decision record and the result of the evaluation. It is not one of the required products, so there is no circular requirement. The documents on `master` already say this, but [Products](products.md) still lists it as a product type. Changing that is a follow-up.
+**What this settles:** `operational-approval` is a decision record and the result of the evaluation. It is not one of the required products, so there is no circular requirement. The documents on `master` already say this.
 
 ### 11.2 One test for two engineering domains
 
@@ -499,8 +500,7 @@ The root README has the requirement "Housing must provide IP65 protection". It i
 |---|---|---|---|
 | 1 | Which edition of the MOF specification does M3 refer to, and is the part called EMOF sufficient? | LV-1 | Before the first M3 release |
 | 2 | Are phases needed as a concept of their own? | ID-11, CF-1 | Later profiles |
-| 3 | Is the default in PR-4 for agents and services right for Déesse? | PR-4 | Decided: PR-4 states the rule, and the [Déesse development profile](profiles/deesse.md) applies it |
-| 4 | Who formally accepts the metamodel, and at which decision point? | None | Set for this specification by the [temporary bootstrap acceptance rule](../../CONTRIBUTING/BOOTSTRAP-METAMODEL-ACCEPTANCE.md); no decision point |
+| 5 | Does a project need its own lifecycle? | CF-1, LC-1 | Before a profile uses project states |
 
 ### 12.1 Moved to other issues
 
@@ -508,6 +508,13 @@ The root README has the requirement "Housing must provide IP65 protection". It i
 |---|---|---|
 | Written syntax of identifiers, references, and conditions | Issues #13 and #14 | ID-12 |
 | Release authority for definitions that Déesse publishes | Issue #13 | Decided before the first profile version becomes `active` |
+
+### 12.2 Decided
+
+| No. | Question | Affected rules | Decision |
+|---|---|---|---|
+| 3 | Is the default in PR-4 for agents and services right for Déesse? | PR-4 | Decided: PR-4 states the rule, and the [Déesse development profile](profiles/deesse.md) applies it |
+| 4 | Who formally accepts the metamodel, and at which decision point? | None | Set for this specification by the [temporary bootstrap acceptance rule](../../CONTRIBUTING/BOOTSTRAP-METAMODEL-ACCEPTANCE.md); no decision point |
 
 ## 13. Review criteria and expected outcome
 

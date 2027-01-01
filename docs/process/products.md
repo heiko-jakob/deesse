@@ -12,7 +12,6 @@ A product is a result or artifact that must reach a defined state before it can 
 | system-configuration | configuration | System parameters, persistence, and required service configuration | Bootstrap |
 | process-baseline | process-baseline | Versioned and activated process profile baseline | Bootstrap |
 | installation-verification-report | verification-evidence | Results of technical, security, and process-readiness checks against the five configuration/baseline prerequisite products | Bootstrap |
-| operational-approval | decision-record | Authorized approved or rejected outcome of the installation-ready decision point, with rationale and evidence/baseline references | Bootstrap |
 | requirement | requirement | Stakeholder or system requirement | Regular project |
 | architecture | architecture | Architecture description | Regular project |
 
@@ -58,7 +57,7 @@ The canonical M2 state vocabulary is:
 - `superseded`: the revision has been replaced by a later revision; it remains retained and traceable.
 - `withdrawn`: the revision has been cancelled or declared non-applicable through an authorized, recorded decision; it remains retained and traceable.
 
-`rejected` is not a ProductRevision state. Rejection is an outcome of a ReviewRecord, VerificationRecord, AcceptanceRecord, or DecisionRecord.
+`rejected` is not a ProductRevision state. A rejection is recorded by the record that judged the revision: a ReviewRecord (`changes-requested` or `rejected`), a VerificationRecord (`failed`), an AcceptanceRecord (`refused`), or a DecisionRecord (`rejected`).
 
 Eligibility MUST be evaluated with these predicates and not with an assumed ordering of states:
 
