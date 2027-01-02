@@ -144,4 +144,4 @@ A ReviewRecord is assessment evidence, not a VerificationRecord; a VerificationR
 
 ## Gaps for the bootstrap products
 
-The `bootstrap-minimal` example does not yet declare evidence requirements, review independence, or whether separate acceptance is required for its products. Until a profile declares them, no bootstrap product can be reported as `verified` under these rules. The gap must be closed in the profile work ([Issue #13](https://github.com/heiko-jakob/deesse/issues/13)). This document does not choose values.
+The profile [`bootstrap-minimal` 1.0](profiles/bootstrap-minimal/1.0/README.md) declares the required evidence, the minimum review class, and whether separate acceptance is required for each of the six bootstrap products. This closes the gap that this section described before ([Issue #13](https://github.com/heiko-jakob/deesse/issues/13)). A project can use these declarations once that version is active, which its `release.yaml` states.

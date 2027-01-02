@@ -1,0 +1,226 @@
+namespace: deesse.process-profiles
+id: bootstrap-minimal
+version: "1.0"
+digest: sha256:54191cefeef7751edada27da3a8835d8137150a0f08b36f646607eab715fd076
+events:
+  - to: draft
+    elements:
+      - kind: ProcessProfile
+        definition: {namespace: deesse.process-profiles, id: bootstrap-minimal, version: "1.0", digest: 'sha256:54191cefeef7751edada27da3a8835d8137150a0f08b36f646607eab715fd076'}
+      - kind: RoleDefinition
+        definition: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      - kind: RoleDefinition
+        definition: {namespace: deesse.process-profiles, id: bootstrap-operator, version: "1.0", digest: 'sha256:c758397064cc216e727f250456caa2714637bd01fef7f0fe99725884a1d81bc4'}
+      - kind: RoleDefinition
+        definition: {namespace: deesse.process-profiles, id: security-owner, version: "1.0", digest: 'sha256:947cf4f1829a57ee3853ad36009dc5f5755ae04f071a434e510a939f3f3bdd84'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: target-identified, version: "1.0", digest: 'sha256:f02fab881a85eedbb583a7e940ad5d76f5a621e3c9f7b1992f3c683819c75b59'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: context-completed, version: "1.0", digest: 'sha256:5b5fcf83f1a8533c79818e3c4c75e224edf1860cfaaab8fae01be43648b2df56'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: administrator-completed, version: "1.0", digest: 'sha256:9d32116c8adb73379c17891eebaef8f19fb0f212470f6880fc9c13dfc458e38a'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: identity-completed, version: "1.0", digest: 'sha256:c5c4f33b95a7b4840781e87a6276a1548d143c884713c2a3ad54ef145f8e7ed8'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: system-completed, version: "1.0", digest: 'sha256:7df3ce6ec8b973ea2270d6d8cce4bb88395fc60fd48e5e7e40d8fd9feff57cc0'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: baseline-completed, version: "1.0", digest: 'sha256:e6b4e004ee16e352e6ae228d138cbf12e12918a80169846991062b41af609927'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: report-completed, version: "1.0", digest: 'sha256:59d78ba4573c738559b8e8a552e61f64c649f18094698325db1812c807c7f189'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: context-reviewed, version: "1.0", digest: 'sha256:2aac8845439a2baf693e9dd23fda3c3fc243e2af78fc5a8acd0b95289c0caa74'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: identity-reviewed, version: "1.0", digest: 'sha256:17a30dce5151f43f13d5a91bcea3802119d2b1c53ba7128d89d2289d7ff46e5d'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: administrator-verified, version: "1.0", digest: 'sha256:0e7c457dc4e0f0377f86f459484a8af3e1d654c5100437928f2053b4e74e6c55'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: identity-verified, version: "1.0", digest: 'sha256:1a5a3f6c6f7fd4501a92fcb658a2b04562cce4749d268c4299fa3216880e8b57'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: system-verified, version: "1.0", digest: 'sha256:202e5c039cd4d50e0520f3ae2cb10702591a151461e5b558ac45e5ea8d1d3db7'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: baseline-verified, version: "1.0", digest: 'sha256:e29dc16a7e1f6b8decc52c8c6e0eae2a77088aa3d5bb8a483dcfc7005a868269'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: report-verified, version: "1.0", digest: 'sha256:8c6ba21bafd6f504b1977b4471497bbda1c7a3d360547f1e17b05b63b32200cb'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: checks-passed, version: "1.0", digest: 'sha256:e4d56fb60332b5b824e080492ee4b7f7b3039f07486e151cc95c48169fd075a2'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: product-acceptable, version: "1.0", digest: 'sha256:7b4917b670f962498c263c1ec01e9d93f1368923a65c272e084e7ed4252e2ed0'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: configuration-valid, version: "1.0", digest: 'sha256:9f837541ff0d28a2e95b15a7f4246b294f2c30e3c95c2d0efd12a118ff7fcf86'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: risk-described, version: "1.0", digest: 'sha256:d6e609e22c09810f9729d227bd6633d1dab4be81566726df43a78c7bed92fe2c'}
+      - kind: LifecycleDefinition
+        definition: {namespace: deesse.process-profiles, id: operator-product, version: "1.0", digest: 'sha256:47036d1ebebcb562e2252440ce1719ac1cfe9dd0c716c87c728e308e8509e457'}
+      - kind: LifecycleDefinition
+        definition: {namespace: deesse.process-profiles, id: security-product, version: "1.0", digest: 'sha256:9a782c59b0b61ffb70bc4985f88c57aafebc40240c1b3e144089f538bee062eb'}
+      - kind: LifecycleDefinition
+        definition: {namespace: deesse.process-profiles, id: report-product, version: "1.0", digest: 'sha256:37af7612414fd8086fb82c674c70a2e77f7a34b1df547bffa10d13130ec0fd16'}
+      - kind: ReviewDefinition
+        definition: {namespace: deesse.process-profiles, id: context-review-second, version: "1.0", digest: 'sha256:807c7e3a05bb8155c1bfbf86d235839b33d84110b31dde17889a1a8e23379bb2'}
+      - kind: ReviewDefinition
+        definition: {namespace: deesse.process-profiles, id: context-review-self, version: "1.0", digest: 'sha256:769f732c7fc2bcc2b8ceb594dbfbc1bd81434991e24e0d013274034dd2593feb'}
+      - kind: ReviewDefinition
+        definition: {namespace: deesse.process-profiles, id: identity-review-second, version: "1.0", digest: 'sha256:5875ebcc2f12ee3d702d5a9f3f0e790ac3e79d2f80fbf9f50ec4531985c8029f'}
+      - kind: ReviewDefinition
+        definition: {namespace: deesse.process-profiles, id: identity-review-self, version: "1.0", digest: 'sha256:bf0f1f6a1167e30ba3583ebc2ab1660ce4b7bb57ab2df924222440a8d6e8f852'}
+      - kind: VerificationDefinition
+        definition: {namespace: deesse.process-profiles, id: administrator-verified, version: "1.0", digest: 'sha256:dc2fe4e029a7a020c08f76a9b0f249617dc8fcac1992584479b711a00198845d'}
+      - kind: VerificationDefinition
+        definition: {namespace: deesse.process-profiles, id: identity-verified, version: "1.0", digest: 'sha256:dccd92305229813f9877952bd7819e0fbcc44130b1e087d3bbc622fa235dc98a'}
+      - kind: VerificationDefinition
+        definition: {namespace: deesse.process-profiles, id: system-verified, version: "1.0", digest: 'sha256:1913abc3fd0f22634ee0511b800a348d17006de6aea5a9056918abfe102dd580'}
+      - kind: VerificationDefinition
+        definition: {namespace: deesse.process-profiles, id: baseline-verified, version: "1.0", digest: 'sha256:a0e79a104314b8214684e7f02338449ce0a8a63d395926d9e12782b11c642365'}
+      - kind: VerificationDefinition
+        definition: {namespace: deesse.process-profiles, id: report-verified, version: "1.0", digest: 'sha256:513db55e0e27c3e65810caa369a1ffa53f84889ecec3e9a280e5473c32e00526'}
+      - kind: ProductDefinition
+        definition: {namespace: deesse.process-profiles, id: installation-context, version: "1.0", digest: 'sha256:9f0e787a793a89423ac4e925defd2608ab2258b4726eb735f51c8df7a4c23d0e'}
+      - kind: ProductDefinition
+        definition: {namespace: deesse.process-profiles, id: administrator-account, version: "1.0", digest: 'sha256:5c0138d03d140c6ffdcc8f5430202011a2637907ccdec88a04f59371bdc77465'}
+      - kind: ProductDefinition
+        definition: {namespace: deesse.process-profiles, id: identity-configuration, version: "1.0", digest: 'sha256:573b41d48a9cbfe2061449ca8b8451f87e181d94d3e9a7da9da1fd0ba5beb870'}
+      - kind: ProductDefinition
+        definition: {namespace: deesse.process-profiles, id: system-configuration, version: "1.0", digest: 'sha256:debf81a98b3ff4db5b95bd3f73b1e9714e337069d1d386741eab24236420c665'}
+      - kind: ProductDefinition
+        definition: {namespace: deesse.process-profiles, id: process-baseline, version: "1.0", digest: 'sha256:4146b01407d147b4f2d4785eb66fe18f224759324b660161e296c60256535d41'}
+      - kind: ProductDefinition
+        definition: {namespace: deesse.process-profiles, id: installation-verification-report, version: "1.0", digest: 'sha256:8bf8af75522c10f3d6cafb281a8dc6c93e8dce893e09a7ed982c2ebeaa9fa8f4'}
+      - kind: ActivityDefinition
+        definition: {namespace: deesse.process-profiles, id: capture-installation-context, version: "1.0", digest: 'sha256:c48e7b0c16df808748e440473a627e55a1f7955b89803fd821f79666b1ecf376'}
+      - kind: ActivityDefinition
+        definition: {namespace: deesse.process-profiles, id: configure-administrator, version: "1.0", digest: 'sha256:1bd6dbf40a62db4856d862e75b2d54ba94ddf9b32e7a6edf7d0ebda851ff18f8'}
+      - kind: ActivityDefinition
+        definition: {namespace: deesse.process-profiles, id: configure-identity, version: "1.0", digest: 'sha256:8dd19b3580e7ae933c5bad33c851d192171b0167f1622b5af016b10b47f328af'}
+      - kind: ActivityDefinition
+        definition: {namespace: deesse.process-profiles, id: configure-system, version: "1.0", digest: 'sha256:6a7a5d8562eddfb5a1db7d24fc7a9867a680f793bfdb38070a62ce8a7e5c1aa7'}
+      - kind: ActivityDefinition
+        definition: {namespace: deesse.process-profiles, id: activate-process-baseline, version: "1.0", digest: 'sha256:775849eacde125efd679a93b032186812edb40169a44db4c4f68a2174f0bec76'}
+      - kind: ActivityDefinition
+        definition: {namespace: deesse.process-profiles, id: verify-installation, version: "1.0", digest: 'sha256:88ffb421580cf9e3bfab03617ca6374d0c805e9012efc9cb6c138db51a628552'}
+      - kind: DecisionPointDefinition
+        definition: {namespace: deesse.process-profiles, id: installation-ready, version: "1.0", digest: 'sha256:7a1704639daa731f4eee3eb45a693b5774072e8c8cabe6ff5a0cb141c46eb9c0'}
+      - kind: DecisionPointDefinition
+        definition: {namespace: deesse.process-profiles, id: configuration-approved, version: "1.0", digest: 'sha256:e7bf6e836cf8e2096e0dd5f1ea192de2aaa447f206cd8012b539fdae665a0074'}
+      - kind: DecisionPointDefinition
+        definition: {namespace: deesse.process-profiles, id: project-configuration-approved, version: "1.0", digest: 'sha256:fe7087f286c353a4df6fd574c5ca43c5ba20fd259b4c0be2d74d254cd1f2c0f9'}
+      - kind: DecisionPointDefinition
+        definition: {namespace: deesse.process-profiles, id: finding-accepted, version: "1.0", digest: 'sha256:df687651473ea2f20c779ba4b1357435eb68c9a08e5ac888c1bffe391ea0c169'}
+    principal:
+      id: claude
+      kind: agent
+      accountable: Heiko Jakob
+      model: Claude Opus 5.6
+    authority: Author
+    time: '2027-01-02T00:40:12Z'
+    reason: 'The content was written as a candidate. Proposal v12 of Issue #13, commit aba4de0616aac34fcdc62b1de42ac7e21df3f73ed99d92fef713ee4aed8a61d7, authorized in https://github.com/heiko-jakob/deesse/issues/13#issuecomment-8304161325.'
+  - from: draft
+    to: proposed
+    elements:
+      - kind: ProcessProfile
+        definition: {namespace: deesse.process-profiles, id: bootstrap-minimal, version: "1.0", digest: 'sha256:54191cefeef7751edada27da3a8835d8137150a0f08b36f646607eab715fd076'}
+      - kind: RoleDefinition
+        definition: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      - kind: RoleDefinition
+        definition: {namespace: deesse.process-profiles, id: bootstrap-operator, version: "1.0", digest: 'sha256:c758397064cc216e727f250456caa2714637bd01fef7f0fe99725884a1d81bc4'}
+      - kind: RoleDefinition
+        definition: {namespace: deesse.process-profiles, id: security-owner, version: "1.0", digest: 'sha256:947cf4f1829a57ee3853ad36009dc5f5755ae04f071a434e510a939f3f3bdd84'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: target-identified, version: "1.0", digest: 'sha256:f02fab881a85eedbb583a7e940ad5d76f5a621e3c9f7b1992f3c683819c75b59'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: context-completed, version: "1.0", digest: 'sha256:5b5fcf83f1a8533c79818e3c4c75e224edf1860cfaaab8fae01be43648b2df56'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: administrator-completed, version: "1.0", digest: 'sha256:9d32116c8adb73379c17891eebaef8f19fb0f212470f6880fc9c13dfc458e38a'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: identity-completed, version: "1.0", digest: 'sha256:c5c4f33b95a7b4840781e87a6276a1548d143c884713c2a3ad54ef145f8e7ed8'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: system-completed, version: "1.0", digest: 'sha256:7df3ce6ec8b973ea2270d6d8cce4bb88395fc60fd48e5e7e40d8fd9feff57cc0'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: baseline-completed, version: "1.0", digest: 'sha256:e6b4e004ee16e352e6ae228d138cbf12e12918a80169846991062b41af609927'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: report-completed, version: "1.0", digest: 'sha256:59d78ba4573c738559b8e8a552e61f64c649f18094698325db1812c807c7f189'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: context-reviewed, version: "1.0", digest: 'sha256:2aac8845439a2baf693e9dd23fda3c3fc243e2af78fc5a8acd0b95289c0caa74'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: identity-reviewed, version: "1.0", digest: 'sha256:17a30dce5151f43f13d5a91bcea3802119d2b1c53ba7128d89d2289d7ff46e5d'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: administrator-verified, version: "1.0", digest: 'sha256:0e7c457dc4e0f0377f86f459484a8af3e1d654c5100437928f2053b4e74e6c55'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: identity-verified, version: "1.0", digest: 'sha256:1a5a3f6c6f7fd4501a92fcb658a2b04562cce4749d268c4299fa3216880e8b57'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: system-verified, version: "1.0", digest: 'sha256:202e5c039cd4d50e0520f3ae2cb10702591a151461e5b558ac45e5ea8d1d3db7'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: baseline-verified, version: "1.0", digest: 'sha256:e29dc16a7e1f6b8decc52c8c6e0eae2a77088aa3d5bb8a483dcfc7005a868269'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: report-verified, version: "1.0", digest: 'sha256:8c6ba21bafd6f504b1977b4471497bbda1c7a3d360547f1e17b05b63b32200cb'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: checks-passed, version: "1.0", digest: 'sha256:e4d56fb60332b5b824e080492ee4b7f7b3039f07486e151cc95c48169fd075a2'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: product-acceptable, version: "1.0", digest: 'sha256:7b4917b670f962498c263c1ec01e9d93f1368923a65c272e084e7ed4252e2ed0'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: configuration-valid, version: "1.0", digest: 'sha256:9f837541ff0d28a2e95b15a7f4246b294f2c30e3c95c2d0efd12a118ff7fcf86'}
+      - kind: Criterion
+        definition: {namespace: deesse.process-profiles, id: risk-described, version: "1.0", digest: 'sha256:d6e609e22c09810f9729d227bd6633d1dab4be81566726df43a78c7bed92fe2c'}
+      - kind: LifecycleDefinition
+        definition: {namespace: deesse.process-profiles, id: operator-product, version: "1.0", digest: 'sha256:47036d1ebebcb562e2252440ce1719ac1cfe9dd0c716c87c728e308e8509e457'}
+      - kind: LifecycleDefinition
+        definition: {namespace: deesse.process-profiles, id: security-product, version: "1.0", digest: 'sha256:9a782c59b0b61ffb70bc4985f88c57aafebc40240c1b3e144089f538bee062eb'}
+      - kind: LifecycleDefinition
+        definition: {namespace: deesse.process-profiles, id: report-product, version: "1.0", digest: 'sha256:37af7612414fd8086fb82c674c70a2e77f7a34b1df547bffa10d13130ec0fd16'}
+      - kind: ReviewDefinition
+        definition: {namespace: deesse.process-profiles, id: context-review-second, version: "1.0", digest: 'sha256:807c7e3a05bb8155c1bfbf86d235839b33d84110b31dde17889a1a8e23379bb2'}
+      - kind: ReviewDefinition
+        definition: {namespace: deesse.process-profiles, id: context-review-self, version: "1.0", digest: 'sha256:769f732c7fc2bcc2b8ceb594dbfbc1bd81434991e24e0d013274034dd2593feb'}
+      - kind: ReviewDefinition
+        definition: {namespace: deesse.process-profiles, id: identity-review-second, version: "1.0", digest: 'sha256:5875ebcc2f12ee3d702d5a9f3f0e790ac3e79d2f80fbf9f50ec4531985c8029f'}
+      - kind: ReviewDefinition
+        definition: {namespace: deesse.process-profiles, id: identity-review-self, version: "1.0", digest: 'sha256:bf0f1f6a1167e30ba3583ebc2ab1660ce4b7bb57ab2df924222440a8d6e8f852'}
+      - kind: VerificationDefinition
+        definition: {namespace: deesse.process-profiles, id: administrator-verified, version: "1.0", digest: 'sha256:dc2fe4e029a7a020c08f76a9b0f249617dc8fcac1992584479b711a00198845d'}
+      - kind: VerificationDefinition
+        definition: {namespace: deesse.process-profiles, id: identity-verified, version: "1.0", digest: 'sha256:dccd92305229813f9877952bd7819e0fbcc44130b1e087d3bbc622fa235dc98a'}
+      - kind: VerificationDefinition
+        definition: {namespace: deesse.process-profiles, id: system-verified, version: "1.0", digest: 'sha256:1913abc3fd0f22634ee0511b800a348d17006de6aea5a9056918abfe102dd580'}
+      - kind: VerificationDefinition
+        definition: {namespace: deesse.process-profiles, id: baseline-verified, version: "1.0", digest: 'sha256:a0e79a104314b8214684e7f02338449ce0a8a63d395926d9e12782b11c642365'}
+      - kind: VerificationDefinition
+        definition: {namespace: deesse.process-profiles, id: report-verified, version: "1.0", digest: 'sha256:513db55e0e27c3e65810caa369a1ffa53f84889ecec3e9a280e5473c32e00526'}
+      - kind: ProductDefinition
+        definition: {namespace: deesse.process-profiles, id: installation-context, version: "1.0", digest: 'sha256:9f0e787a793a89423ac4e925defd2608ab2258b4726eb735f51c8df7a4c23d0e'}
+      - kind: ProductDefinition
+        definition: {namespace: deesse.process-profiles, id: administrator-account, version: "1.0", digest: 'sha256:5c0138d03d140c6ffdcc8f5430202011a2637907ccdec88a04f59371bdc77465'}
+      - kind: ProductDefinition
+        definition: {namespace: deesse.process-profiles, id: identity-configuration, version: "1.0", digest: 'sha256:573b41d48a9cbfe2061449ca8b8451f87e181d94d3e9a7da9da1fd0ba5beb870'}
+      - kind: ProductDefinition
+        definition: {namespace: deesse.process-profiles, id: system-configuration, version: "1.0", digest: 'sha256:debf81a98b3ff4db5b95bd3f73b1e9714e337069d1d386741eab24236420c665'}
+      - kind: ProductDefinition
+        definition: {namespace: deesse.process-profiles, id: process-baseline, version: "1.0", digest: 'sha256:4146b01407d147b4f2d4785eb66fe18f224759324b660161e296c60256535d41'}
+      - kind: ProductDefinition
+        definition: {namespace: deesse.process-profiles, id: installation-verification-report, version: "1.0", digest: 'sha256:8bf8af75522c10f3d6cafb281a8dc6c93e8dce893e09a7ed982c2ebeaa9fa8f4'}
+      - kind: ActivityDefinition
+        definition: {namespace: deesse.process-profiles, id: capture-installation-context, version: "1.0", digest: 'sha256:c48e7b0c16df808748e440473a627e55a1f7955b89803fd821f79666b1ecf376'}
+      - kind: ActivityDefinition
+        definition: {namespace: deesse.process-profiles, id: configure-administrator, version: "1.0", digest: 'sha256:1bd6dbf40a62db4856d862e75b2d54ba94ddf9b32e7a6edf7d0ebda851ff18f8'}
+      - kind: ActivityDefinition
+        definition: {namespace: deesse.process-profiles, id: configure-identity, version: "1.0", digest: 'sha256:8dd19b3580e7ae933c5bad33c851d192171b0167f1622b5af016b10b47f328af'}
+      - kind: ActivityDefinition
+        definition: {namespace: deesse.process-profiles, id: configure-system, version: "1.0", digest: 'sha256:6a7a5d8562eddfb5a1db7d24fc7a9867a680f793bfdb38070a62ce8a7e5c1aa7'}
+      - kind: ActivityDefinition
+        definition: {namespace: deesse.process-profiles, id: activate-process-baseline, version: "1.0", digest: 'sha256:775849eacde125efd679a93b032186812edb40169a44db4c4f68a2174f0bec76'}
+      - kind: ActivityDefinition
+        definition: {namespace: deesse.process-profiles, id: verify-installation, version: "1.0", digest: 'sha256:88ffb421580cf9e3bfab03617ca6374d0c805e9012efc9cb6c138db51a628552'}
+      - kind: DecisionPointDefinition
+        definition: {namespace: deesse.process-profiles, id: installation-ready, version: "1.0", digest: 'sha256:7a1704639daa731f4eee3eb45a693b5774072e8c8cabe6ff5a0cb141c46eb9c0'}
+      - kind: DecisionPointDefinition
+        definition: {namespace: deesse.process-profiles, id: configuration-approved, version: "1.0", digest: 'sha256:e7bf6e836cf8e2096e0dd5f1ea192de2aaa447f206cd8012b539fdae665a0074'}
+      - kind: DecisionPointDefinition
+        definition: {namespace: deesse.process-profiles, id: project-configuration-approved, version: "1.0", digest: 'sha256:fe7087f286c353a4df6fd574c5ca43c5ba20fd259b4c0be2d74d254cd1f2c0f9'}
+      - kind: DecisionPointDefinition
+        definition: {namespace: deesse.process-profiles, id: finding-accepted, version: "1.0", digest: 'sha256:df687651473ea2f20c779ba4b1357435eb68c9a08e5ac888c1bffe391ea0c169'}
+    principal:
+      id: claude
+      kind: agent
+      accountable: Heiko Jakob
+      model: Claude Opus 5.6
+    authority: Author
+    time: '2027-01-02T09:52:57Z'
+    reason: 'The content is fixed and has a digest. Proposal v12 of Issue #13, commit aba4de0616aac34fcdc62b1de42ac7e21df3f73ed99d92fef713ee4aed8a61d7, authorized in https://github.com/heiko-jakob/deesse/issues/13#issuecomment-8304161325.'

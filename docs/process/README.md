@@ -7,6 +7,8 @@ This directory defines Déesse's process concepts and repository-specific tailor
 - [Process metamodel](metamodel.md) — conceptual metamodel
 - [Metamodel releases](releases/README.md) — the releases and their acceptance
 - [M3 release](m3.md) — the vocabulary in which the metamodel is expressed
+- [Process profile `bootstrap-minimal` 1.0](profiles/bootstrap-minimal/1.0/README.md) — the machine-readable profile for installing a system, with a view for readers
+- [Namespaces](namespaces.md) — the owner and release authority of each namespace
 - [Activities](activities.md) — Units of process work, including inputs, outputs, responsibilities, dependencies, and completion criteria
 - [Roles](roles.md) — Role definitions, project assignments, responsibilities, and approval authority
 - [Products](products.md) — Product types and examples

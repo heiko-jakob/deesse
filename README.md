@@ -265,88 +265,11 @@ The six technical activities and the final decision point are separate process e
 
 “Approve operation” is the decision-point evaluation represented by `installation-ready`; it is not an activity and does not create a separate task.
 
-### Example Bootstrap Profile
+### Bootstrap Profile
 
-```yaml
-profile:
-  id: bootstrap-minimal
-  version: "1.0"
+The bootstrap process is defined in the versioned, machine-readable profile [`bootstrap-minimal` 1.0](docs/process/profiles/bootstrap-minimal/1.0/README.md). It contains the roles, products, activities, reviews, verifications, and decision points. Its `release.yaml` states whether the version is active.
 
-roles:
-  - id: bootstrap-operator
-    name: Bootstrap Operator
-
-  - id: system-owner
-    name: System Owner
-
-  - id: security-owner
-    name: Security Owner
-
-products:
-  - id: installation-context
-    type: configuration
-
-  - id: administrator-account
-    type: identity
-
-  - id: identity-configuration
-    type: security-configuration
-
-  - id: system-configuration
-    type: configuration
-
-  - id: process-baseline
-    type: process-baseline
-
-  - id: installation-verification-report
-    type: verification-evidence
-
-  - id: operational-approval
-    type: decision-record
-
-activities:
-  - id: capture-installation-context
-    produces:
-      - installation-context
-
-  - id: configure-administrator
-    produces:
-      - administrator-account
-
-  - id: configure-identity
-    produces:
-      - identity-configuration
-
-  - id: configure-system
-    produces:
-      - system-configuration
-
-  - id: activate-process-baseline
-    produces:
-      - process-baseline
-
-  - id: verify-installation
-    produces:
-      - installation-verification-report
-
-decision_points:
-  - id: installation-ready
-    requires:
-      - installation-context
-      - administrator-account
-      - identity-configuration
-      - system-configuration
-      - process-baseline
-      - installation-verification-report
-    required_approvals:
-      - system-owner
-    produces:
-      - operational-approval
-```
-
-The role entries above identify reusable role concepts only. This example does not assign responsible or participating roles to the six activities; the activity responsibility matrix remains undefined. The `system-owner` role is the only bootstrap role with a currently documented binding responsibility: approval of `installation-ready`.
-
-**Profile versus instance terminology:** In a process-profile definition, `requires` declares the product types/identifiers that a decision-point definition depends on. In a project decision-point instance, `required_products` lists the concrete required products for that instance. These names describe different model levels; they are not interchangeable aliases. The profile's `required_approvals` and `produces` likewise describe the decision-point definition and its output contract.
+The profile is declarative data. No validator or process engine that uses it is implemented yet.
 
 ---
 
@@ -516,7 +439,7 @@ The intended model creates a task from an activity within a project:
 
 ```yaml
 task:
-  id: system-bootstrap:configure-identity:v1
+  id: system-bootstrap:configure-identity:v1.0:1:perform
   project_id: system-bootstrap
   activity_id: configure-identity
   status: open
@@ -646,12 +569,12 @@ These outcome descriptions define intended process semantics only. They do not i
 Every automatically generated bootstrap task requires a stable key. The key must be stable across retries for the same logical resource and profile version:
 
 ```
-system-bootstrap:capture-installation-context:v1
-system-bootstrap:configure-administrator:v1
-system-bootstrap:configure-identity:v1
-system-bootstrap:configure-system:v1
-system-bootstrap:activate-process-baseline:v1
-system-bootstrap:verify-installation:v1
+system-bootstrap:capture-installation-context:v1.0:1:perform
+system-bootstrap:configure-administrator:v1.0:1:perform
+system-bootstrap:configure-identity:v1.0:1:perform
+system-bootstrap:configure-system:v1.0:1:perform
+system-bootstrap:activate-process-baseline:v1.0:1:perform
+system-bootstrap:verify-installation:v1.0:1:perform
 ```
 
 The decision record is a separate output of the `installation-ready` evaluation. Re-evaluation creates a new record linked to the prior decision; it must not overwrite the historical record.
