@@ -438,7 +438,6 @@ P is the only human. Each row was checked for a second person and for a dead end
 
 - **L1 — The statement `second-reviewer: none` is not checked by anyone else.** The person who benefits from it makes it. It is recorded with their name and a reason.
 - **L2 — A claim that an approver is permanently unavailable cannot be checked.** This is a limit of CF-15, which the Owner accepted with release 1.0. The recovery is permanently visible and changes only role assignments.
-
 - **L3 — A recovery needs a human.** CF-15 gives it to the person who administers the installation outside Déesse. If P is gone and nobody else can administer the installation at all, no process rule can help. As soon as someone takes over the administration, they can perform the recovery.
 
 ## 17. Other files to update with the profile
