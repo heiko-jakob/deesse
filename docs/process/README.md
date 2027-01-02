@@ -4,7 +4,9 @@ This directory defines Déesse's process concepts and repository-specific tailor
 
 ## Contents
 
-- [Process metamodel](metamodel.md) — conceptual metamodel; its status states the accepted revision
+- [Process metamodel](metamodel.md) — conceptual metamodel
+- [Metamodel releases](releases/README.md) — the releases and their acceptance
+- [M3 release](m3.md) — the vocabulary in which the metamodel is expressed
 - [Activities](activities.md) — Units of process work, including inputs, outputs, responsibilities, dependencies, and completion criteria
 - [Roles](roles.md) — Role definitions, project assignments, responsibilities, and approval authority
 - [Products](products.md) — Product types and examples
@@ -12,7 +14,7 @@ This directory defines Déesse's process concepts and repository-specific tailor
 
 ## How to read these documents
 
-These documents describe the intended process model and the conventions currently defined by the repository. The metamodel document states which revision of it is accepted. None of these documents implies that a process engine, task lifecycle, role-assignment service, evidence store, or automated approval mechanism has been implemented.
+These documents describe the intended process model and the conventions currently defined by the repository. [Metamodel releases](releases/README.md) states which release of the metamodel is accepted. None of these documents implies that a process engine, task lifecycle, role-assignment service, evidence store, or automated approval mechanism has been implemented.
 
 The root [README](../../README.md) describes the product direction and bootstrap concept. [CONTRIBUTING](../../CONTRIBUTING.md) defines the repository's contribution workflow and its explicit tailoring of V-Modell XT concepts. Architecture decisions are recorded in the [architecture documentation](../architecture/README.md).
 
@@ -27,7 +29,7 @@ The root [README](../../README.md) describes the product direction and bootstrap
 
 ## Modelling levels
 
-These are design-stage rules from [Issue #83](https://github.com/heiko-jakob/deesse/issues/83), proposal v5. They are not an accepted process metamodel (see [Issue #12](https://github.com/heiko-jakob/deesse/issues/12)) and describe no implemented behavior. **MUST** and **MUST NOT** state what a conforming model has to satisfy.
+These rules are part of the process metamodel. [Metamodel releases](releases/README.md) states which release is accepted. They describe no implemented behavior. **MUST** and **MUST NOT** state what a conforming model has to satisfy.
 
 The levels are aligned with the M3 to M0 levels of the OMG Meta-Object Facility (MOF). This is a conceptual alignment and not a claim of MOF compliance.
 
@@ -53,7 +55,7 @@ M3 is reflexive in the conceptual sense that the M3 modeling vocabulary is defin
 
 The M3 release MUST have an immutable identifier, version, and content identity. Its release declaration MUST state compatibility rules and whether a later M3 release is compatible with a given earlier release. A compatibility claim MUST be explicit and versioned; it MUST NOT be inferred from a version number or file-format compatibility.
 
-M2 MUST declare and pin one exact M3 release. M1a MUST declare and pin one exact M2 release. M1b MUST pin one exact M1a release and retain the M2 and M3 identities inherited through that profile. M0 MUST pin the complete tuple defined below. JSON Schema, YAML, XMI, EMF, or another technology MAY be used as a representation by a future, separately decided design, but none is normative here and none is equivalent to M3 semantics merely by being used to serialize a model.
+M2 MUST declare and pin one exact M3 release, in its release record (ID-14). M1a MUST declare and pin one exact M2 release. M1b MUST pin one exact M1a release and retain the M2 and M3 identities inherited through that profile. M0 MUST pin the complete tuple defined below. JSON Schema, YAML, XMI, EMF, or another technology MAY be used as a representation by a future, separately decided design, but none is normative here and none is equivalent to M3 semantics merely by being used to serialize a model.
 
 ### Pinned versions
 

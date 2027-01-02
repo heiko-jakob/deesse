@@ -27,7 +27,7 @@ Domain-specific artifacts (source code, schematics, CAD models, Gerber, BOM, sim
 
 ## Product instances and revisions
 
-These are design-stage rules from [Issue #83](https://github.com/heiko-jakob/deesse/issues/83), proposal v5. They are not an accepted process metamodel (see [Issue #12](https://github.com/heiko-jakob/deesse/issues/12)) and describe no implemented behavior. **MUST** and **MUST NOT** state what a conforming model has to satisfy.
+These rules are part of the process metamodel. [Metamodel releases](releases/README.md) states which release is accepted. They describe no implemented behavior. **MUST** and **MUST NOT** state what a conforming model has to satisfy.
 
 The levels M1b, M2, and M0 are explained in [Modelling levels](README.md#modelling-levels).
 
@@ -114,7 +114,7 @@ The outcome is exactly one of:
 
 Both outcomes can be recorded only for a revision that is `verified`. A refusal does not create a rework revision by itself. The responsible role decides whether to start rework ([Creation of revisions](#product-instances-and-revisions)) or to withdraw the revision. A refused revision can later be accepted only through a new AcceptanceRecord that refers to the refusal and states what changed in the evidence, criteria, or circumstances. If its content must change, a new revision is required. AcceptanceRecords are never edited or deleted.
 
-M1b MUST name the acceptance authority for every product type that requires separate acceptance. Without one, no revision of that type can become `accepted`. No such authority is currently defined for Déesse itself. This gap is tracked in [Issue #12](https://github.com/heiko-jakob/deesse/issues/12).
+M1b MUST name the acceptance authority for every product type that requires separate acceptance. Without one, no revision of that type can become `accepted`.
 
 ## Evidence for the verified state
 
@@ -122,7 +122,7 @@ A ProductRevision MUST NOT enter `verified` unless its pinned M1b configuration 
 
 For each product type, the M1b configuration MUST declare a non-empty set of required evidence types, with each type classified as one of:
 
-- `review`: a passing ReviewRecord bound to the exact ProductRevision;
+- `review`: a passing ReviewRecord, or one that counts as passed after an overrule, bound to the exact ProductRevision;
 - `verification`: a passing VerificationRecord bound to the exact ProductRevision;
 - `other-evidence`: a defined evidence type with an explicit acceptance predicate and exact subject binding.
 
@@ -130,7 +130,7 @@ The required set MUST contain at least one evidence type. An empty set, absent d
 
 Every required evidence item MUST be present, attributable, current, integrity-verifiable, and bound to the exact product revision and pinned metamodel tuple. All required evidence predicates MUST pass. An optional evidence item cannot substitute for a missing required item. A review of one revision or verification of another cannot be combined to satisfy a single revision's requirement.
 
-For each `review` requirement, M1b MUST also declare the minimum independence classification (`independent`, `second-opinion`, or `self-review`) and the finding severities that must be closed or formally dispositioned. A profile MAY allow a non-independent review for a product type, but it MUST say so explicitly, and the result MUST NOT be described as independently reviewed. Only a ReviewRecord with outcome `passed` satisfies a `review` requirement.
+For each `review` requirement, M1b MUST also declare the minimum independence classification (`independent`, `second-opinion`, or `self-review`) and the finding severities that must be closed or formally dispositioned. A profile MAY allow a non-independent review for a product type, but it MUST say so explicitly, and the result MUST NOT be described as independently reviewed. Only a ReviewRecord with outcome `passed`, or one that counts as passed after an [overrule](decision-points.md#overruling-a-review-outcome), satisfies a `review` requirement. A ReviewRecord that was overruled as not counting satisfies none.
 
 Evidence is **stale** if at least one of the following holds:
 
@@ -138,6 +138,7 @@ Evidence is **stale** if at least one of the following holds:
 - A later assessment of the same subject and criteria has failed, or has invalidated it.
 - A validity period declared in M1b has expired.
 - A recorded defect invalidates its result.
+- It is a ReviewRecord that was overruled as not counting.
 
 A ReviewRecord is assessment evidence, not a VerificationRecord; a VerificationRecord is not a ReviewRecord. M1b MUST explicitly state which of these evidence types is required. “Review(s) and/or verification(s)” without a declared, non-empty requirement set is not a valid rule.
 

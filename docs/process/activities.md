@@ -24,7 +24,7 @@ This document describes the intended Déesse process model. It does not assert t
 
 ## Definitions, executions, and tasks
 
-These are design-stage rules from [Issue #83](https://github.com/heiko-jakob/deesse/issues/83), proposal v5. They are not an accepted process metamodel (see [Issue #12](https://github.com/heiko-jakob/deesse/issues/12)) and describe no implemented behavior. **MUST** and **MUST NOT** state what a conforming model has to satisfy.
+These rules are part of the process metamodel. [Metamodel releases](releases/README.md) states which release is accepted. They describe no implemented behavior. **MUST** and **MUST NOT** state what a conforming model has to satisfy.
 
 The levels M1a, M1b, and M0 are explained in [Modelling levels](README.md#modelling-levels).
 

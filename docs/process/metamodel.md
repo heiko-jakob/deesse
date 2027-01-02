@@ -1,8 +1,8 @@
 # Déesse Process Metamodel
 
-> **Status: Accepted at an earlier revision.**
+> **Status: Part of process metamodel release 1.0.**
 >
-> Heiko Jakob [accepted](https://github.com/heiko-jakob/deesse/issues/12#issuecomment-8290687087) the content of blob `08bdbe930c52a0992598de56c46b6735769ccceb71a96508a87c861d9734f800` (commit `c691f1d45598367a6e00f0c782bae28bc9626a1c919b41eb505e0902ce43220d`). Rules, identifiers, and tables are unchanged. The title, this status, and descriptive wording in sections 1.1, 3, and 14 differ, and those edits are not themselves accepted. The specification is not a machine-readable schema or evidence that the described capabilities are implemented. Open design decisions are listed in section 12.
+> [Metamodel releases](releases/README.md) states which releases are accepted. The release record names the exact content that belongs to a release. A later edit to this file is not part of it. The specification is not a machine-readable schema or evidence that the described capabilities are implemented. Open design decisions are listed in section 12.
 
 ## 1. Purpose and design principles
 
@@ -59,7 +59,7 @@ Terms such as *review*, *verification*, *acceptance*, and *approval* must not be
 
 ## 3. Levels and element kinds
 
-The rules in sections 3 to 8 are the normative text of this document. Each has an identifier and is stated once. The status at the top states which revision is accepted. **MUST** and **MUST NOT** state what a conforming model has to satisfy. Text marked *Note* or *Example* is informative.
+The rules in sections 3 to 8 are the normative text of this document. Each has an identifier and is stated once. The status at the top links to the accepted releases. **MUST** and **MUST NOT** state what a conforming model has to satisfy. Text marked *Note* or *Example* is informative.
 
 - **LV-1.** The metamodel uses the levels M3, M2, M1a, M1b, and M0 and the pinned version tuple as defined in [Modelling levels](README.md#modelling-levels).
 - **LV-2.** Every element kind is an M2 class. Every M1a, M1b, or M0 element is `typed-by` exactly one M2 class.
@@ -150,7 +150,7 @@ The written syntax of conditions follows ID-12.
   - the configuration revision it succeeds, if there is one
 - **CF-3.** A project has at most one `effective` configuration. Before the first one is effective, no M0 record of the project can exist. Tasks are therefore created only after activation, including the six bootstrap tasks.
 - **CF-4.** Every M0 record pins the configuration that is effective when the record is created, as part of the [pinned version tuple](README.md#pinned-versions). The pin is never changed.
-- **CF-5.** The approval of a new configuration is a decision record that names the exact new revision as its subject. The profile MUST define a decision point for this purpose. The record pins the configuration that is still effective. The first configuration of a project has no effective predecessor and follows CF-10 or CF-11.
+- **CF-5.** The approval of a new configuration is a decision record that names the exact new revision as its subject. The profile MUST define a decision point for this purpose. The record pins the configuration that is still effective. The first configuration of a project has no effective predecessor and follows CF-10 or CF-11. A recovery follows CF-15.
 - **CF-6.** A configuration is invalid if a reference does not resolve, a required authority or rule is missing, or the applicability of an element is `not-determined`. An invalid configuration MUST NOT become effective.
 - **CF-7.** The decision record that approves a new configuration MUST record the effect on open work and on existing records. For each open activity execution, it records one of these options:
   - **Continue:** it finishes under the configuration that it pins. This is permitted only if its definition does not conflict with a mandatory rule of the new configuration.
@@ -167,15 +167,27 @@ The written syntax of conditions follows ID-12.
   - A service or agent MUST NOT hold this authority, and PR-4 cannot grant it.
 
   The installer is recorded by name, as a principal (PR-1), with the time, the exact configuration revision, and any self-assignment, in the activation event of that revision (LC-4).
-- **CF-11.** The first configuration of any other project is approved by a decision record of the system project. The profile of the system project MUST define a decision point for this purpose and name its role seats. It names roles and never principals. The principals come from the role assignments in the system project's effective configuration. The decision record names the new configuration revision as its subject and pins the system project's configuration. Independence constraints apply as to any decision. Without such a decision point, no other project can be activated. The configuration that it approves contains no tailoring records. Tailoring needs a later revision under CF-5.
-- **CF-12.** Every installation has one **installation record**. It contains the installation identity and the state `unconfigured` or `configured`, is protected against undetected change, and is kept outside any configuration, as release metadata (LC-4). It is created only once, when the persistent data of the installation is first set up from empty. The state changes only from `unconfigured` to `configured`, in the first activation (CF-13). A backup MUST contain the record, and a restore MUST NOT change the state from `configured` to `unconfigured`. If the record is missing while project data exists, cannot be read, fails its integrity check, or contradicts the stored configurations, its state is `not-determined`, and no configuration can be activated (CR-5). An installation has at most one system project.
-- **CF-13.** Every activation of a configuration is one atomic operation: all of its parts take effect, or none. It checks that the revision is still `proposed` and valid, and that the revision it succeeds is the one that is `effective` now, or that there is none. It then records the approval, makes this revision `effective`, supersedes the predecessor, and applies the effects recorded under CF-7 and CF-8. The first activation of an installation also requires the state `unconfigured` and sets it to `configured`.
+- **CF-11.** The first configuration of any other project is approved by a decision record of the system project. The profile of the system project MUST define a decision point for this purpose and name its role seats. It names roles and never principals. The principals come from the role assignments in the system project's effective configuration. The decision record names the new configuration revision as its subject and pins the system project's configuration. Independence constraints apply as to any decision. Without such a decision point, no other project can be activated. The first configuration contains no tailoring records. Tailoring needs a later revision under CF-5. The same decision point also approves the recovery of such a project (CF-15). The recovered configuration keeps the tailoring records of its predecessor unchanged.
+- **CF-12.** Every installation has one **installation record**. It contains the installation identity and the state `unconfigured` or `configured`, is protected against undetected change, and is kept outside any configuration, as release metadata (LC-4). It is created only once, when the persistent data of the installation is first set up from empty. The state changes only from `unconfigured` to `configured`, in the first activation (CF-13). The record also keeps an entry for every recovery (CF-15). A backup MUST contain the record, and a restore MUST NOT change the state from `configured` to `unconfigured`. If the record is missing while project data exists, cannot be read, fails its integrity check, or contradicts the stored configurations, its state is `not-determined`, and no configuration can be activated (CR-5). An installation has at most one system project.
+- **CF-13.** Every activation of a configuration is one atomic operation: all of its parts take effect, or none. It checks that the revision is still `proposed` and valid, and that the revision it succeeds is the one that is `effective` now, or that there is none. It then records the approval, makes this revision `effective`, supersedes the predecessor, and applies the effects recorded under CF-7 and CF-8, or those that CF-15 states for a recovery. The first activation of an installation also requires the state `unconfigured` and sets it to `configured`.
   - Of several attempts at the same time, at most one succeeds. Every other attempt is rejected, changes no configuration, and is recorded with the principal, the revision, the time, and the reason.
-  - Under CF-5 and CF-11, finalizing an evaluation with the outcome `approved` is part of this operation. If the activation cannot take place, no decision record with that outcome is created, and the evaluation stays `open`.
+  - Under CF-5 and CF-11, and for a recovery that a decision record approves (CF-15), finalizing an evaluation with the outcome `approved` is part of this operation. If the activation cannot take place, no decision record with that outcome is created, and the evaluation stays `open`.
   - A rejected, not evaluable, cancelled, or failed approval leaves the target revision inactive. A project without an effective configuration then has no M0 record (CF-3).
 - **CF-14.** Every configuration MUST leave at least one human principal able to approve its successor. A configuration is invalid (CF-6) if its assigned human principals cannot satisfy the decision point for new configurations, including its voting rule and independence constraints. No permission for a service or agent and no independence constraint can remove this.
+- **CF-15.** **Recovery** applies only if the assigned human principals can no longer satisfy the decision point for new configurations, because one or more of those needed are permanently unavailable or have lost their authority. These limits apply to every recovery:
+  - It approves exactly one successor of the effective configuration, which is activated under CF-13.
+  - The successor changes only role assignments, and only as far as needed to satisfy that decision point again. Everything else stays the same, including all tailoring records and all element versions. It MUST be valid (CF-6, CF-14).
+  - Open activity executions continue, and existing records stay valid, because no other rule has changed. Open decision-point evaluations of the recovered project are cancelled. This applies in place of CF-7 and CF-8.
+  - The record of the recovery names the time, the reason, each former assignee with the cause of unavailability, each changed assignment, and these effects. The installation record keeps a permanent entry that refers to it.
+  - A profile MUST NOT remove this rule. It may require additional records or notifications, but they MUST NOT prevent a recovery.
+
+  Who approves the successor depends on the project:
+  - **System project:** the human who administers the installation outside Déesse (the recovering person). There is no decision record. The record of the recovery is the activation event of the revision (LC-4), which also names the recovering person as a principal (PR-1). This authority ends with the activation. It does not cover votes, acceptance, decisions, or exceptions. A service or agent MUST NOT hold it, and PR-4 cannot grant it.
+  - **Any other project:** a decision record of the system project, at the decision point that CF-11 requires, with its role seats, voting rule, and independence constraints. The subject is the successor. For a recovery, the only conditions are that this rule applies and that the successor meets the limits above. All other conditions, required products, and required evidence types of that decision point apply only to a first configuration. The decision record is the record of the recovery. If nobody can approve in the system project either, the system project is recovered first.
 
 *Note:* CF-12 cannot detect that all persistent data of an installation, including the record, was destroyed or replaced. Whoever can do that is inside the trust boundary of CF-10, and the result is a new installation with a new identity. The same applies to a restore from a backup taken before the first activation, if no later record is available.
+
+*Note:* The metamodel cannot check whether a former approver is really unavailable. The recovering person already controls the installation and is inside the trust boundary of CF-10. The protection is that the act is limited, attributable, and permanently visible.
 
 *Note:* One person who holds every role can approve later changes alone, unless a constraint requires a second person. A profile that needs this protection has to state the constraint.
 
@@ -188,7 +200,7 @@ The written syntax of conditions follows ID-12.
 - **PR-1.** Wherever a principal is named, the entry contains its identifier, its kind (`human`, `service`, or `agent`), and for a service or agent the accountable person or organization. A human is accountable for their own actions. For an agent, it also contains the model and version at the time of the action, or states that the version is not known. *Principal* means the same as *actor* in the repository's contribution rules.
 - **PR-2.** A `RoleAssignment` links one principal to one role definition version, with its scope, validity period, and basis of authority. A change creates a new configuration revision.
 - **PR-3.** Activity executions, tasks, product revisions, reviews, verifications, acceptances, votes, and decisions name the role assignment under which the principal acted. If no role was required, the record says so.
-- **PR-4.** A service or agent principal MAY perform work, verification, and review where the profile permits it, and a review by it MAY satisfy a required review. Issuing a review outcome is not finalizing an evaluation. A service or agent principal MUST NOT vote, finalize an evaluation, accept a product, or approve tailoring, and no profile can permit it. It MAY open an evaluation only if the profile permits it and names an accountable human. A human named by the profile can overrule any review outcome of a service or agent, with a recorded reason. The absence or failure of a service or agent MUST NOT prevent a human from performing any function.
+- **PR-4.** A service or agent principal MAY perform work, verification, and review where the profile permits it, and a review by it MAY satisfy a required review. Issuing a review outcome is not finalizing an evaluation. A service or agent principal MUST NOT vote, finalize an evaluation, accept a product, or approve tailoring, and no profile can permit it. It MAY open an evaluation only if the profile permits it and names an accountable human. A human who holds the role that the profile names for this purpose can overrule any review outcome of a service or agent, with a recorded reason. [Overruling a review outcome](decision-points.md#overruling-a-review-outcome) states the effect. The absence or failure of a service or agent MUST NOT prevent a human from performing any function.
 - **PR-5.** An `IndependenceConstraint` names two duties, the required separation, and the role that may approve an exception. The separation is one of: different principals, different accountable persons, or different organizations.
 - **PR-6.** Two principals with the same accountable person are not independent of each other. This includes two agents operated by one person, and a person and their own agent.
 - **PR-7.** Process roles, technical permissions, and repository contribution capacities are different things. None of them creates another. Contribution capacities are not part of the metamodel.
@@ -309,14 +321,14 @@ The written syntax of conditions follows ID-12.
 | `active`, `deprecated` | `retired` | A reason is recorded | Release authority |
 
 - **LC-6.** A version is published when it becomes `proposed`. From then on its content is immutable.
-- **LC-7.** A project may add only `active` versions to its configuration. It may keep a `deprecated` version that it already uses. It may keep a `retired` version only with a recorded reason and approval by the role that approves tailoring (TA-5).
+- **LC-7.** A project may add only `active` versions to its configuration. It may keep a `deprecated` version that it already uses. It may keep a `retired` version only with a recorded reason and approval by the role that approves tailoring (TA-5). A recovery (CF-15) keeps the versions of its predecessor and needs no such approval.
 
 **Project configuration revisions**
 
 | From | To | Guard | Who may trigger it |
 |---|---|---|---|
-| (new) | `proposed` | Composition has succeeded (CO-7) | Role named in the profile, or the installer under CF-10 |
-| `proposed` | `effective` | The configuration is valid and its activation is approved (CF-5, CF-10 for the system project's first, or CF-11 for another project's first). The step is atomic and follows CF-13. The previous revision becomes `superseded` in the same step. | Role named in the profile, or the installer under CF-10 |
+| (new) | `proposed` | Composition has succeeded (CO-7) | Role named in the profile, the installer under CF-10, or for a recovery (CF-15) the recovering person or a human with a role that the CF-11 decision point of the system project names |
+| `proposed` | `effective` | The configuration is valid and its activation is approved (CF-5, CF-10 for the system project's first, CF-11 for another project's first, or CF-15 for a recovery). The step is atomic and follows CF-13. The previous revision becomes `superseded` in the same step. | Role named in the profile, the installer under CF-10, or for a recovery (CF-15) the recovering person or a human with a role that the CF-11 decision point of the system project names |
 | `proposed` | `withdrawn` | A reason is recorded | Role named in the profile |
 | `effective` | `superseded` | Only together with the activation of a successor | Same step |
 
@@ -389,8 +401,9 @@ The written syntax of conditions follows ID-12.
 
 *Note:* ID-10 meets the requirement of the root README that a key such as `system-bootstrap:configure-identity:v1` is stable across retries.
 
-- **ID-12.** The written (character) syntax of identifiers, references, and conditions is not part of this metamodel. [Issue #13](https://github.com/heiko-jakob/deesse/issues/13) decides it with the profile format, and [Issue #14](https://github.com/heiko-jakob/deesse/issues/14) checks it. The syntax MUST express ID-1 to ID-11, ID-13, and CR-1 to CR-7 without changing their meaning.
+- **ID-12.** The written (character) syntax of identifiers, references, and conditions is not part of this metamodel. [Issue #13](https://github.com/heiko-jakob/deesse/issues/13) decides it with the profile format, and [Issue #14](https://github.com/heiko-jakob/deesse/issues/14) checks it. The syntax MUST express ID-1 to ID-11, ID-13, ID-14, and CR-1 to CR-7 without changing their meaning.
 - **ID-13.** Creation under ID-10 also returns the existing record when attempts run at the same time: exactly one record is created. A record that succeeds a cancelled or completed one (LC-8, CF-7) includes the identity of its predecessor in its inputs, and so has its own identity. Creating again with the inputs of the predecessor returns the latest record in that chain.
+- **ID-14.** An M3 or M2 release is described by one release record. The record contains the namespace, identifier, and version, and the digest of every file that belongs to the release, with the sections that are normative. An M2 release record also names exactly one M3 release. The digest of the record is the content digest of the release. A published record is immutable. The namespace owner assigns the version and decides whether the release is accepted. That decision is recorded outside the record. An M3 release that consists of one file may contain its own record. In that case, the digest of the file is the content digest of the release.
 
 ## 8. Profile composition and tailoring
 
@@ -446,7 +459,7 @@ The row "Mandatory rule" takes precedence over every other row. No recorded reso
 
 ## 9. Roles, principals, and authority
 
-This section explains rules that are stated elsewhere. Five things are different and none of them implies another: the **principal** that acts, the formal **process role**, the **role assignment** of a principal to a role, the **technical permission** to perform an operation, and any contribution capacity that a repository uses in its own workflow. PR-1 to PR-7 in [section 4.3](#43-records) state what a principal, an assignment, and an independence constraint contain. CF-10 and CF-11 in [section 4.2](#42-project-and-project-configuration) state where the first authority comes from.
+This section explains rules that are stated elsewhere. Five things are different and none of them implies another: the **principal** that acts, the formal **process role**, the **role assignment** of a principal to a role, the **technical permission** to perform an operation, and any contribution capacity that a repository uses in its own workflow. PR-1 to PR-7 in [section 4.3](#43-records) state what a principal, an assignment, and an independence constraint contain. CF-10 and CF-11 in [section 4.2](#42-project-and-project-configuration) state where the first authority comes from, and CF-15 states how it is restored.
 
 These concepts express constraints. They do not implement identity management, authorization enforcement, or a universal separation-of-duties rule.
 
@@ -498,7 +511,6 @@ The root README has the requirement "Housing must provide IP65 protection". It i
 
 | No. | Question | Affected rules | Needed for |
 |---|---|---|---|
-| 1 | Which edition of the MOF specification does M3 refer to, and is the part called EMOF sufficient? | LV-1 | Before the first M3 release |
 | 2 | Are phases needed as a concept of their own? | ID-11, CF-1 | Later profiles |
 | 5 | Does a project need its own lifecycle? | CF-1, LC-1 | Before a profile uses project states |
 
@@ -513,6 +525,7 @@ The root README has the requirement "Housing must provide IP65 protection". It i
 
 | No. | Question | Affected rules | Decision |
 |---|---|---|---|
+| 1 | Which edition of the MOF specification does M3 refer to, and is the part called EMOF sufficient? | LV-1 | Decided: none. [M3 release 1.0](m3.md) defines its own small vocabulary. MOF is an informative comparison, and no conformance is claimed. |
 | 3 | Is the default in PR-4 for agents and services right for Déesse? | PR-4 | Decided: PR-4 states the rule, and the [Déesse development profile](profiles/deesse.md) applies it |
 | 4 | Who formally accepts the metamodel, and at which decision point? | None | Set for this specification by the [temporary bootstrap acceptance rule](../../CONTRIBUTING/BOOTSTRAP-METAMODEL-ACCEPTANCE.md); no decision point |
 
