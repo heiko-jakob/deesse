@@ -52,7 +52,7 @@ These are distinct responsibilities:
 
 A process definition should identify the role responsible for each required check or decision. Task completion must not be treated as automatic product acceptance or approval.
 
-The current [Decision Points](decision-points.md) document identifies `system-owner` as the responsible role for `installation-ready`. The repository does not yet define a complete responsibility matrix for the individual bootstrap activities. The six activity definitions in [Activities](activities.md) therefore leave responsible and participating role allocations explicitly unassigned; the `bootstrap-operator` and `security-owner` examples are not binding assignments. Do not infer activity responsibility or separation of duties from those role identifiers.
+The [Decision Points](decision-points.md) document identifies `system-owner` as the responsible role for `installation-ready`. The profile [`bootstrap-minimal` 1.0](profiles/bootstrap-minimal/1.0/README.md) assigns the responsible and participating roles of the six bootstrap activities. Do not infer a separation of duties from role identifiers. That profile requires none.
 
 ## Separation of duties
 
@@ -66,26 +66,19 @@ Where independence is required, the process profile should specify:
 4. How exceptions are authorized and recorded.
 5. What evidence demonstrates that the required independence was respected.
 
-The repository has not yet defined a complete separation-of-duties policy or implemented technical enforcement. Do not infer one from the example role names.
+The repository has not yet defined a complete separation-of-duties policy or implemented technical enforcement. Do not infer one from the role names.
 
 ## Conceptual bootstrap roles
 
-Only one bootstrap role currently has a documented binding responsibility in the repository:
+The profile [`bootstrap-minimal` 1.0](profiles/bootstrap-minimal/1.0/README.md) defines three roles. They are binding for every project that uses it, once that version is active. Its `release.yaml` states this.
 
-| Role ID | Example name | Documented responsibility |
+| Role ID | Name | Responsibility |
 |---|---|---|
-| `system-owner` | System Owner | Accountable for the system and responsible for the `installation-ready` approval identified in [Decision Points](decision-points.md) (unassigned to any person/account in this repository). |
+| `system-owner` | System owner | Accountable for the system. Decides at all decision points, including `installation-ready`, and accepts products. |
+| `bootstrap-operator` | Bootstrap operator | Responsible for `capture-installation-context`, `configure-administrator`, `configure-system`, and `activate-process-baseline` |
+| `security-owner` | Security owner | Responsible for `configure-identity` and `verify-installation` |
 
-### Illustrative / candidate roles (non-normative)
-
-The following identifiers appear in the root README's illustrative `bootstrap-minimal` example only. They are **outside the binding role catalogue**, carry **no assigned activities** in [Activities](activities.md), and must not be treated as approved responsibilities or separation-of-duties controls:
-
-| Role ID | Example name | Illustrative focus (non-binding) |
-|---|---|---|
-| `bootstrap-operator` | Bootstrap Operator | Could perform or coordinate installation configuration activities if assigned by a future accepted profile |
-| `security-owner` | Security Owner | Could provide security-focused input or review if required and assigned by a future accepted profile |
-
-Other activity, product, review, and verification assignments must be defined in a reviewed, accepted process profile before they are treated as binding process rules.
+The repository assigns none of them to a person or account. Other activity, product, review, and verification assignments must be defined in a reviewed, accepted process profile before they are treated as binding process rules.
 
 ### Illustrative assignment
 

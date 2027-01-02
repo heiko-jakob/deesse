@@ -21,7 +21,7 @@ All six technical bootstrap products are individually required:
 
 The first five products are the direct outputs of the first five technical activities. The verification report is an additional product produced by `verify-installation`; it records the results and evidence for the five configuration/baseline products and the related technical, security, and process-readiness checks. **The report does not replace, absorb, or waive the requirement for any of the five configuration/baseline products.**
 
-Each decision-point definition must declare the state that each required product has to reach, using the [product states](products.md#product-states-and-eligibility). Only the current revision of a product can satisfy a prerequisite. The `bootstrap-minimal` example does not yet declare these states for `installation-ready`. That is a gap for the profile work ([Issue #13](https://github.com/heiko-jakob/deesse/issues/13)), and this document does not choose them.
+Each decision-point definition must declare the state that each required product has to reach, using the [product states](products.md#product-states-and-eligibility). Only the current revision of a product can satisfy a prerequisite. For `installation-ready`, the profile [`bootstrap-minimal` 1.0](profiles/bootstrap-minimal/1.0/README.md) declares them.
 
 Each required product must be available, current for the baseline being evaluated, and supported by the evidence/acceptance criteria applicable to that product. The report must show the results of required technical, security, and process checks. Missing, stale, incomplete, or unverifiable evidence leaves the decision point pending/not evaluable. A complete report that records failed mandatory checks is evaluable but cannot support approval; the authorized role may reject readiness with a recorded rationale.
 
@@ -32,7 +32,7 @@ Each required product must be available, current for the baseline being evaluate
 - **Not a prerequisite:** `operational-approval` is created by the decision; it must never be required as an input to its own decision point.
 - **Activity boundary:** The six technical activities are defined in [Activities](activities.md). Evaluating `installation-ready` is a decision-point action, not a seventh “approve operation” activity.
 - **Role assignment:** This document identifies the process role, not the person/principal assigned to it. It does not require the approver to be a different principal from the people who prepared or submitted evidence. Any independence rule must come from an explicitly accepted policy; none is inferred here.
-- **Configuration not yet defined:** The rules under [Approval by several roles](#approval-by-several-roles) also apply to a decision point with one approving role. They require the profile or project configuration to name the opening, finalization, and cancellation authorities, the approval rule, and the permitted overlaps. None of these is defined yet for `installation-ready`, and this document does not assign them.
+- **Configuration:** The rules under [Approval by several roles](#approval-by-several-roles) also apply to a decision point with one approving role. They require the profile or project configuration to name the opening, finalization, and cancellation authorities, the approval rule, and the permitted overlaps. For `installation-ready`, the profile [`bootstrap-minimal` 1.0](profiles/bootstrap-minimal/1.0/README.md) names them.
 
 ### Evaluation outcomes
 
