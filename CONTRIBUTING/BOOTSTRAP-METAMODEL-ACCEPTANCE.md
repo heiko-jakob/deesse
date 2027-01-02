@@ -6,7 +6,7 @@
 
 ## 1. Scope
 
-This is a temporary bootstrap rule for one product of the Déesse repository: the process metamodel specification in `docs/process/metamodel.md`. It covers no other product, no decision point, and no Project that is managed with Déesse. It creates no formal Déesse process role.
+This is a temporary bootstrap rule for one product of the Déesse repository: the process metamodel. A release of it consists of the content that its release record in `docs/process/releases/` names, together with the M3 release that the record names. It covers no other product, no decision point, and no Project that is managed with Déesse. It creates no formal Déesse process role.
 
 ## 2. Acceptance authority
 
@@ -16,18 +16,18 @@ The authority cannot be delegated. An agent or service cannot exercise it. An ag
 
 ## 3. Conditions before a decision
 
-All of these apply to one exact revision, named by commit and Git blob:
+All of these apply to one exact release, named by the commit and the Git blobs of its release record and of its M3 release. The blobs in the release record fix the remaining content:
 
-1. The reviews that the [Déesse development profile](../docs/process/profiles/deesse.md) requires for High risk are recorded for that content.
+1. The reviews that the [Déesse development profile](../docs/process/profiles/deesse.md) requires for High risk are recorded for that content. A review of a proposal counts here if the accepted files have exactly the blobs that it assessed. A later commit that only copies these files does not make it outdated.
 2. No Blocker or Major finding is open. Each open Minor finding is listed with its disposition.
-3. Each acceptance criterion of Issue #12 is assessed as met or not met, with evidence. All are met.
+3. Each acceptance criterion of the issue under which the release is prepared is assessed as met or not met, with evidence. All are met.
 4. Each open design decision in the specification is listed, with whether it blocks acceptance. A decision that the specification requires before acceptance is recorded first.
 
 ## 4. Decision record
 
-The decision is a comment on Issue #12 from the authority's own account. It states:
+The decision is a comment on that issue from the authority's own account. It states:
 
-- the file, commit, and blob
+- the release, the commit, and the blobs of the release record and of the M3 release
 - the outcome: `accepted` or `refused`
 - the criteria applied and the link to the review
 - the rationale and any remaining limitations
@@ -38,9 +38,9 @@ A recorded decision is not edited. A correction or a withdrawal is a new comment
 
 ## 5. Effect
 
-- `accepted` applies to that exact content only. A changed specification is a proposal again until it is accepted.
+- `accepted` applies to that exact content only. A changed specification is a proposal again until it is accepted in a new release.
 - A merge, a review, a label, a closed issue, or repository access is not acceptance.
-- Changing the status text in the specification is a separate change. It does not alter the rules, and the record of section 4 states this limit.
+- After an acceptance, `docs/process/releases/README.md` is updated with a link to the decision. That file is an index and not part of a release.
 - Acceptance does not authorize implementation and does not approve any decision point.
 
 ## 6. End of the rule

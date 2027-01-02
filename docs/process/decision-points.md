@@ -117,7 +117,7 @@ The `operational-approval` product is deliberately absent from `required_product
 
 ## Approval by several roles
 
-These are design-stage rules from [Issue #83](https://github.com/heiko-jakob/deesse/issues/83), proposal v5. They are not an accepted process metamodel (see [Issue #12](https://github.com/heiko-jakob/deesse/issues/12)) and describe no implemented behavior. **MUST** and **MUST NOT** state what a conforming model has to satisfy.
+These rules are part of the process metamodel. [Metamodel releases](releases/README.md) states which release is accepted. They describe no implemented behavior. **MUST** and **MUST NOT** state what a conforming model has to satisfy.
 
 The levels M1a, M1b, and M0 are explained in [Modelling levels](README.md#modelling-levels). A **cycle** is one evaluation of a decision point, from opening to finalization or cancellation.
 
@@ -168,6 +168,7 @@ At evaluation open, the system or the opener MUST validate electorate viability 
 - For `all`, every role seat must have a designated voter.
 - For `any`, at least one role seat must have a designated voter.
 - For `quorum`, at least `quorum_count` role seats must have a designated voter.
+- Under every rule, each role seat whose `approve` vote [TA-5](metamodel.md#82-tailoring-and-applicability) requires must have a designated voter.
 
 If the designation does not pass, the evaluation MUST NOT open. It MUST be marked `invalid-electorate` with the failed roles/constraints recorded. The system MUST NOT lower the quorum, silently drop a role, count one principal twice, or treat an empty electorate as satisfied. This is a configuration/authority failure, not a rejection of the underlying proposal or product.
 
@@ -175,9 +176,9 @@ If the designation does not pass, the evaluation MUST NOT open. It MUST be marke
 
 Opening a cycle snapshots the required role seats, eligible principals, their role assignments, authority basis, designated voters, vacant seats, decision rule, quorum count, and the exact baseline/product/evidence revision being evaluated.
 
-- **Vacancy:** Under `all`, a vacant seat at open fails the viability test. Under `any` and `quorum`, the cycle can open if enough designated voters remain.
+- **Vacancy:** Under `all`, a vacant seat at open fails the viability test. Under `any` and `quorum`, the cycle can open if enough designated voters remain and no seat that TA-5 requires is vacant.
 - **Delegation:** A delegate is eligible only if a valid, explicit delegation record exists at open, identifies the delegating authority, delegate, role seat, scope, effective period, and permitted decision, and is included in the snapshot. Informal substitution is invalid.
-- **Authority revoked before finalization:** A revoked, expired, or otherwise invalidated assignment/delegation cannot support a final vote. Its vote becomes ineffective for finalization, but the vote event and revocation evidence remain in history. The cycle MUST be paused and viability recalculated. If the threshold is still reachable, the cycle resumes with that seat vacant. If it is not, the cycle MUST be cancelled or remain blocked; it MUST NOT finalize. The voter of a seat is never replaced within a cycle.
+- **Authority revoked before finalization:** A revoked, expired, or otherwise invalidated assignment/delegation cannot support a final vote. Its vote becomes ineffective for finalization, but the vote event and revocation evidence remain in history. The cycle MUST be paused and viability recalculated. If the threshold is still reachable and the seat is not one whose `approve` vote TA-5 requires, the cycle resumes with that seat vacant. Otherwise, the cycle MUST be cancelled or remain blocked; it MUST NOT finalize. The voter of a seat is never replaced within a cycle.
 - **Assignment changes after open:** New assignments do not silently enter the snapshot. The current cycle must be cancelled by an authorized actor and a new cycle opened if the electorate must change.
 - **Cancellation authority:** M1b MUST name a `cancellation_authority` role for each decision-point definition. It may be the same role as `finalization_authority`, but this must be stated. "Authorized actor" in this section means a principal with a currently valid assignment to that role.
 - **Carry-over:** Votes do not carry over to a new cycle by default. A profile MAY permit carry-over only if it explicitly specifies the same role seat, unchanged decision subject revision and pinned tuple, continuing authority of the same principal, and a verifiable prior vote; each carried vote must be revalidated and linked. No vote carries across a changed product revision, baseline, electorate, or decision rule.
@@ -225,8 +226,18 @@ Independence is assessed per reviewer and MUST NOT be stored only as a ReviewRec
 
 1. **Operating relationship:** who operates or directs the reviewer and for whom.
 2. **Conflict status:** none disclosed, disclosed and assessed, or unresolved; include the conflict and disposition.
-3. **Review independence classification:** `independent`, `second-opinion`, or `self-review`.
+3. **Review independence classification:** `independent`, `second-opinion`, or `self-review`, as defined below.
 4. **Applicable independence/qualification standard:** exact profile or standard and mapped tier, if any.
+
+The classifications are, from strongest to weakest:
+
+| Classification | The reviewer |
+|---|---|
+| `independent` | did not prepare the subject revision, has a different accountable person from every principal who prepared it (PR-6), and has no unresolved conflict |
+| `second-opinion` | did not prepare the subject revision, but does not meet every condition for `independent`. An agent of the person who prepared it belongs here. |
+| `self-review` | took part in preparing the subject revision |
+
+To prepare a revision means to do work that contributes to its content. Two accounts of one human are one principal. A review satisfies a required minimum if its classification is the same or stronger.
 
 A mapped standard tier MUST NOT upgrade a `second-opinion` or `self-review` classification to `independent`. Independence cannot be inferred from model count, account count, tool count, or agent/human distinction.
 
@@ -247,6 +258,16 @@ The outcome vocabulary and its mapping to the [bootstrap review gate](../../CONT
 
 No unresolved Blocker or Major finding may coexist with a `passed` outcome unless the finding has been formally dispositioned by an authorized risk-accepting authority in accordance with the Gate. A Reviewer recommendation is not product acceptance, decision-point approval, risk acceptance, or implementation authorization.
 
+### Overruling a review outcome
+
+PR-4 lets a human with the role that the profile names overrule the review outcome of a service or agent. Under PR-4, the review outcome of a human cannot be overruled.
+
+- An overrule is an immutable event that is linked to one ReviewRecord. It names the human, the role assignment, the time, the reason, and one of two effects. The ReviewRecord keeps its original outcome and its independence classification.
+- **Counts as passed:** the record satisfies the review requirement for which it was made, if it also meets the minimum classification and every other evidence rule. For each open Blocker and Major finding, the event MUST state why the finding is incorrect or does not apply. A correct finding cannot be set aside in this way. It is corrected, or it is `accepted-as-is` under the rules above.
+- **Does not count:** the record satisfies no review requirement. If it was already used as evidence, it is stale and EV-6 applies. A product revision that is already `verified` keeps its state, but it satisfies the `verified` predicate again only when new passing evidence is recorded.
+- A result that relies on an overrule MUST be described as such.
+- An overrule is not a verification, a product acceptance, or a decision-point approval.
+
 ### Immutability and distinction from other records
 
 A ReviewRecord MUST be append-only after publication. Corrections, clarifications, finding disposition, or re-review results MUST be recorded as linked immutable events or new ReviewRecords; the original record MUST remain retrievable with its original content identity. A ReviewRecord references VerificationRecords and EvidenceRecords it examined; it does not own, silently rewrite, or become the producer of those records.
@@ -263,4 +284,4 @@ A task marked complete does not by itself mean that its output product has been 
 
 ## Status and acceptance boundary
 
-These are documented design-stage semantics, not an implemented runtime decision engine or state machine. The repository has not yet established a formal process-role/decision-point route for accepting the process model. A positive contribution review, issue closure, or GitHub merge is not by itself formal Déesse process-model acceptance. Draft PR #52's proposed metamodel and outcome vocabulary remain unaccepted; this document does not rely on them.
+These are documented design-stage semantics, not an implemented runtime decision engine or state machine. Only the sections that the release record names belong to a release of the process metamodel. [Metamodel releases](releases/README.md) states which release is accepted and under which rule. A positive contribution review, issue closure, or GitHub merge is not by itself formal Déesse process-model acceptance.

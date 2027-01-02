@@ -63,7 +63,7 @@ This table summarizes the currently documented state only. It does **not** grant
 |---|---|---|
 | Review recommendation | Assigned `Reviewer` contribution capacity | Evaluates work and recommends an outcome; **does not** authorize implementation, accept products, or approve decision points ([Reviewer guide](CONTRIBUTING/REVIEWER.md)). |
 | Bootstrap implementation authorization (Déesse itself) | `Heiko Jakob` (repository owner and maintainer) | Temporary bootstrap gate only ([BOOTSTRAP-REVIEW-GATE.md](CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md) §5); does **not** govern other Projects managed using Déesse. |
-| Formal product acceptance | Process metamodel specification: `Heiko Jakob` (repository owner and maintainer). All other products: `undefined` | Temporary rule for the metamodel only ([BOOTSTRAP-METAMODEL-ACCEPTANCE.md](CONTRIBUTING/BOOTSTRAP-METAMODEL-ACCEPTANCE.md)); the wider process-model gap is tracked in Issues #12 and #64; review, PR merge, or issue closure is **not** formal product acceptance. |
+| Formal product acceptance | Process metamodel releases: `Heiko Jakob` (repository owner and maintainer). All other products: `undefined` | Temporary rule for the metamodel only ([BOOTSTRAP-METAMODEL-ACCEPTANCE.md](CONTRIBUTING/BOOTSTRAP-METAMODEL-ACCEPTANCE.md)); the wider process-model gap is tracked in Issues #12 and #64; review, PR merge, or issue closure is **not** formal product acceptance. |
 | Formal decision-point approval | `system-owner` role for `installation-ready` (unassigned in repository); all other decision points `undefined` | Only `installation-ready` has a documented responsible role ([Decision points](docs/process/decision-points.md)). |
 
 Apply the following sources according to their subject:
