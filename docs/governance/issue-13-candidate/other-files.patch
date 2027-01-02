@@ -1,0 +1,316 @@
+diff --git a/README.md b/README.md
+index d982185..37b3300 100644
+--- a/README.md
++++ b/README.md
+@@ -265,88 +265,11 @@ The six technical activities and the final decision point are separate process e
+ 
+ “Approve operation” is the decision-point evaluation represented by `installation-ready`; it is not an activity and does not create a separate task.
+ 
+-### Example Bootstrap Profile
++### Bootstrap Profile
+ 
+-```yaml
+-profile:
+-  id: bootstrap-minimal
+-  version: "1.0"
+-
+-roles:
+-  - id: bootstrap-operator
+-    name: Bootstrap Operator
+-
+-  - id: system-owner
+-    name: System Owner
+-
+-  - id: security-owner
+-    name: Security Owner
+-
+-products:
+-  - id: installation-context
+-    type: configuration
+-
+-  - id: administrator-account
+-    type: identity
+-
+-  - id: identity-configuration
+-    type: security-configuration
+-
+-  - id: system-configuration
+-    type: configuration
+-
+-  - id: process-baseline
+-    type: process-baseline
+-
+-  - id: installation-verification-report
+-    type: verification-evidence
+-
+-  - id: operational-approval
+-    type: decision-record
+-
+-activities:
+-  - id: capture-installation-context
+-    produces:
+-      - installation-context
+-
+-  - id: configure-administrator
+-    produces:
+-      - administrator-account
+-
+-  - id: configure-identity
+-    produces:
+-      - identity-configuration
+-
+-  - id: configure-system
+-    produces:
+-      - system-configuration
+-
+-  - id: activate-process-baseline
+-    produces:
+-      - process-baseline
+-
+-  - id: verify-installation
+-    produces:
+-      - installation-verification-report
+-
+-decision_points:
+-  - id: installation-ready
+-    requires:
+-      - installation-context
+-      - administrator-account
+-      - identity-configuration
+-      - system-configuration
+-      - process-baseline
+-      - installation-verification-report
+-    required_approvals:
+-      - system-owner
+-    produces:
+-      - operational-approval
+-```
+-
+-The role entries above identify reusable role concepts only. This example does not assign responsible or participating roles to the six activities; the activity responsibility matrix remains undefined. The `system-owner` role is the only bootstrap role with a currently documented binding responsibility: approval of `installation-ready`.
++The bootstrap process is defined in the versioned, machine-readable profile [`bootstrap-minimal` 1.0](docs/process/profiles/bootstrap-minimal/1.0/README.md). It contains the roles, products, activities, reviews, verifications, and decision points. Its `release.yaml` states whether the version is active.
+ 
+-**Profile versus instance terminology:** In a process-profile definition, `requires` declares the product types/identifiers that a decision-point definition depends on. In a project decision-point instance, `required_products` lists the concrete required products for that instance. These names describe different model levels; they are not interchangeable aliases. The profile's `required_approvals` and `produces` likewise describe the decision-point definition and its output contract.
++The profile is declarative data. No validator or process engine that uses it is implemented yet.
+ 
+ ---
+ 
+@@ -516,7 +439,7 @@ The intended model creates a task from an activity within a project:
+ 
+ ```yaml
+ task:
+-  id: system-bootstrap:configure-identity:v1
++  id: system-bootstrap:configure-identity:v1.0:1:perform
+   project_id: system-bootstrap
+   activity_id: configure-identity
+   status: open
+@@ -646,12 +569,12 @@ These outcome descriptions define intended process semantics only. They do not i
+ Every automatically generated bootstrap task requires a stable key. The key must be stable across retries for the same logical resource and profile version:
+ 
+ ```
+-system-bootstrap:capture-installation-context:v1
+-system-bootstrap:configure-administrator:v1
+-system-bootstrap:configure-identity:v1
+-system-bootstrap:configure-system:v1
+-system-bootstrap:activate-process-baseline:v1
+-system-bootstrap:verify-installation:v1
++system-bootstrap:capture-installation-context:v1.0:1:perform
++system-bootstrap:configure-administrator:v1.0:1:perform
++system-bootstrap:configure-identity:v1.0:1:perform
++system-bootstrap:configure-system:v1.0:1:perform
++system-bootstrap:activate-process-baseline:v1.0:1:perform
++system-bootstrap:verify-installation:v1.0:1:perform
+ ```
+ 
+ The decision record is a separate output of the `installation-ready` evaluation. Re-evaluation creates a new record linked to the prior decision; it must not overwrite the historical record.
+diff --git a/docs/process/README.md b/docs/process/README.md
+index 1ce7c88..ffac8e7 100644
+--- a/docs/process/README.md
++++ b/docs/process/README.md
+@@ -7,6 +7,8 @@ This directory defines Déesse's process concepts and repository-specific tailor
+ - [Process metamodel](metamodel.md) — conceptual metamodel
+ - [Metamodel releases](releases/README.md) — the releases and their acceptance
+ - [M3 release](m3.md) — the vocabulary in which the metamodel is expressed
++- [Process profile `bootstrap-minimal` 1.0](profiles/bootstrap-minimal/1.0/README.md) — the machine-readable profile for installing a system, with a view for readers
++- [Namespaces](namespaces.md) — the owner and release authority of each namespace
+ - [Activities](activities.md) — Units of process work, including inputs, outputs, responsibilities, dependencies, and completion criteria
+ - [Roles](roles.md) — Role definitions, project assignments, responsibilities, and approval authority
+ - [Products](products.md) — Product types and examples
+diff --git a/docs/process/activities.md b/docs/process/activities.md
+index 8a06db7..349fe13 100644
+--- a/docs/process/activities.md
++++ b/docs/process/activities.md
+@@ -65,9 +65,9 @@ If an element is not applicable, the process definition should say so where its
+ 
+ ## Bootstrap activity catalogue
+ 
+-This catalogue defines the six reusable technical activities referenced by the README's `bootstrap-minimal` example. The stable IDs are the identifiers; the display names are the corresponding Bootstrap Process table labels.
++This catalogue defines the six reusable technical activities referenced by the process profile [`bootstrap-minimal` 1.0](profiles/bootstrap-minimal/1.0/README.md). The stable IDs are the identifiers; the display names are the corresponding Bootstrap Process table labels.
+ 
+-**Role-allocation status:** No complete responsibility matrix for these activities has been approved. The role IDs `bootstrap-operator` and `security-owner` appear in the profile as conceptual examples only; they must not be interpreted as assigned responsible or participating roles. The responsible and participating role assignments for each activity remain to be defined through the applicable process/profile work. Only `system-owner` as the approving role for the `installation-ready` decision point is currently documented as binding. Actual actors/principals are associated through project-specific assignments or execution records, not embedded in reusable activity definitions.
++**Role allocation:** This catalogue assigns no roles. A process profile assigns them. The profile [`bootstrap-minimal` 1.0](profiles/bootstrap-minimal/1.0/README.md) names one responsible role for each of these six activities, and the participating roles. Its `release.yaml` states whether that version is active. People and accounts are assigned to roles in the configuration of a project and not in an activity definition.
+ 
+ ### Stable identifier and display-name mapping
+ 
+@@ -85,8 +85,8 @@ This catalogue defines the six reusable technical activities referenced by the R
+ - **Purpose and applicability:** Establish a traceable description of the target installation and its deployment context. Applies to every `system-bootstrap` project.
+ - **Preconditions:** The bootstrap project exists and the deployment target can be identified.
+ - **Dependencies:** None among the six bootstrap activities.
+-- **Responsible role:** Unassigned; no formal process-role ID is allocated by the current design baseline.
+-- **Participating roles:** Unassigned; no formal process-role IDs are allocated by the current design baseline. See the role-allocation note above.
++- **Responsible role:** Assigned by the profile. See the role-allocation note above.
++- **Participating roles:** Assigned by the profile. See the role-allocation note above.
+ - **Inputs:** Deployment and environment information, intended instance identity, selected bootstrap profile/version, and references to required services. Secret values must not be copied into the product.
+ - **Output:** `installation-context`.
+ - **Completion criteria:** The context identifies the target instance, deployment/environment characteristics, selected profile baseline, and required service dependencies sufficiently for subsequent configuration and verification.
+@@ -98,8 +98,8 @@ This catalogue defines the six reusable technical activities referenced by the R
+ - **Purpose and applicability:** Establish the initial administrator identity needed to administer the installation securely.
+ - **Preconditions:** `installation-context` is available.
+ - **Dependencies:** `capture-installation-context`.
+-- **Responsible role:** Unassigned; no formal process-role ID is allocated by the current design baseline.
+-- **Participating roles:** Unassigned; no formal process-role IDs are allocated by the current design baseline. See the role-allocation note above.
++- **Responsible role:** Assigned by the profile. See the role-allocation note above.
++- **Participating roles:** Assigned by the profile. See the role-allocation note above.
+ - **Inputs:** `installation-context`, approved account/bootstrap policy, and securely handled credential material.
+ - **Output:** `administrator-account`.
+ - **Completion criteria:** The initial administrator account exists, can authenticate, has only the intended administrative authority, and any temporary credential has been replaced or securely handled. No default password is permitted.
+@@ -111,8 +111,8 @@ This catalogue defines the six reusable technical activities referenced by the R
+ - **Purpose and applicability:** Configure the identity and authorization mechanisms required for controlled system operation.
+ - **Preconditions:** `installation-context` and `administrator-account` are available.
+ - **Dependencies:** `capture-installation-context`, `configure-administrator`.
+-- **Responsible role:** Unassigned; no formal process-role ID is allocated by the current design baseline.
+-- **Participating roles:** Unassigned; no formal process-role IDs are allocated by the current design baseline. See the role-allocation note above. The existing `security-owner` example is not an approved assignment.
++- **Responsible role:** Assigned by the profile. See the role-allocation note above.
++- **Participating roles:** Assigned by the profile. See the role-allocation note above.
+ - **Inputs:** `installation-context`, `administrator-account`, and the intended identity/authorization configuration.
+ - **Output:** `identity-configuration`.
+ - **Completion criteria:** Required authentication and authorization settings are configured; the administrator can authenticate; permissions behave according to the approved configuration; and audit events are generated for relevant security actions.
+@@ -124,8 +124,8 @@ This catalogue defines the six reusable technical activities referenced by the R
+ - **Purpose and applicability:** Configure the application and infrastructure parameters required for the intended system instance.
+ - **Preconditions:** `installation-context`, `administrator-account`, and `identity-configuration` are available.
+ - **Dependencies:** `capture-installation-context`, `configure-administrator`, `configure-identity`.
+-- **Responsible role:** Unassigned; no formal process-role ID is allocated by the current design baseline.
+-- **Participating roles:** Unassigned; no formal process-role IDs are allocated by the current design baseline. See the role-allocation note above.
++- **Responsible role:** Assigned by the profile. See the role-allocation note above.
++- **Participating roles:** Assigned by the profile. See the role-allocation note above.
+ - **Inputs:** Installation context, administrator and identity configuration, deployment parameters, and references to required services.
+ - **Output:** `system-configuration`.
+ - **Completion criteria:** Required system settings are present and syntactically valid; persistence and required services are configured; and the configuration is consistent with the selected installation context.
+@@ -137,8 +137,8 @@ This catalogue defines the six reusable technical activities referenced by the R
+ - **Purpose and applicability:** Establish the versioned process baseline used to govern the bootstrap project and subsequent operation.
+ - **Preconditions:** The installation context and required administrator, identity, and system configuration products are available.
+ - **Dependencies:** `capture-installation-context`, `configure-administrator`, `configure-identity`, `configure-system`.
+-- **Responsible role:** Unassigned; no formal process-role ID is allocated by the current design baseline.
+-- **Participating roles:** Unassigned; no formal process-role IDs are allocated by the current design baseline. See the role-allocation note above.
++- **Responsible role:** Assigned by the profile. See the role-allocation note above.
++- **Participating roles:** Assigned by the profile. See the role-allocation note above.
+ - **Inputs:** `installation-context`, `identity-configuration`, `system-configuration`, and the selected `bootstrap-minimal` profile version.
+ - **Output:** `process-baseline`.
+ - **Completion criteria:** The selected profile is validated, its version and tailoring are recorded, and the resulting baseline is identifiable and available to the bootstrap project.
+@@ -150,8 +150,8 @@ This catalogue defines the six reusable technical activities referenced by the R
+ - **Purpose and applicability:** Assess whether the configured installation satisfies the defined technical, security, and process-readiness checks.
+ - **Preconditions:** The five preceding output products are available for assessment.
+ - **Dependencies:** `capture-installation-context`, `configure-administrator`, `configure-identity`, `configure-system`, `activate-process-baseline`.
+-- **Responsible role:** Unassigned; no formal process-role ID is allocated by the current design baseline.
+-- **Participating roles:** Unassigned; no formal process-role IDs are allocated by the current design baseline. See the role-allocation note above. This definition does not impose an independent-verifier or separation-of-duties rule.
++- **Responsible role:** Assigned by the profile. See the role-allocation note above.
++- **Participating roles:** Assigned by the profile. See the role-allocation note above. This definition does not impose an independent-verifier or separation-of-duties rule.
+ - **Inputs:** `installation-context`, `administrator-account`, `identity-configuration`, `system-configuration`, and `process-baseline`.
+ - **Output:** `installation-verification-report`.
+ - **Completion criteria:** The report records the checks performed, their results, the product/baseline versions assessed, identified deviations, and references to supporting evidence. The report must clearly identify failed, incomplete, or not-performed checks; it must not represent an incomplete verification as successful.
+@@ -162,7 +162,7 @@ This catalogue defines the six reusable technical activities referenced by the R
+ 
+ The six activities above produce the six required products: five configuration/baseline products and the verification report. The `installation-ready` decision point evaluates those products and the required approval; it is not an activity. Its authorized decision role is `system-owner`, and its `operational-approval` decision record is an output of that evaluation. See [Decision Points](decision-points.md) and [Products](products.md).
+ 
+-The definitions are a documented design-stage baseline. They do not establish formal process-model acceptance, an approved activity responsibility matrix, a task-state model, or implemented runtime execution.
++The definitions are a documented design-stage baseline. They do not establish formal process-model acceptance, a task-state model, or implemented runtime execution.
+ 
+ ## Execution and completion
+ 
+@@ -196,7 +196,7 @@ For repository changes, follow [CONTRIBUTING](../../CONTRIBUTING.md): the issue
+ 
+ ## Bootstrap activity examples
+ 
+-The canonical definitions and role-allocation status for all six bootstrap activities are maintained in the [Bootstrap activity catalogue](#bootstrap-activity-catalogue) above. Do not define an activity ID a second time in a separate example. Profile-specific role assignments belong in the relevant profile or project assignment records; the catalogue deliberately leaves them unassigned until a responsibility matrix is approved.
++The six bootstrap activities are described in the [Bootstrap activity catalogue](#bootstrap-activity-catalogue) above. The machine-readable definitions, with their roles, are in the profile [`bootstrap-minimal` 1.0](profiles/bootstrap-minimal/1.0/README.md). Do not define an activity ID again in a separate example.
+ 
+ ## Relationship to V-Modell XT
+ 
+diff --git a/docs/process/decision-points.md b/docs/process/decision-points.md
+index 4126ba5..b78dbe7 100644
+--- a/docs/process/decision-points.md
++++ b/docs/process/decision-points.md
+@@ -21,7 +21,7 @@ All six technical bootstrap products are individually required:
+ 
+ The first five products are the direct outputs of the first five technical activities. The verification report is an additional product produced by `verify-installation`; it records the results and evidence for the five configuration/baseline products and the related technical, security, and process-readiness checks. **The report does not replace, absorb, or waive the requirement for any of the five configuration/baseline products.**
+ 
+-Each decision-point definition must declare the state that each required product has to reach, using the [product states](products.md#product-states-and-eligibility). Only the current revision of a product can satisfy a prerequisite. The `bootstrap-minimal` example does not yet declare these states for `installation-ready`. That is a gap for the profile work ([Issue #13](https://github.com/heiko-jakob/deesse/issues/13)), and this document does not choose them.
++Each decision-point definition must declare the state that each required product has to reach, using the [product states](products.md#product-states-and-eligibility). Only the current revision of a product can satisfy a prerequisite. For `installation-ready`, the profile [`bootstrap-minimal` 1.0](profiles/bootstrap-minimal/1.0/README.md) declares them.
+ 
+ Each required product must be available, current for the baseline being evaluated, and supported by the evidence/acceptance criteria applicable to that product. The report must show the results of required technical, security, and process checks. Missing, stale, incomplete, or unverifiable evidence leaves the decision point pending/not evaluable. A complete report that records failed mandatory checks is evaluable but cannot support approval; the authorized role may reject readiness with a recorded rationale.
+ 
+@@ -32,7 +32,7 @@ Each required product must be available, current for the baseline being evaluate
+ - **Not a prerequisite:** `operational-approval` is created by the decision; it must never be required as an input to its own decision point.
+ - **Activity boundary:** The six technical activities are defined in [Activities](activities.md). Evaluating `installation-ready` is a decision-point action, not a seventh “approve operation” activity.
+ - **Role assignment:** This document identifies the process role, not the person/principal assigned to it. It does not require the approver to be a different principal from the people who prepared or submitted evidence. Any independence rule must come from an explicitly accepted policy; none is inferred here.
+-- **Configuration not yet defined:** The rules under [Approval by several roles](#approval-by-several-roles) also apply to a decision point with one approving role. They require the profile or project configuration to name the opening, finalization, and cancellation authorities, the approval rule, and the permitted overlaps. None of these is defined yet for `installation-ready`, and this document does not assign them.
++- **Configuration:** The rules under [Approval by several roles](#approval-by-several-roles) also apply to a decision point with one approving role. They require the profile or project configuration to name the opening, finalization, and cancellation authorities, the approval rule, and the permitted overlaps. For `installation-ready`, the profile [`bootstrap-minimal` 1.0](profiles/bootstrap-minimal/1.0/README.md) names them.
+ 
+ ### Evaluation outcomes
+ 
+diff --git a/docs/process/products.md b/docs/process/products.md
+index c28be8d..84a888c 100644
+--- a/docs/process/products.md
++++ b/docs/process/products.md
+@@ -144,4 +144,4 @@ A ReviewRecord is assessment evidence, not a VerificationRecord; a VerificationR
+ 
+ ## Gaps for the bootstrap products
+ 
+-The `bootstrap-minimal` example does not yet declare evidence requirements, review independence, or whether separate acceptance is required for its products. Until a profile declares them, no bootstrap product can be reported as `verified` under these rules. The gap must be closed in the profile work ([Issue #13](https://github.com/heiko-jakob/deesse/issues/13)). This document does not choose values.
++The profile [`bootstrap-minimal` 1.0](profiles/bootstrap-minimal/1.0/README.md) declares the required evidence, the minimum review class, and whether separate acceptance is required for each of the six bootstrap products. This closes the gap that this section described before ([Issue #13](https://github.com/heiko-jakob/deesse/issues/13)). A project can use these declarations once that version is active, which its `release.yaml` states.
+diff --git a/docs/process/roles.md b/docs/process/roles.md
+index b673fa4..5e3c23a 100644
+--- a/docs/process/roles.md
++++ b/docs/process/roles.md
+@@ -52,7 +52,7 @@ These are distinct responsibilities:
+ 
+ A process definition should identify the role responsible for each required check or decision. Task completion must not be treated as automatic product acceptance or approval.
+ 
+-The current [Decision Points](decision-points.md) document identifies `system-owner` as the responsible role for `installation-ready`. The repository does not yet define a complete responsibility matrix for the individual bootstrap activities. The six activity definitions in [Activities](activities.md) therefore leave responsible and participating role allocations explicitly unassigned; the `bootstrap-operator` and `security-owner` examples are not binding assignments. Do not infer activity responsibility or separation of duties from those role identifiers.
++The [Decision Points](decision-points.md) document identifies `system-owner` as the responsible role for `installation-ready`. The profile [`bootstrap-minimal` 1.0](profiles/bootstrap-minimal/1.0/README.md) assigns the responsible and participating roles of the six bootstrap activities. Do not infer a separation of duties from role identifiers. That profile requires none.
+ 
+ ## Separation of duties
+ 
+@@ -66,26 +66,19 @@ Where independence is required, the process profile should specify:
+ 4. How exceptions are authorized and recorded.
+ 5. What evidence demonstrates that the required independence was respected.
+ 
+-The repository has not yet defined a complete separation-of-duties policy or implemented technical enforcement. Do not infer one from the example role names.
++The repository has not yet defined a complete separation-of-duties policy or implemented technical enforcement. Do not infer one from the role names.
+ 
+ ## Conceptual bootstrap roles
+ 
+-Only one bootstrap role currently has a documented binding responsibility in the repository:
++The profile [`bootstrap-minimal` 1.0](profiles/bootstrap-minimal/1.0/README.md) defines three roles. They are binding for every project that uses it, once that version is active. Its `release.yaml` states this.
+ 
+-| Role ID | Example name | Documented responsibility |
++| Role ID | Name | Responsibility |
+ |---|---|---|
+-| `system-owner` | System Owner | Accountable for the system and responsible for the `installation-ready` approval identified in [Decision Points](decision-points.md) (unassigned to any person/account in this repository). |
++| `system-owner` | System owner | Accountable for the system. Decides at all decision points, including `installation-ready`, and accepts products. |
++| `bootstrap-operator` | Bootstrap operator | Responsible for `capture-installation-context`, `configure-administrator`, `configure-system`, and `activate-process-baseline` |
++| `security-owner` | Security owner | Responsible for `configure-identity` and `verify-installation` |
+ 
+-### Illustrative / candidate roles (non-normative)
+-
+-The following identifiers appear in the root README's illustrative `bootstrap-minimal` example only. They are **outside the binding role catalogue**, carry **no assigned activities** in [Activities](activities.md), and must not be treated as approved responsibilities or separation-of-duties controls:
+-
+-| Role ID | Example name | Illustrative focus (non-binding) |
+-|---|---|---|
+-| `bootstrap-operator` | Bootstrap Operator | Could perform or coordinate installation configuration activities if assigned by a future accepted profile |
+-| `security-owner` | Security Owner | Could provide security-focused input or review if required and assigned by a future accepted profile |
+-
+-Other activity, product, review, and verification assignments must be defined in a reviewed, accepted process profile before they are treated as binding process rules.
++The repository assigns none of them to a person or account. Other activity, product, review, and verification assignments must be defined in a reviewed, accepted process profile before they are treated as binding process rules.
+ 
+ ### Illustrative assignment
+ 

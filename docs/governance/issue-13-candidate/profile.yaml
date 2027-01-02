@@ -1,0 +1,1290 @@
+profile:
+  namespace: deesse.process-profiles
+  id: bootstrap-minimal
+  version: "1.0"
+  name: Minimal bootstrap
+  description: The process for installing a Déesse system and approving it for regular operation. One person can perform all of it alone.
+  type: platform-baseline
+  applies-to: system-project
+  m2-release: {namespace: deesse.process-metamodel, id: process-metamodel, version: "1.0", digest: 'git-blob-sha256:820b35e8ea1114a433a9905ef4251cee4b2e2a303d0d395fd38b79233832d4b4'}
+  sources:
+    - owner: Heiko Jakob
+      source-type: technical specification
+      id: docs/process/activities.md
+      edition: dd7febf713b9e7fdf9baf09e763414cf28a2e79383bab9187813d579e500bb3d
+      read-on: '2027-01-02'
+      digest: git-blob-sha256:8a06db7ed495d348893defd684fb547f947e5200e9b2c5e675f19e4161cca810
+    - owner: Heiko Jakob
+      source-type: technical specification
+      id: docs/process/decision-points.md
+      edition: dd7febf713b9e7fdf9baf09e763414cf28a2e79383bab9187813d579e500bb3d
+      read-on: '2027-01-02'
+      digest: git-blob-sha256:4126ba581d5bea6d091d7253de29117bf56e4e9386b1dfe280a0ebb070d95743
+    - owner: Heiko Jakob
+      source-type: technical specification
+      id: docs/process/products.md
+      edition: dd7febf713b9e7fdf9baf09e763414cf28a2e79383bab9187813d579e500bb3d
+      read-on: '2027-01-02'
+      digest: git-blob-sha256:c28be8d532fb69726a23853f256f6e1b123a9f3321d4ac67f24769722a805a11
+    - owner: Heiko Jakob
+      source-type: technical specification
+      id: docs/process/roles.md
+      edition: dd7febf713b9e7fdf9baf09e763414cf28a2e79383bab9187813d579e500bb3d
+      read-on: '2027-01-02'
+      digest: git-blob-sha256:b673fa4fa6ca164b57bb189b78ff4392e0c04640431685831d76513d360bf3a5
+  context-attributes:
+    - id: second-reviewer
+      description: Whether someone other than the person who installs can perform the required reviews. A second account of the same human does not count.
+      values:
+        - value: available
+          meaning: Besides the person who installs, at least one other human, service, or agent can perform the reviews.
+        - value: none
+          meaning: One human installs alone, and no other human, service, or agent can perform the reviews.
+  authorities:
+    tailoring: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+    overrule: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+    risk-acceptance: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+    configuration-proposal: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+    configuration-activation: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+    configuration-withdrawal: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+  service-and-agent-permissions: [work, verification, review]
+  configuration-decision-points:
+    own-project: {namespace: deesse.process-profiles, id: configuration-approved, version: "1.0", digest: 'sha256:e7bf6e836cf8e2096e0dd5f1ea192de2aaa447f206cd8012b539fdae665a0074'}
+    other-projects: {namespace: deesse.process-profiles, id: project-configuration-approved, version: "1.0", digest: 'sha256:fe7087f286c353a4df6fd574c5ca43c5ba20fd259b4c0be2d74d254cd1f2c0f9'}
+  includes:
+    - kind: RoleDefinition
+      definition: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      obligation: mandatory
+    - kind: RoleDefinition
+      definition: {namespace: deesse.process-profiles, id: bootstrap-operator, version: "1.0", digest: 'sha256:c758397064cc216e727f250456caa2714637bd01fef7f0fe99725884a1d81bc4'}
+      obligation: mandatory
+    - kind: RoleDefinition
+      definition: {namespace: deesse.process-profiles, id: security-owner, version: "1.0", digest: 'sha256:947cf4f1829a57ee3853ad36009dc5f5755ae04f071a434e510a939f3f3bdd84'}
+      obligation: mandatory
+    - kind: Criterion
+      definition: {namespace: deesse.process-profiles, id: target-identified, version: "1.0", digest: 'sha256:f02fab881a85eedbb583a7e940ad5d76f5a621e3c9f7b1992f3c683819c75b59'}
+      obligation: mandatory
+    - kind: Criterion
+      definition: {namespace: deesse.process-profiles, id: context-completed, version: "1.0", digest: 'sha256:5b5fcf83f1a8533c79818e3c4c75e224edf1860cfaaab8fae01be43648b2df56'}
+      obligation: mandatory
+    - kind: Criterion
+      definition: {namespace: deesse.process-profiles, id: administrator-completed, version: "1.0", digest: 'sha256:9d32116c8adb73379c17891eebaef8f19fb0f212470f6880fc9c13dfc458e38a'}
+      obligation: mandatory
+    - kind: Criterion
+      definition: {namespace: deesse.process-profiles, id: identity-completed, version: "1.0", digest: 'sha256:c5c4f33b95a7b4840781e87a6276a1548d143c884713c2a3ad54ef145f8e7ed8'}
+      obligation: mandatory
+    - kind: Criterion
+      definition: {namespace: deesse.process-profiles, id: system-completed, version: "1.0", digest: 'sha256:7df3ce6ec8b973ea2270d6d8cce4bb88395fc60fd48e5e7e40d8fd9feff57cc0'}
+      obligation: mandatory
+    - kind: Criterion
+      definition: {namespace: deesse.process-profiles, id: baseline-completed, version: "1.0", digest: 'sha256:e6b4e004ee16e352e6ae228d138cbf12e12918a80169846991062b41af609927'}
+      obligation: mandatory
+    - kind: Criterion
+      definition: {namespace: deesse.process-profiles, id: report-completed, version: "1.0", digest: 'sha256:59d78ba4573c738559b8e8a552e61f64c649f18094698325db1812c807c7f189'}
+      obligation: mandatory
+    - kind: Criterion
+      definition: {namespace: deesse.process-profiles, id: context-reviewed, version: "1.0", digest: 'sha256:2aac8845439a2baf693e9dd23fda3c3fc243e2af78fc5a8acd0b95289c0caa74'}
+      obligation: mandatory
+    - kind: Criterion
+      definition: {namespace: deesse.process-profiles, id: identity-reviewed, version: "1.0", digest: 'sha256:17a30dce5151f43f13d5a91bcea3802119d2b1c53ba7128d89d2289d7ff46e5d'}
+      obligation: mandatory
+    - kind: Criterion
+      definition: {namespace: deesse.process-profiles, id: administrator-verified, version: "1.0", digest: 'sha256:0e7c457dc4e0f0377f86f459484a8af3e1d654c5100437928f2053b4e74e6c55'}
+      obligation: mandatory
+    - kind: Criterion
+      definition: {namespace: deesse.process-profiles, id: identity-verified, version: "1.0", digest: 'sha256:1a5a3f6c6f7fd4501a92fcb658a2b04562cce4749d268c4299fa3216880e8b57'}
+      obligation: mandatory
+    - kind: Criterion
+      definition: {namespace: deesse.process-profiles, id: system-verified, version: "1.0", digest: 'sha256:202e5c039cd4d50e0520f3ae2cb10702591a151461e5b558ac45e5ea8d1d3db7'}
+      obligation: mandatory
+    - kind: Criterion
+      definition: {namespace: deesse.process-profiles, id: baseline-verified, version: "1.0", digest: 'sha256:e29dc16a7e1f6b8decc52c8c6e0eae2a77088aa3d5bb8a483dcfc7005a868269'}
+      obligation: mandatory
+    - kind: Criterion
+      definition: {namespace: deesse.process-profiles, id: report-verified, version: "1.0", digest: 'sha256:8c6ba21bafd6f504b1977b4471497bbda1c7a3d360547f1e17b05b63b32200cb'}
+      obligation: mandatory
+    - kind: Criterion
+      definition: {namespace: deesse.process-profiles, id: checks-passed, version: "1.0", digest: 'sha256:e4d56fb60332b5b824e080492ee4b7f7b3039f07486e151cc95c48169fd075a2'}
+      obligation: mandatory
+    - kind: Criterion
+      definition: {namespace: deesse.process-profiles, id: product-acceptable, version: "1.0", digest: 'sha256:7b4917b670f962498c263c1ec01e9d93f1368923a65c272e084e7ed4252e2ed0'}
+      obligation: mandatory
+    - kind: Criterion
+      definition: {namespace: deesse.process-profiles, id: configuration-valid, version: "1.0", digest: 'sha256:9f837541ff0d28a2e95b15a7f4246b294f2c30e3c95c2d0efd12a118ff7fcf86'}
+      obligation: mandatory
+    - kind: Criterion
+      definition: {namespace: deesse.process-profiles, id: risk-described, version: "1.0", digest: 'sha256:d6e609e22c09810f9729d227bd6633d1dab4be81566726df43a78c7bed92fe2c'}
+      obligation: mandatory
+    - kind: LifecycleDefinition
+      definition: {namespace: deesse.process-profiles, id: operator-product, version: "1.0", digest: 'sha256:47036d1ebebcb562e2252440ce1719ac1cfe9dd0c716c87c728e308e8509e457'}
+      obligation: mandatory
+    - kind: LifecycleDefinition
+      definition: {namespace: deesse.process-profiles, id: security-product, version: "1.0", digest: 'sha256:9a782c59b0b61ffb70bc4985f88c57aafebc40240c1b3e144089f538bee062eb'}
+      obligation: mandatory
+    - kind: LifecycleDefinition
+      definition: {namespace: deesse.process-profiles, id: report-product, version: "1.0", digest: 'sha256:37af7612414fd8086fb82c674c70a2e77f7a34b1df547bffa10d13130ec0fd16'}
+      obligation: mandatory
+    - kind: ReviewDefinition
+      definition: {namespace: deesse.process-profiles, id: context-review-second, version: "1.0", digest: 'sha256:807c7e3a05bb8155c1bfbf86d235839b33d84110b31dde17889a1a8e23379bb2'}
+      obligation: mandatory
+    - kind: ReviewDefinition
+      definition: {namespace: deesse.process-profiles, id: context-review-self, version: "1.0", digest: 'sha256:769f732c7fc2bcc2b8ceb594dbfbc1bd81434991e24e0d013274034dd2593feb'}
+      obligation: mandatory
+    - kind: ReviewDefinition
+      definition: {namespace: deesse.process-profiles, id: identity-review-second, version: "1.0", digest: 'sha256:5875ebcc2f12ee3d702d5a9f3f0e790ac3e79d2f80fbf9f50ec4531985c8029f'}
+      obligation: mandatory
+    - kind: ReviewDefinition
+      definition: {namespace: deesse.process-profiles, id: identity-review-self, version: "1.0", digest: 'sha256:bf0f1f6a1167e30ba3583ebc2ab1660ce4b7bb57ab2df924222440a8d6e8f852'}
+      obligation: mandatory
+    - kind: VerificationDefinition
+      definition: {namespace: deesse.process-profiles, id: administrator-verified, version: "1.0", digest: 'sha256:dc2fe4e029a7a020c08f76a9b0f249617dc8fcac1992584479b711a00198845d'}
+      obligation: mandatory
+    - kind: VerificationDefinition
+      definition: {namespace: deesse.process-profiles, id: identity-verified, version: "1.0", digest: 'sha256:dccd92305229813f9877952bd7819e0fbcc44130b1e087d3bbc622fa235dc98a'}
+      obligation: mandatory
+    - kind: VerificationDefinition
+      definition: {namespace: deesse.process-profiles, id: system-verified, version: "1.0", digest: 'sha256:1913abc3fd0f22634ee0511b800a348d17006de6aea5a9056918abfe102dd580'}
+      obligation: mandatory
+    - kind: VerificationDefinition
+      definition: {namespace: deesse.process-profiles, id: baseline-verified, version: "1.0", digest: 'sha256:a0e79a104314b8214684e7f02338449ce0a8a63d395926d9e12782b11c642365'}
+      obligation: mandatory
+    - kind: VerificationDefinition
+      definition: {namespace: deesse.process-profiles, id: report-verified, version: "1.0", digest: 'sha256:513db55e0e27c3e65810caa369a1ffa53f84889ecec3e9a280e5473c32e00526'}
+      obligation: mandatory
+    - kind: ProductDefinition
+      definition: {namespace: deesse.process-profiles, id: installation-context, version: "1.0", digest: 'sha256:9f0e787a793a89423ac4e925defd2608ab2258b4726eb735f51c8df7a4c23d0e'}
+      obligation: mandatory
+    - kind: ProductDefinition
+      definition: {namespace: deesse.process-profiles, id: administrator-account, version: "1.0", digest: 'sha256:5c0138d03d140c6ffdcc8f5430202011a2637907ccdec88a04f59371bdc77465'}
+      obligation: mandatory
+    - kind: ProductDefinition
+      definition: {namespace: deesse.process-profiles, id: identity-configuration, version: "1.0", digest: 'sha256:573b41d48a9cbfe2061449ca8b8451f87e181d94d3e9a7da9da1fd0ba5beb870'}
+      obligation: mandatory
+    - kind: ProductDefinition
+      definition: {namespace: deesse.process-profiles, id: system-configuration, version: "1.0", digest: 'sha256:debf81a98b3ff4db5b95bd3f73b1e9714e337069d1d386741eab24236420c665'}
+      obligation: mandatory
+    - kind: ProductDefinition
+      definition: {namespace: deesse.process-profiles, id: process-baseline, version: "1.0", digest: 'sha256:4146b01407d147b4f2d4785eb66fe18f224759324b660161e296c60256535d41'}
+      obligation: mandatory
+    - kind: ProductDefinition
+      definition: {namespace: deesse.process-profiles, id: installation-verification-report, version: "1.0", digest: 'sha256:8bf8af75522c10f3d6cafb281a8dc6c93e8dce893e09a7ed982c2ebeaa9fa8f4'}
+      obligation: mandatory
+    - kind: ActivityDefinition
+      definition: {namespace: deesse.process-profiles, id: capture-installation-context, version: "1.0", digest: 'sha256:c48e7b0c16df808748e440473a627e55a1f7955b89803fd821f79666b1ecf376'}
+      obligation: mandatory
+    - kind: ActivityDefinition
+      definition: {namespace: deesse.process-profiles, id: configure-administrator, version: "1.0", digest: 'sha256:1bd6dbf40a62db4856d862e75b2d54ba94ddf9b32e7a6edf7d0ebda851ff18f8'}
+      obligation: mandatory
+    - kind: ActivityDefinition
+      definition: {namespace: deesse.process-profiles, id: configure-identity, version: "1.0", digest: 'sha256:8dd19b3580e7ae933c5bad33c851d192171b0167f1622b5af016b10b47f328af'}
+      obligation: mandatory
+    - kind: ActivityDefinition
+      definition: {namespace: deesse.process-profiles, id: configure-system, version: "1.0", digest: 'sha256:6a7a5d8562eddfb5a1db7d24fc7a9867a680f793bfdb38070a62ce8a7e5c1aa7'}
+      obligation: mandatory
+    - kind: ActivityDefinition
+      definition: {namespace: deesse.process-profiles, id: activate-process-baseline, version: "1.0", digest: 'sha256:775849eacde125efd679a93b032186812edb40169a44db4c4f68a2174f0bec76'}
+      obligation: mandatory
+    - kind: ActivityDefinition
+      definition: {namespace: deesse.process-profiles, id: verify-installation, version: "1.0", digest: 'sha256:88ffb421580cf9e3bfab03617ca6374d0c805e9012efc9cb6c138db51a628552'}
+      obligation: mandatory
+    - kind: DecisionPointDefinition
+      definition: {namespace: deesse.process-profiles, id: installation-ready, version: "1.0", digest: 'sha256:7a1704639daa731f4eee3eb45a693b5774072e8c8cabe6ff5a0cb141c46eb9c0'}
+      obligation: mandatory
+    - kind: DecisionPointDefinition
+      definition: {namespace: deesse.process-profiles, id: configuration-approved, version: "1.0", digest: 'sha256:e7bf6e836cf8e2096e0dd5f1ea192de2aaa447f206cd8012b539fdae665a0074'}
+      obligation: mandatory
+    - kind: DecisionPointDefinition
+      definition: {namespace: deesse.process-profiles, id: project-configuration-approved, version: "1.0", digest: 'sha256:fe7087f286c353a4df6fd574c5ca43c5ba20fd259b4c0be2d74d254cd1f2c0f9'}
+      obligation: mandatory
+    - kind: DecisionPointDefinition
+      definition: {namespace: deesse.process-profiles, id: finding-accepted, version: "1.0", digest: 'sha256:df687651473ea2f20c779ba4b1357435eb68c9a08e5ac888c1bffe391ea0c169'}
+      obligation: mandatory
+  tailoring-points:
+    - id: t1
+      kind: [ReviewDefinition]
+      permitted-change: Raise minimum-classification to a stronger class.
+    - id: t2
+      kind: [ProductDefinition]
+      permitted-change: Add an entry to required-evidence.
+    - id: t3
+      kind: [ActivityDefinition, DecisionPointDefinition]
+      permitted-change: Add a member to a precondition or condition whose outermost key is all-of.
+    - id: t4
+      kind: [LifecycleDefinition]
+      permitted-change: Add a guard to a transition.
+definitions:
+  roles:
+    - namespace: deesse.process-profiles
+      id: system-owner
+      version: "1.0"
+      name: System owner
+      description: Accountable for the system. Exactly one human holds this role.
+      responsibilities:
+        - Decide whether the system may start regular operation.
+        - Decide about configurations, tailoring, and the acceptance of products and of review findings.
+      authority:
+        - Hold the one seat in every decision point, and open, finalize, and cancel its evaluations.
+        - Accept products.
+        - Approve tailoring.
+        - Propose, activate, and withdraw configurations.
+        - Overrule the review outcome of a service or agent, with a recorded reason.
+        - Accept a review finding as it is, with a recorded reason.
+      held-by: [human]
+      minimum-humans: 1
+      maximum-assignees: 1
+    - namespace: deesse.process-profiles
+      id: bootstrap-operator
+      version: "1.0"
+      name: Bootstrap operator
+      description: Installs and configures the system. Approves and accepts nothing.
+      responsibilities:
+        - Be responsible for capture-installation-context, configure-administrator, configure-system, and activate-process-baseline.
+      held-by: [human, service, agent]
+      minimum-humans: 1
+    - namespace: deesse.process-profiles
+      id: security-owner
+      version: "1.0"
+      name: Security owner
+      description: Configures identity and permissions, and verifies the installation. Approves and accepts nothing.
+      responsibilities:
+        - Be responsible for configure-identity and verify-installation.
+      held-by: [human, service, agent]
+      minimum-humans: 1
+  criteria:
+    - namespace: deesse.process-profiles
+      id: target-identified
+      version: "1.0"
+      name: Target identified
+      description: Precondition of capture-installation-context.
+      class: ActivityExecution
+      mode: judgement
+      inputs:
+        - Deployment and environment information
+      statement:
+        - The deployment target can be identified.
+    - namespace: deesse.process-profiles
+      id: context-completed
+      version: "1.0"
+      name: 'Capture installation context: completed'
+      description: Completion criterion of capture-installation-context.
+      class: ActivityExecution
+      mode: judgement
+      inputs:
+        - The output revision
+      statement:
+        - The context identifies the target instance, deployment/environment characteristics, selected profile baseline, and required service dependencies sufficiently for subsequent configuration and verification.
+    - namespace: deesse.process-profiles
+      id: administrator-completed
+      version: "1.0"
+      name: 'Configure administrator account: completed'
+      description: Completion criterion of configure-administrator.
+      class: ActivityExecution
+      mode: judgement
+      inputs:
+        - The output revision
+        - Its evidence
+      statement:
+        - The initial administrator account exists, can authenticate, has only the intended administrative authority, and any temporary credential has been replaced or securely handled. No default password is permitted.
+    - namespace: deesse.process-profiles
+      id: identity-completed
+      version: "1.0"
+      name: 'Configure identity and permissions: completed'
+      description: Completion criterion of configure-identity.
+      class: ActivityExecution
+      mode: judgement
+      inputs:
+        - The output revision
+        - Its evidence
+      statement:
+        - Required authentication and authorization settings are configured; the administrator can authenticate; permissions behave according to the approved configuration; and audit events are generated for relevant security actions.
+    - namespace: deesse.process-profiles
+      id: system-completed
+      version: "1.0"
+      name: 'Configure system parameters: completed'
+      description: Completion criterion of configure-system.
+      class: ActivityExecution
+      mode: judgement
+      inputs:
+        - The output revision
+        - Its evidence
+      statement:
+        - Required system settings are present and syntactically valid; persistence and required services are configured; and the configuration is consistent with the selected installation context.
+    - namespace: deesse.process-profiles
+      id: baseline-completed
+      version: "1.0"
+      name: 'Activate process baseline: completed'
+      description: Completion criterion of activate-process-baseline.
+      class: ActivityExecution
+      mode: judgement
+      inputs:
+        - The output revision
+        - Its evidence
+      statement:
+        - The selected profile is validated, its version and tailoring are recorded, and the resulting baseline is identifiable and available to the bootstrap project.
+    - namespace: deesse.process-profiles
+      id: report-completed
+      version: "1.0"
+      name: 'Verify installation: completed'
+      description: Completion criterion of verify-installation.
+      class: ActivityExecution
+      mode: judgement
+      inputs:
+        - The output revision
+        - Its evidence
+      statement:
+        - The report records the checks performed, their results, the product/baseline versions assessed, identified deviations, and references to supporting evidence. The report must clearly identify failed, incomplete, or not-performed checks; it must not represent an incomplete verification as successful.
+    - namespace: deesse.process-profiles
+      id: context-reviewed
+      version: "1.0"
+      name: Installation context reviewed
+      description: Criterion for the review of installation-context.
+      class: ProductRevision
+      mode: judgement
+      inputs:
+        - The revision
+        - The sources that it names
+      statement:
+        - The target instance, environment, profile version, and required services are identified.
+        - Each statement names its source.
+        - No secret value is included.
+    - namespace: deesse.process-profiles
+      id: identity-reviewed
+      version: "1.0"
+      name: Identity configuration reviewed
+      description: Criterion for the review of identity-configuration.
+      class: ProductRevision
+      mode: judgement
+      inputs:
+        - The revision
+        - The intended identity and authorization configuration
+      statement:
+        - Authentication and authorization match the intended configuration.
+        - No account has more authority than intended.
+        - Security actions are audited.
+        - No default password and no secret value is included.
+    - namespace: deesse.process-profiles
+      id: administrator-verified
+      version: "1.0"
+      name: Administrator account verified
+      description: Criterion for the verification of administrator-account.
+      class: ProductRevision
+      mode: rule
+      inputs:
+        - Authentication result
+        - Authority of the account
+        - Status of the credentials
+      statement:
+        - The account can authenticate.
+        - Its authority is exactly the intended one.
+        - No default or temporary password is in use.
+    - namespace: deesse.process-profiles
+      id: identity-verified
+      version: "1.0"
+      name: Identity configuration verified
+      description: Criterion for the verification of identity-configuration.
+      class: ProductRevision
+      mode: rule
+      inputs:
+        - Authentication test
+        - Permission checks
+        - Audit events
+      statement:
+        - The administrator can authenticate.
+        - Permitted actions succeed, and forbidden ones are refused.
+        - The tested security actions create audit events.
+    - namespace: deesse.process-profiles
+      id: system-verified
+      version: "1.0"
+      name: System configuration verified
+      description: Criterion for the verification of system-configuration.
+      class: ProductRevision
+      mode: rule
+      inputs:
+        - The configuration
+        - Migration and persistence results
+        - Service checks
+      statement:
+        - All required settings are present and valid.
+        - Migrations and persistence work.
+        - Required services can be reached.
+    - namespace: deesse.process-profiles
+      id: baseline-verified
+      version: "1.0"
+      name: Process baseline verified
+      description: Criterion for the verification of process-baseline.
+      class: ProductRevision
+      mode: rule
+      inputs:
+        - The revision
+        - The effective configuration
+        - The profile
+      statement:
+        - The named profile version and digest are those of the effective configuration.
+        - The named configuration revision is the effective one.
+        - Its tailoring is recorded, or the baseline states that there is none.
+    - namespace: deesse.process-profiles
+      id: report-verified
+      version: "1.0"
+      name: Verification report verified
+      description: Criterion for the verification of installation-verification-report. It judges the report and not the installation.
+      class: ProductRevision
+      mode: rule
+      inputs:
+        - The report
+        - The records that it cites
+        - The five assessed revisions
+      statement:
+        - Every check that the criterion checks-passed names has a result, or is marked as not performed.
+        - The report names the exact revisions that it assessed, and they are current.
+        - Each result matches the cited record.
+    - namespace: deesse.process-profiles
+      id: checks-passed
+      version: "1.0"
+      name: All checks passed
+      description: Condition of installation-ready. It judges the results in the report. A failed check gives not-met for its part. A missing or not performed check gives not-determined for its part.
+      class: ProductRevision
+      mode: rule
+      inputs:
+        - The results in the report
+      statement:
+        - 'Technical: the database check has passed.'
+        - 'Technical: the migration check has passed.'
+        - 'Technical: the check of required services has passed.'
+        - 'Technical: the configuration check has passed.'
+        - 'Security: the authentication check has passed.'
+        - 'Security: the permission check has passed.'
+        - 'Security: the check of secret handling has passed.'
+        - 'Security: the audit event check has passed.'
+        - 'Process: the check of the profile and the baseline has passed.'
+        - 'Process: the check that required work and evidence are available has passed.'
+    - namespace: deesse.process-profiles
+      id: product-acceptable
+      version: "1.0"
+      name: Product acceptable
+      description: Criterion for the acceptance of a product.
+      class: ProductRevision
+      mode: judgement
+      inputs:
+        - The revision
+        - Its passed reviews and verifications
+      statement:
+        - The verified revision is suitable for this installation.
+        - Its open findings and limitations are acceptable.
+    - namespace: deesse.process-profiles
+      id: configuration-valid
+      version: "1.0"
+      name: Configuration valid
+      description: Condition for the approval of a configuration.
+      class: ProjectConfiguration
+      mode: rule
+      inputs:
+        - The new configuration revision
+        - The profile that it resolves
+        - Its predecessor, which is the configuration that is now effective in the same project, or the word none if there is none
+      statement:
+        - Every check of CF-6 passes.
+        - CF-14 is satisfied.
+        - The role assignments follow the profile that the revision resolves.
+        - If the predecessor is none, the revision contains no tailoring records (CF-10, CF-11).
+    - namespace: deesse.process-profiles
+      id: risk-described
+      version: "1.0"
+      name: Risk described
+      description: Condition for accepting a review finding as it is.
+      class: ProductRevision
+      mode: judgement
+      inputs:
+        - The review record
+        - The identifier of the finding in it
+      statement:
+        - The review record and the finding in it are named.
+        - The exact revision is named.
+        - The reason for accepting the finding is stated.
+        - The remaining risk is stated.
+  lifecycles:
+    - namespace: deesse.process-profiles
+      id: operator-product
+      version: "1.0"
+      name: Lifecycle of an operator product
+      description: For products that the bootstrap operator produces and the system owner accepts.
+      class: ProductRevision
+      creation-recorded-by: {namespace: deesse.process-profiles, id: bootstrap-operator, version: "1.0", digest: 'sha256:c758397064cc216e727f250456caa2714637bd01fef7f0fe99725884a1d81bc4'}
+      transitions:
+        - from: planned
+          to: in-progress
+          triggered-by: {namespace: deesse.process-profiles, id: bootstrap-operator, version: "1.0", digest: 'sha256:c758397064cc216e727f250456caa2714637bd01fef7f0fe99725884a1d81bc4'}
+        - from: in-progress
+          to: produced
+          triggered-by: {namespace: deesse.process-profiles, id: bootstrap-operator, version: "1.0", digest: 'sha256:c758397064cc216e727f250456caa2714637bd01fef7f0fe99725884a1d81bc4'}
+        - from: produced
+          to: verified
+          triggered-by: {namespace: deesse.process-profiles, id: bootstrap-operator, version: "1.0", digest: 'sha256:c758397064cc216e727f250456caa2714637bd01fef7f0fe99725884a1d81bc4'}
+        - from: verified
+          to: accepted
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: accepted
+          to: baselined
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: produced
+          to: superseded
+          triggered-by: {namespace: deesse.process-profiles, id: bootstrap-operator, version: "1.0", digest: 'sha256:c758397064cc216e727f250456caa2714637bd01fef7f0fe99725884a1d81bc4'}
+        - from: verified
+          to: superseded
+          triggered-by: {namespace: deesse.process-profiles, id: bootstrap-operator, version: "1.0", digest: 'sha256:c758397064cc216e727f250456caa2714637bd01fef7f0fe99725884a1d81bc4'}
+        - from: accepted
+          to: superseded
+          triggered-by: {namespace: deesse.process-profiles, id: bootstrap-operator, version: "1.0", digest: 'sha256:c758397064cc216e727f250456caa2714637bd01fef7f0fe99725884a1d81bc4'}
+        - from: baselined
+          to: superseded
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: planned
+          to: withdrawn
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: in-progress
+          to: withdrawn
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: produced
+          to: withdrawn
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: verified
+          to: withdrawn
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: accepted
+          to: withdrawn
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: baselined
+          to: withdrawn
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+    - namespace: deesse.process-profiles
+      id: security-product
+      version: "1.0"
+      name: Lifecycle of a security product
+      description: For products that the security owner produces and the system owner accepts.
+      class: ProductRevision
+      creation-recorded-by: {namespace: deesse.process-profiles, id: security-owner, version: "1.0", digest: 'sha256:947cf4f1829a57ee3853ad36009dc5f5755ae04f071a434e510a939f3f3bdd84'}
+      transitions:
+        - from: planned
+          to: in-progress
+          triggered-by: {namespace: deesse.process-profiles, id: security-owner, version: "1.0", digest: 'sha256:947cf4f1829a57ee3853ad36009dc5f5755ae04f071a434e510a939f3f3bdd84'}
+        - from: in-progress
+          to: produced
+          triggered-by: {namespace: deesse.process-profiles, id: security-owner, version: "1.0", digest: 'sha256:947cf4f1829a57ee3853ad36009dc5f5755ae04f071a434e510a939f3f3bdd84'}
+        - from: produced
+          to: verified
+          triggered-by: {namespace: deesse.process-profiles, id: security-owner, version: "1.0", digest: 'sha256:947cf4f1829a57ee3853ad36009dc5f5755ae04f071a434e510a939f3f3bdd84'}
+        - from: verified
+          to: accepted
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: accepted
+          to: baselined
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: produced
+          to: superseded
+          triggered-by: {namespace: deesse.process-profiles, id: security-owner, version: "1.0", digest: 'sha256:947cf4f1829a57ee3853ad36009dc5f5755ae04f071a434e510a939f3f3bdd84'}
+        - from: verified
+          to: superseded
+          triggered-by: {namespace: deesse.process-profiles, id: security-owner, version: "1.0", digest: 'sha256:947cf4f1829a57ee3853ad36009dc5f5755ae04f071a434e510a939f3f3bdd84'}
+        - from: accepted
+          to: superseded
+          triggered-by: {namespace: deesse.process-profiles, id: security-owner, version: "1.0", digest: 'sha256:947cf4f1829a57ee3853ad36009dc5f5755ae04f071a434e510a939f3f3bdd84'}
+        - from: baselined
+          to: superseded
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: planned
+          to: withdrawn
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: in-progress
+          to: withdrawn
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: produced
+          to: withdrawn
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: verified
+          to: withdrawn
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: accepted
+          to: withdrawn
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: baselined
+          to: withdrawn
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+    - namespace: deesse.process-profiles
+      id: report-product
+      version: "1.0"
+      name: Lifecycle of the verification report
+      description: For a product without separate acceptance.
+      class: ProductRevision
+      creation-recorded-by: {namespace: deesse.process-profiles, id: security-owner, version: "1.0", digest: 'sha256:947cf4f1829a57ee3853ad36009dc5f5755ae04f071a434e510a939f3f3bdd84'}
+      transitions:
+        - from: planned
+          to: in-progress
+          triggered-by: {namespace: deesse.process-profiles, id: security-owner, version: "1.0", digest: 'sha256:947cf4f1829a57ee3853ad36009dc5f5755ae04f071a434e510a939f3f3bdd84'}
+        - from: in-progress
+          to: produced
+          triggered-by: {namespace: deesse.process-profiles, id: security-owner, version: "1.0", digest: 'sha256:947cf4f1829a57ee3853ad36009dc5f5755ae04f071a434e510a939f3f3bdd84'}
+        - from: produced
+          to: verified
+          triggered-by: {namespace: deesse.process-profiles, id: security-owner, version: "1.0", digest: 'sha256:947cf4f1829a57ee3853ad36009dc5f5755ae04f071a434e510a939f3f3bdd84'}
+        - from: verified
+          to: baselined
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: produced
+          to: superseded
+          triggered-by: {namespace: deesse.process-profiles, id: security-owner, version: "1.0", digest: 'sha256:947cf4f1829a57ee3853ad36009dc5f5755ae04f071a434e510a939f3f3bdd84'}
+        - from: verified
+          to: superseded
+          triggered-by: {namespace: deesse.process-profiles, id: security-owner, version: "1.0", digest: 'sha256:947cf4f1829a57ee3853ad36009dc5f5755ae04f071a434e510a939f3f3bdd84'}
+        - from: baselined
+          to: superseded
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: planned
+          to: withdrawn
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: in-progress
+          to: withdrawn
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: produced
+          to: withdrawn
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: verified
+          to: withdrawn
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        - from: baselined
+          to: withdrawn
+          triggered-by: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+  reviews:
+    - namespace: deesse.process-profiles
+      id: context-review-second
+      version: "1.0"
+      name: Second opinion on the installation context
+      description: Applies unless one person installs alone.
+      applicability:
+        not:
+          context-attribute:
+            attribute: second-reviewer
+            equals: none
+      minimum-classification: second-opinion
+      severities-to-close: [blocker, major]
+      criteria:
+        - {namespace: deesse.process-profiles, id: context-reviewed, version: "1.0", digest: 'sha256:2aac8845439a2baf693e9dd23fda3c3fc243e2af78fc5a8acd0b95289c0caa74'}
+    - namespace: deesse.process-profiles
+      id: context-review-self
+      version: "1.0"
+      name: Self-review of the installation context
+      description: Applies if one person installs alone. The result is not independent and is marked as a self-review.
+      applicability:
+        context-attribute:
+          attribute: second-reviewer
+          equals: none
+      minimum-classification: self-review
+      severities-to-close: [blocker, major]
+      criteria:
+        - {namespace: deesse.process-profiles, id: context-reviewed, version: "1.0", digest: 'sha256:2aac8845439a2baf693e9dd23fda3c3fc243e2af78fc5a8acd0b95289c0caa74'}
+    - namespace: deesse.process-profiles
+      id: identity-review-second
+      version: "1.0"
+      name: Second opinion on the identity configuration
+      description: Applies unless one person installs alone. An independent review is recommended as a later step. It is not required.
+      applicability:
+        not:
+          context-attribute:
+            attribute: second-reviewer
+            equals: none
+      minimum-classification: second-opinion
+      severities-to-close: [blocker, major]
+      criteria:
+        - {namespace: deesse.process-profiles, id: identity-reviewed, version: "1.0", digest: 'sha256:17a30dce5151f43f13d5a91bcea3802119d2b1c53ba7128d89d2289d7ff46e5d'}
+    - namespace: deesse.process-profiles
+      id: identity-review-self
+      version: "1.0"
+      name: Self-review of the identity configuration
+      description: Applies if one person installs alone. The result is not independent and is marked as a self-review.
+      applicability:
+        context-attribute:
+          attribute: second-reviewer
+          equals: none
+      minimum-classification: self-review
+      severities-to-close: [blocker, major]
+      criteria:
+        - {namespace: deesse.process-profiles, id: identity-reviewed, version: "1.0", digest: 'sha256:17a30dce5151f43f13d5a91bcea3802119d2b1c53ba7128d89d2289d7ff46e5d'}
+  verifications:
+    - namespace: deesse.process-profiles
+      id: administrator-verified
+      version: "1.0"
+      name: Verification of the administrator account
+      description: Checks one exact revision against the criterion with the same identifier.
+      criteria:
+        - {namespace: deesse.process-profiles, id: administrator-verified, version: "1.0", digest: 'sha256:0e7c457dc4e0f0377f86f459484a8af3e1d654c5100437928f2053b4e74e6c55'}
+    - namespace: deesse.process-profiles
+      id: identity-verified
+      version: "1.0"
+      name: Verification of the identity configuration
+      description: Checks one exact revision against the criterion with the same identifier.
+      criteria:
+        - {namespace: deesse.process-profiles, id: identity-verified, version: "1.0", digest: 'sha256:1a5a3f6c6f7fd4501a92fcb658a2b04562cce4749d268c4299fa3216880e8b57'}
+    - namespace: deesse.process-profiles
+      id: system-verified
+      version: "1.0"
+      name: Verification of the system configuration
+      description: Checks one exact revision against the criterion with the same identifier.
+      criteria:
+        - {namespace: deesse.process-profiles, id: system-verified, version: "1.0", digest: 'sha256:202e5c039cd4d50e0520f3ae2cb10702591a151461e5b558ac45e5ea8d1d3db7'}
+    - namespace: deesse.process-profiles
+      id: baseline-verified
+      version: "1.0"
+      name: Verification of the process baseline
+      description: Checks one exact revision against the criterion with the same identifier.
+      criteria:
+        - {namespace: deesse.process-profiles, id: baseline-verified, version: "1.0", digest: 'sha256:e29dc16a7e1f6b8decc52c8c6e0eae2a77088aa3d5bb8a483dcfc7005a868269'}
+    - namespace: deesse.process-profiles
+      id: report-verified
+      version: "1.0"
+      name: Verification of the verification report
+      description: Checks one exact revision against the criterion with the same identifier.
+      criteria:
+        - {namespace: deesse.process-profiles, id: report-verified, version: "1.0", digest: 'sha256:8c6ba21bafd6f504b1977b4471497bbda1c7a3d360547f1e17b05b63b32200cb'}
+  products:
+    - namespace: deesse.process-profiles
+      id: installation-context
+      version: "1.0"
+      name: Installation context
+      description: Output of capture-installation-context.
+      type: configuration
+      required-content:
+        - Installation context and deployment characteristics
+      lifecycle: {namespace: deesse.process-profiles, id: operator-product, version: "1.0", digest: 'sha256:47036d1ebebcb562e2252440ce1719ac1cfe9dd0c716c87c728e308e8509e457'}
+      required-evidence:
+        - review: {namespace: deesse.process-profiles, id: context-review-second, version: "1.0", digest: 'sha256:807c7e3a05bb8155c1bfbf86d235839b33d84110b31dde17889a1a8e23379bb2'}
+        - review: {namespace: deesse.process-profiles, id: context-review-self, version: "1.0", digest: 'sha256:769f732c7fc2bcc2b8ceb594dbfbc1bd81434991e24e0d013274034dd2593feb'}
+      acceptance:
+        required: true
+        authority: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        criteria:
+          - {namespace: deesse.process-profiles, id: product-acceptable, version: "1.0", digest: 'sha256:7b4917b670f962498c263c1ec01e9d93f1368923a65c272e084e7ed4252e2ed0'}
+      repeatable: false
+    - namespace: deesse.process-profiles
+      id: administrator-account
+      version: "1.0"
+      name: Administrator account
+      description: Output of configure-administrator.
+      type: identity
+      required-content:
+        - Initial administrator account and its non-secret verification evidence
+      lifecycle: {namespace: deesse.process-profiles, id: operator-product, version: "1.0", digest: 'sha256:47036d1ebebcb562e2252440ce1719ac1cfe9dd0c716c87c728e308e8509e457'}
+      required-evidence:
+        - verification: {namespace: deesse.process-profiles, id: administrator-verified, version: "1.0", digest: 'sha256:dc2fe4e029a7a020c08f76a9b0f249617dc8fcac1992584479b711a00198845d'}
+      acceptance:
+        required: true
+        authority: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        criteria:
+          - {namespace: deesse.process-profiles, id: product-acceptable, version: "1.0", digest: 'sha256:7b4917b670f962498c263c1ec01e9d93f1368923a65c272e084e7ed4252e2ed0'}
+      repeatable: false
+    - namespace: deesse.process-profiles
+      id: identity-configuration
+      version: "1.0"
+      name: Identity configuration
+      description: Output of configure-identity.
+      type: security-configuration
+      required-content:
+        - Identity and permission configuration
+      lifecycle: {namespace: deesse.process-profiles, id: security-product, version: "1.0", digest: 'sha256:9a782c59b0b61ffb70bc4985f88c57aafebc40240c1b3e144089f538bee062eb'}
+      required-evidence:
+        - review: {namespace: deesse.process-profiles, id: identity-review-second, version: "1.0", digest: 'sha256:5875ebcc2f12ee3d702d5a9f3f0e790ac3e79d2f80fbf9f50ec4531985c8029f'}
+        - review: {namespace: deesse.process-profiles, id: identity-review-self, version: "1.0", digest: 'sha256:bf0f1f6a1167e30ba3583ebc2ab1660ce4b7bb57ab2df924222440a8d6e8f852'}
+        - verification: {namespace: deesse.process-profiles, id: identity-verified, version: "1.0", digest: 'sha256:dccd92305229813f9877952bd7819e0fbcc44130b1e087d3bbc622fa235dc98a'}
+      acceptance:
+        required: true
+        authority: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        criteria:
+          - {namespace: deesse.process-profiles, id: product-acceptable, version: "1.0", digest: 'sha256:7b4917b670f962498c263c1ec01e9d93f1368923a65c272e084e7ed4252e2ed0'}
+      repeatable: false
+    - namespace: deesse.process-profiles
+      id: system-configuration
+      version: "1.0"
+      name: System configuration
+      description: Output of configure-system.
+      type: configuration
+      required-content:
+        - System parameters, persistence, and required service configuration
+      lifecycle: {namespace: deesse.process-profiles, id: operator-product, version: "1.0", digest: 'sha256:47036d1ebebcb562e2252440ce1719ac1cfe9dd0c716c87c728e308e8509e457'}
+      required-evidence:
+        - verification: {namespace: deesse.process-profiles, id: system-verified, version: "1.0", digest: 'sha256:1913abc3fd0f22634ee0511b800a348d17006de6aea5a9056918abfe102dd580'}
+      acceptance:
+        required: true
+        authority: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        criteria:
+          - {namespace: deesse.process-profiles, id: product-acceptable, version: "1.0", digest: 'sha256:7b4917b670f962498c263c1ec01e9d93f1368923a65c272e084e7ed4252e2ed0'}
+      repeatable: false
+    - namespace: deesse.process-profiles
+      id: process-baseline
+      version: "1.0"
+      name: Process baseline
+      description: Output of activate-process-baseline.
+      type: process-baseline
+      required-content:
+        - Versioned and activated process profile baseline
+      lifecycle: {namespace: deesse.process-profiles, id: operator-product, version: "1.0", digest: 'sha256:47036d1ebebcb562e2252440ce1719ac1cfe9dd0c716c87c728e308e8509e457'}
+      required-evidence:
+        - verification: {namespace: deesse.process-profiles, id: baseline-verified, version: "1.0", digest: 'sha256:a0e79a104314b8214684e7f02338449ce0a8a63d395926d9e12782b11c642365'}
+      acceptance:
+        required: true
+        authority: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+        criteria:
+          - {namespace: deesse.process-profiles, id: product-acceptable, version: "1.0", digest: 'sha256:7b4917b670f962498c263c1ec01e9d93f1368923a65c272e084e7ed4252e2ed0'}
+      repeatable: false
+    - namespace: deesse.process-profiles
+      id: installation-verification-report
+      version: "1.0"
+      name: Installation verification report
+      description: Output of verify-installation.
+      type: verification-evidence
+      required-content:
+        - Results of technical, security, and process-readiness checks against the five configuration/baseline prerequisite products
+      lifecycle: {namespace: deesse.process-profiles, id: report-product, version: "1.0", digest: 'sha256:37af7612414fd8086fb82c674c70a2e77f7a34b1df547bffa10d13130ec0fd16'}
+      required-evidence:
+        - verification: {namespace: deesse.process-profiles, id: report-verified, version: "1.0", digest: 'sha256:513db55e0e27c3e65810caa369a1ffa53f84889ecec3e9a280e5473c32e00526'}
+      acceptance:
+        required: false
+      repeatable: false
+  activities:
+    - namespace: deesse.process-profiles
+      id: capture-installation-context
+      version: "1.0"
+      name: Capture installation context
+      description: Establish a traceable description of the target installation and its deployment context.
+      responsible-role: {namespace: deesse.process-profiles, id: bootstrap-operator, version: "1.0", digest: 'sha256:c758397064cc216e727f250456caa2714637bd01fef7f0fe99725884a1d81bc4'}
+      participating-roles:
+        - {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      inputs:
+        - Deployment and environment information
+        - Intended instance identity
+        - Selected bootstrap profile and version
+        - References to required services, without secret values
+      produces:
+        - {namespace: deesse.process-profiles, id: installation-context, version: "1.0", digest: 'sha256:9f0e787a793a89423ac4e925defd2608ab2258b4726eb735f51c8df7a4c23d0e'}
+      precondition:
+        criterion:
+          criterion: {namespace: deesse.process-profiles, id: target-identified, version: "1.0", digest: 'sha256:f02fab881a85eedbb583a7e940ad5d76f5a621e3c9f7b1992f3c683819c75b59'}
+          of: subject
+      completion:
+        criterion:
+          criterion: {namespace: deesse.process-profiles, id: context-completed, version: "1.0", digest: 'sha256:5b5fcf83f1a8533c79818e3c4c75e224edf1860cfaaab8fae01be43648b2df56'}
+          of: subject
+      tasks:
+        - key: perform
+          description: Perform the activity.
+      repeatable: false
+    - namespace: deesse.process-profiles
+      id: configure-administrator
+      version: "1.0"
+      name: Configure administrator account
+      description: Establish the initial administrator identity needed to administer the installation securely.
+      responsible-role: {namespace: deesse.process-profiles, id: bootstrap-operator, version: "1.0", digest: 'sha256:c758397064cc216e727f250456caa2714637bd01fef7f0fe99725884a1d81bc4'}
+      participating-roles:
+        - {namespace: deesse.process-profiles, id: security-owner, version: "1.0", digest: 'sha256:947cf4f1829a57ee3853ad36009dc5f5755ae04f071a434e510a939f3f3bdd84'}
+      depends-on:
+        - {namespace: deesse.process-profiles, id: capture-installation-context, version: "1.0", digest: 'sha256:c48e7b0c16df808748e440473a627e55a1f7955b89803fd821f79666b1ecf376'}
+      inputs:
+        - installation-context
+        - Approved account and bootstrap policy
+        - Securely handled credential material
+      requires:
+        - product: {namespace: deesse.process-profiles, id: installation-context, version: "1.0", digest: 'sha256:9f0e787a793a89423ac4e925defd2608ab2258b4726eb735f51c8df7a4c23d0e'}
+          state: verified
+      produces:
+        - {namespace: deesse.process-profiles, id: administrator-account, version: "1.0", digest: 'sha256:5c0138d03d140c6ffdcc8f5430202011a2637907ccdec88a04f59371bdc77465'}
+      precondition:
+        all-of:
+          - activity-completed:
+              activity: {namespace: deesse.process-profiles, id: capture-installation-context, version: "1.0", digest: 'sha256:c48e7b0c16df808748e440473a627e55a1f7955b89803fd821f79666b1ecf376'}
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: installation-context, version: "1.0", digest: 'sha256:9f0e787a793a89423ac4e925defd2608ab2258b4726eb735f51c8df7a4c23d0e'}
+              requires: verified
+      completion:
+        criterion:
+          criterion: {namespace: deesse.process-profiles, id: administrator-completed, version: "1.0", digest: 'sha256:9d32116c8adb73379c17891eebaef8f19fb0f212470f6880fc9c13dfc458e38a'}
+          of: subject
+      tasks:
+        - key: perform
+          description: Perform the activity.
+      repeatable: false
+    - namespace: deesse.process-profiles
+      id: configure-identity
+      version: "1.0"
+      name: Configure identity and permissions
+      description: Configure the identity and authorization mechanisms required for controlled system operation.
+      responsible-role: {namespace: deesse.process-profiles, id: security-owner, version: "1.0", digest: 'sha256:947cf4f1829a57ee3853ad36009dc5f5755ae04f071a434e510a939f3f3bdd84'}
+      participating-roles:
+        - {namespace: deesse.process-profiles, id: bootstrap-operator, version: "1.0", digest: 'sha256:c758397064cc216e727f250456caa2714637bd01fef7f0fe99725884a1d81bc4'}
+      depends-on:
+        - {namespace: deesse.process-profiles, id: capture-installation-context, version: "1.0", digest: 'sha256:c48e7b0c16df808748e440473a627e55a1f7955b89803fd821f79666b1ecf376'}
+        - {namespace: deesse.process-profiles, id: configure-administrator, version: "1.0", digest: 'sha256:1bd6dbf40a62db4856d862e75b2d54ba94ddf9b32e7a6edf7d0ebda851ff18f8'}
+      inputs:
+        - installation-context
+        - administrator-account
+        - Intended identity and authorization configuration
+      requires:
+        - product: {namespace: deesse.process-profiles, id: installation-context, version: "1.0", digest: 'sha256:9f0e787a793a89423ac4e925defd2608ab2258b4726eb735f51c8df7a4c23d0e'}
+          state: verified
+        - product: {namespace: deesse.process-profiles, id: administrator-account, version: "1.0", digest: 'sha256:5c0138d03d140c6ffdcc8f5430202011a2637907ccdec88a04f59371bdc77465'}
+          state: verified
+      produces:
+        - {namespace: deesse.process-profiles, id: identity-configuration, version: "1.0", digest: 'sha256:573b41d48a9cbfe2061449ca8b8451f87e181d94d3e9a7da9da1fd0ba5beb870'}
+      precondition:
+        all-of:
+          - activity-completed:
+              activity: {namespace: deesse.process-profiles, id: capture-installation-context, version: "1.0", digest: 'sha256:c48e7b0c16df808748e440473a627e55a1f7955b89803fd821f79666b1ecf376'}
+          - activity-completed:
+              activity: {namespace: deesse.process-profiles, id: configure-administrator, version: "1.0", digest: 'sha256:1bd6dbf40a62db4856d862e75b2d54ba94ddf9b32e7a6edf7d0ebda851ff18f8'}
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: installation-context, version: "1.0", digest: 'sha256:9f0e787a793a89423ac4e925defd2608ab2258b4726eb735f51c8df7a4c23d0e'}
+              requires: verified
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: administrator-account, version: "1.0", digest: 'sha256:5c0138d03d140c6ffdcc8f5430202011a2637907ccdec88a04f59371bdc77465'}
+              requires: verified
+      completion:
+        criterion:
+          criterion: {namespace: deesse.process-profiles, id: identity-completed, version: "1.0", digest: 'sha256:c5c4f33b95a7b4840781e87a6276a1548d143c884713c2a3ad54ef145f8e7ed8'}
+          of: subject
+      tasks:
+        - key: perform
+          description: Perform the activity.
+      repeatable: false
+    - namespace: deesse.process-profiles
+      id: configure-system
+      version: "1.0"
+      name: Configure system parameters
+      description: Configure the application and infrastructure parameters required for the intended system instance.
+      responsible-role: {namespace: deesse.process-profiles, id: bootstrap-operator, version: "1.0", digest: 'sha256:c758397064cc216e727f250456caa2714637bd01fef7f0fe99725884a1d81bc4'}
+      depends-on:
+        - {namespace: deesse.process-profiles, id: capture-installation-context, version: "1.0", digest: 'sha256:c48e7b0c16df808748e440473a627e55a1f7955b89803fd821f79666b1ecf376'}
+        - {namespace: deesse.process-profiles, id: configure-administrator, version: "1.0", digest: 'sha256:1bd6dbf40a62db4856d862e75b2d54ba94ddf9b32e7a6edf7d0ebda851ff18f8'}
+        - {namespace: deesse.process-profiles, id: configure-identity, version: "1.0", digest: 'sha256:8dd19b3580e7ae933c5bad33c851d192171b0167f1622b5af016b10b47f328af'}
+      inputs:
+        - installation-context
+        - administrator-account
+        - identity-configuration
+        - Deployment parameters
+        - References to required services
+      requires:
+        - product: {namespace: deesse.process-profiles, id: installation-context, version: "1.0", digest: 'sha256:9f0e787a793a89423ac4e925defd2608ab2258b4726eb735f51c8df7a4c23d0e'}
+          state: verified
+        - product: {namespace: deesse.process-profiles, id: administrator-account, version: "1.0", digest: 'sha256:5c0138d03d140c6ffdcc8f5430202011a2637907ccdec88a04f59371bdc77465'}
+          state: verified
+        - product: {namespace: deesse.process-profiles, id: identity-configuration, version: "1.0", digest: 'sha256:573b41d48a9cbfe2061449ca8b8451f87e181d94d3e9a7da9da1fd0ba5beb870'}
+          state: verified
+      produces:
+        - {namespace: deesse.process-profiles, id: system-configuration, version: "1.0", digest: 'sha256:debf81a98b3ff4db5b95bd3f73b1e9714e337069d1d386741eab24236420c665'}
+      precondition:
+        all-of:
+          - activity-completed:
+              activity: {namespace: deesse.process-profiles, id: capture-installation-context, version: "1.0", digest: 'sha256:c48e7b0c16df808748e440473a627e55a1f7955b89803fd821f79666b1ecf376'}
+          - activity-completed:
+              activity: {namespace: deesse.process-profiles, id: configure-administrator, version: "1.0", digest: 'sha256:1bd6dbf40a62db4856d862e75b2d54ba94ddf9b32e7a6edf7d0ebda851ff18f8'}
+          - activity-completed:
+              activity: {namespace: deesse.process-profiles, id: configure-identity, version: "1.0", digest: 'sha256:8dd19b3580e7ae933c5bad33c851d192171b0167f1622b5af016b10b47f328af'}
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: installation-context, version: "1.0", digest: 'sha256:9f0e787a793a89423ac4e925defd2608ab2258b4726eb735f51c8df7a4c23d0e'}
+              requires: verified
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: administrator-account, version: "1.0", digest: 'sha256:5c0138d03d140c6ffdcc8f5430202011a2637907ccdec88a04f59371bdc77465'}
+              requires: verified
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: identity-configuration, version: "1.0", digest: 'sha256:573b41d48a9cbfe2061449ca8b8451f87e181d94d3e9a7da9da1fd0ba5beb870'}
+              requires: verified
+      completion:
+        criterion:
+          criterion: {namespace: deesse.process-profiles, id: system-completed, version: "1.0", digest: 'sha256:7df3ce6ec8b973ea2270d6d8cce4bb88395fc60fd48e5e7e40d8fd9feff57cc0'}
+          of: subject
+      tasks:
+        - key: perform
+          description: Perform the activity.
+      repeatable: false
+    - namespace: deesse.process-profiles
+      id: activate-process-baseline
+      version: "1.0"
+      name: Activate process baseline
+      description: Establish the versioned process baseline used to govern the bootstrap project and subsequent operation.
+      responsible-role: {namespace: deesse.process-profiles, id: bootstrap-operator, version: "1.0", digest: 'sha256:c758397064cc216e727f250456caa2714637bd01fef7f0fe99725884a1d81bc4'}
+      participating-roles:
+        - {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      depends-on:
+        - {namespace: deesse.process-profiles, id: capture-installation-context, version: "1.0", digest: 'sha256:c48e7b0c16df808748e440473a627e55a1f7955b89803fd821f79666b1ecf376'}
+        - {namespace: deesse.process-profiles, id: configure-administrator, version: "1.0", digest: 'sha256:1bd6dbf40a62db4856d862e75b2d54ba94ddf9b32e7a6edf7d0ebda851ff18f8'}
+        - {namespace: deesse.process-profiles, id: configure-identity, version: "1.0", digest: 'sha256:8dd19b3580e7ae933c5bad33c851d192171b0167f1622b5af016b10b47f328af'}
+        - {namespace: deesse.process-profiles, id: configure-system, version: "1.0", digest: 'sha256:6a7a5d8562eddfb5a1db7d24fc7a9867a680f793bfdb38070a62ce8a7e5c1aa7'}
+      inputs:
+        - installation-context
+        - identity-configuration
+        - system-configuration
+        - Selected version of the profile bootstrap-minimal
+      requires:
+        - product: {namespace: deesse.process-profiles, id: installation-context, version: "1.0", digest: 'sha256:9f0e787a793a89423ac4e925defd2608ab2258b4726eb735f51c8df7a4c23d0e'}
+          state: verified
+        - product: {namespace: deesse.process-profiles, id: administrator-account, version: "1.0", digest: 'sha256:5c0138d03d140c6ffdcc8f5430202011a2637907ccdec88a04f59371bdc77465'}
+          state: verified
+        - product: {namespace: deesse.process-profiles, id: identity-configuration, version: "1.0", digest: 'sha256:573b41d48a9cbfe2061449ca8b8451f87e181d94d3e9a7da9da1fd0ba5beb870'}
+          state: verified
+        - product: {namespace: deesse.process-profiles, id: system-configuration, version: "1.0", digest: 'sha256:debf81a98b3ff4db5b95bd3f73b1e9714e337069d1d386741eab24236420c665'}
+          state: verified
+      produces:
+        - {namespace: deesse.process-profiles, id: process-baseline, version: "1.0", digest: 'sha256:4146b01407d147b4f2d4785eb66fe18f224759324b660161e296c60256535d41'}
+      precondition:
+        all-of:
+          - activity-completed:
+              activity: {namespace: deesse.process-profiles, id: capture-installation-context, version: "1.0", digest: 'sha256:c48e7b0c16df808748e440473a627e55a1f7955b89803fd821f79666b1ecf376'}
+          - activity-completed:
+              activity: {namespace: deesse.process-profiles, id: configure-administrator, version: "1.0", digest: 'sha256:1bd6dbf40a62db4856d862e75b2d54ba94ddf9b32e7a6edf7d0ebda851ff18f8'}
+          - activity-completed:
+              activity: {namespace: deesse.process-profiles, id: configure-identity, version: "1.0", digest: 'sha256:8dd19b3580e7ae933c5bad33c851d192171b0167f1622b5af016b10b47f328af'}
+          - activity-completed:
+              activity: {namespace: deesse.process-profiles, id: configure-system, version: "1.0", digest: 'sha256:6a7a5d8562eddfb5a1db7d24fc7a9867a680f793bfdb38070a62ce8a7e5c1aa7'}
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: installation-context, version: "1.0", digest: 'sha256:9f0e787a793a89423ac4e925defd2608ab2258b4726eb735f51c8df7a4c23d0e'}
+              requires: verified
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: administrator-account, version: "1.0", digest: 'sha256:5c0138d03d140c6ffdcc8f5430202011a2637907ccdec88a04f59371bdc77465'}
+              requires: verified
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: identity-configuration, version: "1.0", digest: 'sha256:573b41d48a9cbfe2061449ca8b8451f87e181d94d3e9a7da9da1fd0ba5beb870'}
+              requires: verified
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: system-configuration, version: "1.0", digest: 'sha256:debf81a98b3ff4db5b95bd3f73b1e9714e337069d1d386741eab24236420c665'}
+              requires: verified
+      completion:
+        criterion:
+          criterion: {namespace: deesse.process-profiles, id: baseline-completed, version: "1.0", digest: 'sha256:e6b4e004ee16e352e6ae228d138cbf12e12918a80169846991062b41af609927'}
+          of: subject
+      tasks:
+        - key: perform
+          description: Perform the activity.
+      repeatable: false
+    - namespace: deesse.process-profiles
+      id: verify-installation
+      version: "1.0"
+      name: Verify installation
+      description: Assess whether the configured installation satisfies the defined technical, security, and process-readiness checks.
+      responsible-role: {namespace: deesse.process-profiles, id: security-owner, version: "1.0", digest: 'sha256:947cf4f1829a57ee3853ad36009dc5f5755ae04f071a434e510a939f3f3bdd84'}
+      participating-roles:
+        - {namespace: deesse.process-profiles, id: bootstrap-operator, version: "1.0", digest: 'sha256:c758397064cc216e727f250456caa2714637bd01fef7f0fe99725884a1d81bc4'}
+      depends-on:
+        - {namespace: deesse.process-profiles, id: capture-installation-context, version: "1.0", digest: 'sha256:c48e7b0c16df808748e440473a627e55a1f7955b89803fd821f79666b1ecf376'}
+        - {namespace: deesse.process-profiles, id: configure-administrator, version: "1.0", digest: 'sha256:1bd6dbf40a62db4856d862e75b2d54ba94ddf9b32e7a6edf7d0ebda851ff18f8'}
+        - {namespace: deesse.process-profiles, id: configure-identity, version: "1.0", digest: 'sha256:8dd19b3580e7ae933c5bad33c851d192171b0167f1622b5af016b10b47f328af'}
+        - {namespace: deesse.process-profiles, id: configure-system, version: "1.0", digest: 'sha256:6a7a5d8562eddfb5a1db7d24fc7a9867a680f793bfdb38070a62ce8a7e5c1aa7'}
+        - {namespace: deesse.process-profiles, id: activate-process-baseline, version: "1.0", digest: 'sha256:775849eacde125efd679a93b032186812edb40169a44db4c4f68a2174f0bec76'}
+      inputs:
+        - installation-context
+        - administrator-account
+        - identity-configuration
+        - system-configuration
+        - process-baseline
+      requires:
+        - product: {namespace: deesse.process-profiles, id: installation-context, version: "1.0", digest: 'sha256:9f0e787a793a89423ac4e925defd2608ab2258b4726eb735f51c8df7a4c23d0e'}
+          state: verified
+        - product: {namespace: deesse.process-profiles, id: administrator-account, version: "1.0", digest: 'sha256:5c0138d03d140c6ffdcc8f5430202011a2637907ccdec88a04f59371bdc77465'}
+          state: verified
+        - product: {namespace: deesse.process-profiles, id: identity-configuration, version: "1.0", digest: 'sha256:573b41d48a9cbfe2061449ca8b8451f87e181d94d3e9a7da9da1fd0ba5beb870'}
+          state: verified
+        - product: {namespace: deesse.process-profiles, id: system-configuration, version: "1.0", digest: 'sha256:debf81a98b3ff4db5b95bd3f73b1e9714e337069d1d386741eab24236420c665'}
+          state: verified
+        - product: {namespace: deesse.process-profiles, id: process-baseline, version: "1.0", digest: 'sha256:4146b01407d147b4f2d4785eb66fe18f224759324b660161e296c60256535d41'}
+          state: verified
+      produces:
+        - {namespace: deesse.process-profiles, id: installation-verification-report, version: "1.0", digest: 'sha256:8bf8af75522c10f3d6cafb281a8dc6c93e8dce893e09a7ed982c2ebeaa9fa8f4'}
+      precondition:
+        all-of:
+          - activity-completed:
+              activity: {namespace: deesse.process-profiles, id: capture-installation-context, version: "1.0", digest: 'sha256:c48e7b0c16df808748e440473a627e55a1f7955b89803fd821f79666b1ecf376'}
+          - activity-completed:
+              activity: {namespace: deesse.process-profiles, id: configure-administrator, version: "1.0", digest: 'sha256:1bd6dbf40a62db4856d862e75b2d54ba94ddf9b32e7a6edf7d0ebda851ff18f8'}
+          - activity-completed:
+              activity: {namespace: deesse.process-profiles, id: configure-identity, version: "1.0", digest: 'sha256:8dd19b3580e7ae933c5bad33c851d192171b0167f1622b5af016b10b47f328af'}
+          - activity-completed:
+              activity: {namespace: deesse.process-profiles, id: configure-system, version: "1.0", digest: 'sha256:6a7a5d8562eddfb5a1db7d24fc7a9867a680f793bfdb38070a62ce8a7e5c1aa7'}
+          - activity-completed:
+              activity: {namespace: deesse.process-profiles, id: activate-process-baseline, version: "1.0", digest: 'sha256:775849eacde125efd679a93b032186812edb40169a44db4c4f68a2174f0bec76'}
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: installation-context, version: "1.0", digest: 'sha256:9f0e787a793a89423ac4e925defd2608ab2258b4726eb735f51c8df7a4c23d0e'}
+              requires: verified
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: administrator-account, version: "1.0", digest: 'sha256:5c0138d03d140c6ffdcc8f5430202011a2637907ccdec88a04f59371bdc77465'}
+              requires: verified
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: identity-configuration, version: "1.0", digest: 'sha256:573b41d48a9cbfe2061449ca8b8451f87e181d94d3e9a7da9da1fd0ba5beb870'}
+              requires: verified
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: system-configuration, version: "1.0", digest: 'sha256:debf81a98b3ff4db5b95bd3f73b1e9714e337069d1d386741eab24236420c665'}
+              requires: verified
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: process-baseline, version: "1.0", digest: 'sha256:4146b01407d147b4f2d4785eb66fe18f224759324b660161e296c60256535d41'}
+              requires: verified
+      completion:
+        criterion:
+          criterion: {namespace: deesse.process-profiles, id: report-completed, version: "1.0", digest: 'sha256:59d78ba4573c738559b8e8a552e61f64c649f18094698325db1812c807c7f189'}
+          of: subject
+      tasks:
+        - key: perform
+          description: Perform the activity.
+      repeatable: false
+  decision-points:
+    - namespace: deesse.process-profiles
+      id: installation-ready
+      version: "1.0"
+      name: Installation ready
+      description: Decides whether the system may start regular operation. The decision record is the operational approval.
+      subject:
+        class: ProductRevision
+        description: The current revisions of the six products.
+      required-products:
+        - product: {namespace: deesse.process-profiles, id: installation-context, version: "1.0", digest: 'sha256:9f0e787a793a89423ac4e925defd2608ab2258b4726eb735f51c8df7a4c23d0e'}
+          state: accepted
+        - product: {namespace: deesse.process-profiles, id: administrator-account, version: "1.0", digest: 'sha256:5c0138d03d140c6ffdcc8f5430202011a2637907ccdec88a04f59371bdc77465'}
+          state: accepted
+        - product: {namespace: deesse.process-profiles, id: identity-configuration, version: "1.0", digest: 'sha256:573b41d48a9cbfe2061449ca8b8451f87e181d94d3e9a7da9da1fd0ba5beb870'}
+          state: accepted
+        - product: {namespace: deesse.process-profiles, id: system-configuration, version: "1.0", digest: 'sha256:debf81a98b3ff4db5b95bd3f73b1e9714e337069d1d386741eab24236420c665'}
+          state: accepted
+        - product: {namespace: deesse.process-profiles, id: process-baseline, version: "1.0", digest: 'sha256:4146b01407d147b4f2d4785eb66fe18f224759324b660161e296c60256535d41'}
+          state: accepted
+        - product: {namespace: deesse.process-profiles, id: installation-verification-report, version: "1.0", digest: 'sha256:8bf8af75522c10f3d6cafb281a8dc6c93e8dce893e09a7ed982c2ebeaa9fa8f4'}
+          state: verified
+      condition:
+        all-of:
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: installation-context, version: "1.0", digest: 'sha256:9f0e787a793a89423ac4e925defd2608ab2258b4726eb735f51c8df7a4c23d0e'}
+              requires: accepted
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: administrator-account, version: "1.0", digest: 'sha256:5c0138d03d140c6ffdcc8f5430202011a2637907ccdec88a04f59371bdc77465'}
+              requires: accepted
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: identity-configuration, version: "1.0", digest: 'sha256:573b41d48a9cbfe2061449ca8b8451f87e181d94d3e9a7da9da1fd0ba5beb870'}
+              requires: accepted
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: system-configuration, version: "1.0", digest: 'sha256:debf81a98b3ff4db5b95bd3f73b1e9714e337069d1d386741eab24236420c665'}
+              requires: accepted
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: process-baseline, version: "1.0", digest: 'sha256:4146b01407d147b4f2d4785eb66fe18f224759324b660161e296c60256535d41'}
+              requires: accepted
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: installation-context, version: "1.0", digest: 'sha256:9f0e787a793a89423ac4e925defd2608ab2258b4726eb735f51c8df7a4c23d0e'}
+              requires: verified
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: administrator-account, version: "1.0", digest: 'sha256:5c0138d03d140c6ffdcc8f5430202011a2637907ccdec88a04f59371bdc77465'}
+              requires: verified
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: identity-configuration, version: "1.0", digest: 'sha256:573b41d48a9cbfe2061449ca8b8451f87e181d94d3e9a7da9da1fd0ba5beb870'}
+              requires: verified
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: system-configuration, version: "1.0", digest: 'sha256:debf81a98b3ff4db5b95bd3f73b1e9714e337069d1d386741eab24236420c665'}
+              requires: verified
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: process-baseline, version: "1.0", digest: 'sha256:4146b01407d147b4f2d4785eb66fe18f224759324b660161e296c60256535d41'}
+              requires: verified
+          - product-state:
+              product: {namespace: deesse.process-profiles, id: installation-verification-report, version: "1.0", digest: 'sha256:8bf8af75522c10f3d6cafb281a8dc6c93e8dce893e09a7ed982c2ebeaa9fa8f4'}
+              requires: verified
+          - criterion:
+              criterion: {namespace: deesse.process-profiles, id: checks-passed, version: "1.0", digest: 'sha256:e4d56fb60332b5b824e080492ee4b7f7b3039f07486e151cc95c48169fd075a2'}
+              of:
+                product: {namespace: deesse.process-profiles, id: installation-verification-report, version: "1.0", digest: 'sha256:8bf8af75522c10f3d6cafb281a8dc6c93e8dce893e09a7ed982c2ebeaa9fa8f4'}
+      role-seats:
+        - {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      voting-rule: all
+      rejection: veto
+      designated-voter: only-assignee
+      distinct-principals: false
+      opening-authority: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      finalization-authority: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      cancellation-authority: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      overlaps:
+        opener-may-vote: true
+        opener-may-finalize: true
+        finalizer-may-vote: true
+      delegation: false
+      vote-carry-over: false
+      used-for-recovery: false
+    - namespace: deesse.process-profiles
+      id: configuration-approved
+      version: "1.0"
+      name: Configuration approved
+      description: Approves a later configuration of the system project (CF-5).
+      subject:
+        class: ProjectConfiguration
+        description: The exact new configuration revision of the system project.
+      condition:
+        criterion:
+          criterion: {namespace: deesse.process-profiles, id: configuration-valid, version: "1.0", digest: 'sha256:9f837541ff0d28a2e95b15a7f4246b294f2c30e3c95c2d0efd12a118ff7fcf86'}
+          of: subject
+      role-seats:
+        - {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      voting-rule: all
+      rejection: veto
+      designated-voter: only-assignee
+      distinct-principals: false
+      opening-authority: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      finalization-authority: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      cancellation-authority: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      overlaps:
+        opener-may-vote: true
+        opener-may-finalize: true
+        finalizer-may-vote: true
+      delegation: false
+      vote-carry-over: false
+      used-for-recovery: false
+    - namespace: deesse.process-profiles
+      id: project-configuration-approved
+      version: "1.0"
+      name: Configuration of another project approved
+      description: Approves the first configuration of another project (CF-11) or its recovery (CF-15). For a recovery, only the conditions that CF-15 states apply, and not the condition of this definition.
+      subject:
+        class: ProjectConfiguration
+        description: The exact first configuration revision of another project, or the exact successor in its recovery.
+      condition:
+        criterion:
+          criterion: {namespace: deesse.process-profiles, id: configuration-valid, version: "1.0", digest: 'sha256:9f837541ff0d28a2e95b15a7f4246b294f2c30e3c95c2d0efd12a118ff7fcf86'}
+          of: subject
+      role-seats:
+        - {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      voting-rule: all
+      rejection: veto
+      designated-voter: only-assignee
+      distinct-principals: false
+      opening-authority: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      finalization-authority: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      cancellation-authority: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      overlaps:
+        opener-may-vote: true
+        opener-may-finalize: true
+        finalizer-may-vote: true
+      delegation: false
+      vote-carry-over: false
+      used-for-recovery: true
+    - namespace: deesse.process-profiles
+      id: finding-accepted
+      version: "1.0"
+      name: Finding accepted
+      description: Accepts an open Blocker or Major review finding as it is. The decision record is the one that the disposition accepted-as-is needs.
+      subject:
+        class: ProductRevision
+        description: The exact product revision that the finding concerns.
+      condition:
+        criterion:
+          criterion: {namespace: deesse.process-profiles, id: risk-described, version: "1.0", digest: 'sha256:d6e609e22c09810f9729d227bd6633d1dab4be81566726df43a78c7bed92fe2c'}
+          of: subject
+      role-seats:
+        - {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      voting-rule: all
+      rejection: veto
+      designated-voter: only-assignee
+      distinct-principals: false
+      opening-authority: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      finalization-authority: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      cancellation-authority: {namespace: deesse.process-profiles, id: system-owner, version: "1.0", digest: 'sha256:52d9ac1a5584cc1e45884a017e79c934f981ad5936f5a910b4317d42b34d22d7'}
+      overlaps:
+        opener-may-vote: true
+        opener-may-finalize: true
+        finalizer-may-vote: true
+      delegation: false
+      vote-carry-over: false
+      used-for-recovery: false
