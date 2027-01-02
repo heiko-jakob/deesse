@@ -1,0 +1,140 @@
+diff --git a/.github/ISSUE_TEMPLATE/adr.yml b/.github/ISSUE_TEMPLATE/adr.yml
+index ef93ee6..8f321aa 100644
+--- a/.github/ISSUE_TEMPLATE/adr.yml
++++ b/.github/ISSUE_TEMPLATE/adr.yml
+@@ -13,7 +13,7 @@ body:
+     id: adr-number-title
+     attributes:
+       label: ADR number and short title
+-      description: Use the next available sequential number after checking active ADRs, historical ADRs, open ADR issues, and open pull requests. This field is authoritative for the ADR number and title; the issue title is only a short display title.
++      description: Use the next available sequential number after checking active ADRs, historical ADRs, all ADR issues (open and closed), and open pull requests. This field is authoritative for the ADR number and title; the issue title is only a short display title.
+       placeholder: "ADR-0001: Short title of the decision"
+     validations:
+       required: true
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index 5c5cbc1..7fb534d 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -64,6 +64,7 @@ This table summarizes the currently documented state only. It does **not** grant
+ | Review recommendation | Assigned `Reviewer` contribution capacity | Evaluates work and recommends an outcome; **does not** authorize implementation, accept products, or approve decision points ([Reviewer guide](CONTRIBUTING/REVIEWER.md)). |
+ | Bootstrap implementation authorization (Déesse itself) | `Heiko Jakob` (repository owner and maintainer) | Temporary bootstrap gate only ([BOOTSTRAP-REVIEW-GATE.md](CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md) §5); does **not** govern other Projects managed using Déesse. |
+ | Formal product acceptance | Process metamodel releases: `Heiko Jakob` (repository owner and maintainer). All other products: `undefined` | Temporary rule for the metamodel only ([BOOTSTRAP-METAMODEL-ACCEPTANCE.md](CONTRIBUTING/BOOTSTRAP-METAMODEL-ACCEPTANCE.md)); the wider process-model gap is tracked in Issues #12 and #64; review, PR merge, or issue closure is **not** formal product acceptance. |
++| ADR acceptance (Déesse itself) | `Heiko Jakob` (Owner in the [Déesse development profile](docs/process/profiles/deesse.md)) | Temporary rule for architecture decisions only ([Architecture documentation](docs/architecture/README.md#acceptance)); it is **not** formal product acceptance or decision-point approval, and it does **not** authorize the implementation of the decision. |
+ | Formal decision-point approval | `system-owner` role for `installation-ready` (unassigned in repository); all other decision points `undefined` | Only `installation-ready` has a documented responsible role ([Decision points](docs/process/decision-points.md)). |
+ 
+ Apply the following sources according to their subject:
+diff --git a/docs/architecture/README.md b/docs/architecture/README.md
+index b12acbe..d27c266 100644
+--- a/docs/architecture/README.md
++++ b/docs/architecture/README.md
+@@ -6,14 +6,14 @@ Architecture Decision Records (ADRs) are the durable record of decisions that sh
+ 
+ These ADRs record decisions about the Déesse repository and platform itself. They are distinct from the conceptual per-project architecture products (`projects/<project>/architecture/` and related decision products) described in the root README.
+ 
+-Only Proposed and Accepted ADRs live in `decisions/`. Superseded, Rejected, and Deprecated ADRs are moved to `decisions/historical/` so that scanning `decisions/` shows only current decisions. Status, dates, and supersession links are explicit. When an ADR is moved, relative links are updated in the same change.
++Only Accepted ADRs live in `decisions/`. While the [acceptance rule](#acceptance) applies, a Proposed ADR is a proposal file in `docs/governance/`. Superseded, Rejected, and Deprecated ADRs are moved to `decisions/historical/` so that scanning `decisions/` shows only current decisions. Status, dates, and supersession links are explicit. When an ADR is moved, relative links are updated in the same change.
+ 
+ Write ADRs in clear, precise, and unambiguous language, with the intended readers in mind. The drafting guidance in [ISO/IEC Directives, Part 2](https://www.iec.ch/standards-development/isoiec-directives-part-2) is a useful reference; see also [ISO foreword supplementary information](https://www.iso.org/foreword-supplementary-information.html).
+ 
+ ## Structure
+ 
+ - [`README.md`](README.md) — this index and the ADR process
+-- [`decisions/`](decisions/) — **active** Architecture Decision Records (Proposed and Accepted only)
++- [`decisions/`](decisions/) — **active** Architecture Decision Records (Accepted only)
+ - [`decisions/historical/`](decisions/historical/) — superseded, rejected, and deprecated ADRs (moved here so they do not clutter agent context when scanning `decisions/`)
+ - [`decisions/template.md`](decisions/template.md) — canonical ADR template and source for the bootstrap GitHub issue form (`.github/ISSUE_TEMPLATE/adr.yml`)
+ 
+@@ -31,7 +31,7 @@ ADRs use a sequential, stable number:
+ 
+ The number is never reused. The short title is a lowercase, hyphen-separated summary of the decision.
+ 
+-When selecting the next number, check the files under both `decisions/` and `decisions/historical/`, **open ADR issues**, and any open pull requests that introduce new ADRs. An open proposal issue reserves its number even before an ADR document or pull request exists; do not allocate the same number to another proposal.
++When selecting the next number, check the files under both `decisions/` and `decisions/historical/`, **all ADR issues, open and closed**, and any open pull requests that introduce new ADRs. An ADR issue reserves its number even before an ADR document or pull request exists, and also after it is closed; do not allocate the same number to another proposal.
+ 
+ ### Statuses
+ 
+@@ -46,8 +46,8 @@ When selecting the next number, check the files under both `decisions/` and `dec
+ ### Lifecycle
+ 
+ 1. **Propose** — During bootstrap, create the decision issue using the [Architecture Decision Record GitHub issue template](../../.github/ISSUE_TEMPLATE/adr.yml). It is a GitHub-form adaptation of `decisions/template.md`; the Markdown file remains canonical. Keep both synchronized whenever either changes, and use the synchronization checklist in the pull-request template. New proposals start with status Proposed. Once Déesse is self-hosted and provides its own ADR workflow, transition to that workflow and retire the GitHub copy as the active entry point.
+-2. **Review** — Reviewers check the context, decision, alternatives, and consequences. Address feedback in the issue and the ADR pull request.
+-3. **Record and accept / reject** — Copy the proposal into a numbered ADR Markdown file using `decisions/template.md`. The ADR document is the durable architectural record. After review and before merge, set its status to Accepted or Rejected. The architecture index is updated to list the ADR under the appropriate section. If the ADR is **Rejected**, move the file from `decisions/` to `decisions/historical/` and update any relative links.
++2. **Review** — Write the ADR as a proposal file and have that exact file reviewed, as [Acceptance](#acceptance) describes. Reviewers check the context, decision, alternatives, and consequences.
++3. **Decide and record** — The Owner accepts or rejects the reviewed ADR. A pull request then records the decision, as [Acceptance](#acceptance) describes. The recorded ADR document is the durable architectural record.
+ 4. **Supersede** — An accepted ADR is never silently rewritten. To change an accepted decision, create a new ADR that supersedes it.
+    - The new ADR includes `Supersedes: [ADR-NNNN](historical/ADR-NNNN-short-title.md)` (or the correct relative path after the move).
+    - The old ADR updates its status to Superseded, adds `Superseded by: [ADR-MMMM](../ADR-MMMM-short-title.md)`, and sets **Date valid until** to the date the new decision takes effect.
+@@ -56,7 +56,7 @@ When selecting the next number, check the files under both `decisions/` and `dec
+ 5. **Deprecate** — When a decision is retired without a replacement, set its status to Deprecated and set **Date valid until** to the retirement date.
+    - Move the ADR file from `decisions/` to `decisions/historical/` and update any relative links that pointed to it.
+    - Move its entry from **Active (Accepted)** to **Historical** in this index.
+-   - A short retirement ADR (status Accepted) may be created to record the retirement; it does not need to supersede the deprecated ADR.
++   - While the [acceptance rule](#acceptance) applies, a short retirement ADR (status Accepted) records the retirement and goes through the same steps as any other ADR. It does not need to supersede the deprecated ADR.
+ 
+ ### Required content
+ 
+@@ -85,9 +85,39 @@ See the [template](decisions/template.md) for the exact structure.
+ 
+ Accepted ADRs are the authoritative source for the decisions they record. Implementation work should reference the relevant ADR.
+ 
+-### Approval
+-
+-No formal approval role or decision-point rule for accepting ADRs has been defined yet. Per [CONTRIBUTING.md](../../CONTRIBUTING.md), this gap should be tracked in an issue rather than inventing a project rule. In the meantime, ADRs follow the repository’s existing pull-request review and merge process.
++### Acceptance
++
++This is a temporary bootstrap rule for ADRs about Déesse itself. It applies together with the [bootstrap review gate](../../CONTRIBUTING/BOOTSTRAP-REVIEW-GATE.md) ("the gate") and the [Déesse development profile](../process/profiles/deesse.md) ("the profile"). It creates no formal Déesse process role and no decision point, and it does not apply to Projects managed with Déesse.
++
++1. **Authority.** The Owner named in the profile accepts or rejects an ADR. The Owner cannot delegate this. An agent may prepare the decision text, and the Owner posts it from their own account.
++2. **Proposal file.** An ADR is proposed as `docs/governance/issue-<N>-adr-<NNNN>-proposal-v<K>.md`, where `<N>` is the ADR issue, `<NNNN>` the ADR number, and `<K>` the version. The file has two parts, separated by the first line that consists only of `---`:
++   - a header that states the issue, the version, the risk classification with its rationale, and each authoring model family
++   - the complete ADR, in the form of the [template](decisions/template.md), with the status Proposed
++
++   Each file contains one ADR. A changed text is a new version.
++3. **One decision per ADR.** If two parts of an ADR could be accepted or rejected independently of each other, they are separate ADRs. One part keeps the number. Each other part gets its own issue and the next free number.
++4. **Review.** The gate sets how the risk is classified, and the profile sets which reviews are required. A material architecture decision is High risk. One report may cover several ADRs in the same commit if it has a section for each ADR and each section ends with its own outcome. Each section then counts as a separate review.
++5. **Decision.** When the review requirement of the profile is met for the exact proposal file, and before a later commit makes the reviews outdated, the Owner decides in a comment on the ADR issue. An ADR can be accepted only if every Blocker and Major finding is corrected, or is dispositioned by the Owner with a recorded reason. The comment states:
++   - the Owner's name, and this rule as the basis of the authority
++   - the ADR number, and the path, commit, and Git blob of the proposal file
++   - the outcome: `accepted` or `rejected`
++   - the confirmed risk classification
++   - links to the counted reviews, and the reason for each outcome that the Owner overrules
++   - each finding that is not corrected, with its disposition
++   - the rationale, and any conditions, limitations, and residual risks
++   - who operated the reviewers, and the Owner's relationship to the authors
++
++   A recorded decision is not edited. A correction is a new comment that refers to it, and it cannot change the outcome. An accepted decision is changed only by a new ADR.
++6. **Effect.** An accepted ADR is in force from the date of the comment (UTC), or from a later date that the comment names. The comment is also the implementation authorization for step 7, and for nothing else. Work that puts the decision into practice still needs its own proposal, review, and authorization under the gate. A review, a merge, a label, or a closed issue is not acceptance.
++7. **Recording.** One pull request records the decision:
++   - It copies the ADR from the proposal file to `decisions/` if it is accepted, or to `decisions/historical/` if it is rejected. Only the status, the dates, and the targets of relative links may differ from the reviewed text. The pull request shows this difference.
++   - It lists the ADR in [Current ADRs](#current-adrs), with a link to the decision comment.
++   - If the ADR supersedes or retires an earlier ADR, it also makes the changes to the earlier ADR that [Lifecycle](#lifecycle) describes.
++   - It removes the proposal file. It is merged with a merge commit, so that the reviewed commit stays in the Git history.
++8. **Ending a proposal without a decision.** Before a decision, the Owner can end a proposal by closing its issue with a reason. No ADR file is created, and the number is not used again.
++9. **End of this rule.** The rule ends when an accepted governance model, for example from [Issue #64](https://github.com/heiko-jakob/deesse/issues/64), names an authority for ADRs. Earlier decisions stay valid.
++
++**Disclosed limitation.** The Owner may also operate the agents that write and review an ADR, and is then not independent of them. The safeguards are the reviews that the profile requires and the recorded reasons.
+ 
+ ## Current ADRs
+ 
+@@ -99,15 +129,15 @@ None yet.
+ 
+ None yet.
+ 
+-The process is established by this documentation. Individual decisions are tracked in separate issues and will be recorded here once they reach a final status (Accepted under Active; Rejected, Superseded, or Deprecated under Historical). Historical ADRs are moved to `decisions/historical/` so agents scanning `decisions/` only see current decisions. They are listed in the Historical section of this index.
++The process is established by this documentation. Individual decisions are tracked in separate issues and will be recorded here once they are decided (Accepted under Active; Rejected, Superseded, or Deprecated under Historical). The text of an ADR issue is input for the ADR. Only a reviewed proposal file can be accepted. Historical ADRs are moved to `decisions/historical/` so agents scanning `decisions/` only see current decisions. They are listed in the Historical section of this index.
+ 
+ ## How to add a new ADR
+ 
+ 1. During bootstrap, create an issue using the [ADR issue template](../../.github/ISSUE_TEMPLATE/adr.yml). Keep it synchronized with the canonical [ADR document template](decisions/template.md), following the pull-request synchronization checklist. After Déesse is self-hosted, use Déesse's own ADR workflow instead.
+-2. Identify the next free number (check `decisions/`, `decisions/historical/`, open ADR issues, and open PRs). An open ADR issue reserves its number.
+-3. Copy `decisions/template.md` to `decisions/ADR-NNNN-short-title.md`.
+-4. Fill in the sections. Set status to Proposed.
+-5. Open a pull request that references the related issue and includes `Closes #N` when appropriate.
+-6. After review, update the status to Accepted or Rejected before merge. Update the “Current ADRs” list in this file under Active or Historical as appropriate. If the ADR is Rejected, move the file to `decisions/historical/`. Do not mark a brand-new ADR as Superseded as part of its own initial review.
++2. Identify the next free number (check `decisions/`, `decisions/historical/`, all ADR issues, open and closed, and open PRs). An ADR issue reserves its number.
++3. Write the proposal file in `docs/governance/`, as [Acceptance](#acceptance) describes. Fill in the sections of the template. Set status to Proposed.
++4. Commit it and request the required reviews of that commit.
++5. The Owner decides in a comment on the ADR issue.
++6. Record the decision in a pull request that references the issue and includes `Closes #N` when appropriate. Name the ADR file `ADR-NNNN-short-title.md`. Do not mark a brand-new ADR as Superseded as part of its own initial review.
+ 
+ The process is intentionally lightweight so that both human contributors and AI agents can follow it.
